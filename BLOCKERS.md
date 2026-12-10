@@ -17,7 +17,7 @@ opening the files, tell it to fetch them first.
 
 **Type:** blocking | **Ask for:** Confirm the estimator, give the exact non-normal correction, say what the page should print instead.
 
-**Why I am stuck:** The page ranks 2,450 configs on a 5-year in-sample window with 0.6*Sharpe + 0.3*Calmar + 2*tail63 - 1.5*|maxDD|. My own haircut (effective N = 594 from a 0.77 correlation measured on only 40 retained series) puts the luck bar at Sharpe 1.39; the best row is 1.445 at p = 0.55. I cannot defend that estimator with n = 40, and I do not know whether the right answer is a bootstrap, a Reality Check, or a deflated Sharpe with clustering.
+**Why I am stuck:** The page sorts 2,450 configs with 0.6*Sharpe + 0.3*Calmar + 2*tail63 - 1.5*|maxDD| on one 5-year in-sample window. Its top 20 are all MeanReversion (best Sharpe 1.22), while the top 20 by Sharpe are 14 Trend and 3 MomentumRotation - two defensible rankings that disagree completely. My haircut (effective N = 594 from a 0.77 correlation measured on only 40 retained series) puts the luck bar at 1.39; the best row is 1.445 at p = 0.55. I cannot defend that estimator with n = 40.
 
 ```text
 You are a quantitative research reviewer. I run a public paper-trading arena that backtests 2,450 strategy configurations and ranks them on a web page. Tell me whether any of it is distinguishable from luck, and what the page should print instead.
@@ -28,7 +28,7 @@ Read these files first (public repo, branch main):
 - https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/research/audit.md  (my own audit, findings table)
 - https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/samples/arena_top20.json  (top 20 rows, actual fields)
 
-Setup: 5 asset classes x 490 configs = 2,450, across 8 families. 25 symbols, daily bars 2021-12-13 to 2026-12-10, portfolio marks weekly (260 returns over 5.0 years). Fills at the next bar's open, 5 bps per side. One family (MeanReversion) is 1,440 of the 2,450 trials (59%), and every top-20-by-Sharpe row is an RSI(2..5) variant. Best Sharpe 1.445, 75th percentile 0.581, median 0.322. Only 40 rows saved their daily return series; inside one family x class cell the correlation of those 40 is 0.77 (measured). The page currently sorts by 0.6*Sharpe + 0.3*Calmar + 2*tail63 - 1.5*|maxDD|.
+Setup: 5 asset classes x 490 configs = 2,450, across 8 families. 25 symbols, daily bars 2021-12-13 to 2026-12-10; metrics come from about 1,250 daily returns, while the stored chart series and the haircut use weekly marks (261 points, 260 returns over 5.0 years). Fills at the next bar's open, 5 bps per side. MeanReversion is 1,440 of the 2,450 trials (59%). Best Sharpe 1.445, 75th percentile 0.581, median 0.322. Only 40 rows kept a return series; inside one family x class cell those 40 correlate at 0.77 (measured). The page sorts by 0.6*Sharpe + 0.3*Calmar + 2*tail63 - 1.5*|maxDD|: its top 20 are all MeanReversion (best Sharpe 1.22), while the top 20 by Sharpe are 14 Trend, 3 MomentumRotation, 2 MeanReversion, 1 VolTarget. My own audit says every top-20 row was an RSI(2..5) variant - that was true before the next-open fill fix and is now stale.
 
 My haircut: N_eff = sum over cells of [1 + (n_c-1)(1-rho)] = 594 at rho = 0.77; luck bar SR0 = 1.39 globally, 1.36 at 490 trials per class; p from a normal approximation to the deflated Sharpe ratio; the best row sits at p = 0.55. Four rows clear the bar.
 
@@ -56,7 +56,7 @@ Read first:
 - https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/src/engine.py  (UNIVERSE dict at the top, yahoo() at line 18)
 - https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/research/audit.md  (finding "Universe is 25 names hand-picked in 2026")
 
-What I have: 25 symbols fixed today - 6 US equities (AAPL MSFT NVDA AMZN JPM XOM), 6 ETFs (SPY QQQ IWM TLT GLD EEM), 4 crypto (BTC ETH SOL ADA), 4 FX pairs, 5 futures (GC CL NG ZC SI). Daily bars 2021-12-13 to 2026-12-10 from Yahoo's chart API. No delisted names and no membership history, so every equity result is a survivor. My audit measured the effect: EQUITY's best CAGR is 19.7% for the top-ranked config and 39.4% for the best RSI config, almost all of it NVDA.
+What I have: 25 symbols fixed today - 6 US equities (AAPL MSFT NVDA AMZN JPM XOM), 6 ETFs (SPY QQQ IWM TLT GLD EEM), 4 crypto (BTC ETH SOL ADA), 4 FX pairs, 5 futures (GC CL NG ZC SI). Daily bars 2021-12-13 to 2026-12-10 from Yahoo's chart API. No delisted names and no membership history, so every equity result is a survivor. My audit measured the effect: EQUITY's best CAGR is 19.7% for the top-ranked config and 39.4% for the best-CAGR config (a 63-day momentum rotation), almost all of it NVDA.
 
 Questions, with current pricing and a link for each claim:
 1. Which sources give US-listed daily OHLC with delisted tickers included for 2021-2026? Consider at least: Norgate Data, Sharadar (Nasdaq Data Link), Tiingo, Polygon.io, Alpha Vantage LISTING_STATUS, Stooq, and SEC EDGAR plus a delisting-return proxy. For each: price per month, whether delisted symbols are included, split/dividend adjustment, and practical effort.
@@ -162,20 +162,20 @@ Questions:
 
 ---
 
-## N3 - Annualising Sharpe at four different frequencies
+## N3 - One annualisation factor for five asset classes
 
 **Type:** nice-to-have | **Ask for:** The correct factor per class and one convention for the public page.
 
-**Why I am stuck:** The engine annualises daily returns with sqrt(252); the arena marks weekly (260 returns over 5.0 years) and annualises with sqrt(52); crypto trades 365, FX about 260. The page compares all five classes in one table, so I may be ranking my own arithmetic error.
+**Why I am stuck:** Everything is annualised with sqrt(252) whatever the class: crypto files hold 1,825 bars over the same 5.0 years that give equities 1,254, and spot FX 1,299. The chart series is weekly, and the multiple-testing haircut converts an annual Sharpe back to weekly by dividing by sqrt(52). Three conventions for one number, so I may be ranking my own arithmetic.
 
 ```text
-You are a performance-measurement reviewer. I annualise Sharpe differently depending on sampling frequency, and I need to know whether the asset classes are still comparable.
+You are a performance-measurement reviewer. I annualise every asset class with the same factor, and the same Sharpe travels through three conventions on its way to the page. Tell me which is right.
 
-Facts: daily portfolio returns are annualised with sqrt(252) in the engine (https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/src/engine.py, metrics() at line 85). The public arena instead marks portfolios weekly - 260 returns over 5.0 years - and annualises with sqrt(52) (https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/src/arena.py). Crypto trades 365 days a year (1,825 of my 4,999 bars are crypto), FX prints about 260 sessions, futures and equities 252. The page compares Sharpe across all five classes in one table.
+Facts: daily portfolio returns are annualised with sqrt(252) in both the engine (https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/src/engine.py, metrics() at line 85) and the arena (https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/src/arena.py, metrics() at line 95), for every class. Crypto prints 1,825 daily bars over the same 5.0 years that give equities 1,254 and spot FX 1,299. Separately, the arena stores each portfolio's equity curve as weekly marks (261 points, 260 returns over 5.0 years) for the chart, and the multiple-testing haircut converts an annual Sharpe to a weekly one by dividing by sqrt(52) before applying a T=260 correction.
 
 Questions:
-1. For 260 weekly marks over exactly 5.0 years, is sqrt(52) right? Give the general formula for a Sharpe estimated at sampling interval dt over a sample spanning T years.
-2. For crypto with 365 bars per year, does sqrt(252) understate or overstate its Sharpe, by what factor, and does that change the class ranking?
-3. Is it legitimate to compare Sharpes computed weekly for every class from daily data, or does weekly subsampling lose information that matters to the comparison?
-4. Deliverable: a factor table (class | bars per year | factor | correction), one convention for the public page, and one line explaining it to a non-quant reader.
+1. For crypto with 365 bars per year, what factor is correct - sqrt(252), sqrt(365), or something else - and by how much does the published Sharpe change?
+2. Spot FX prints about 260 sessions a year. Is sqrt(252) wrong there, and by how much?
+3. Is dividing an annual Sharpe by sqrt(52) the right way to express it per week when it was estimated from daily returns? Show whether the T=260 correction is then counting 260 real observations or 260 synthetic ones.
+4. Deliverable: a factor table (class | bars per year | factor | correction), one convention for the public page, and one line a non-quant reader can follow.
 ```
