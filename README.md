@@ -1,2 +1,44 @@
 # goldmine-arena
-Paper-money portfolio arena (auto-mirrored)
+
+A paper-money strategy lab: 2,450 backtested configurations across five asset classes, a live
+$500 book, and a number audit that must pass before anything is published.
+
+- Arena: https://eltonaguiar.github.io/goldmine-arena/
+- $500 candlestick book: https://eltonaguiar.github.io/goldmine-arena/simple.html
+- Blocker prompts for a web AI: https://eltonaguiar.github.io/goldmine-arena/prompts.html
+- Blockers in text: [BLOCKERS.md](BLOCKERS.md)
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | The arena page (built, 1.4 MB, embeds `arena.json`) |
+| `simple.html` | The $500 paper book page |
+| `prompts.html` | Copy-a-prompt page for the open blockers |
+| `src/engine.py` | Yahoo fetch, strategy signals, next-open fills, costs, metrics |
+| `src/arena.py` | Parameter grids, 2,450 portfolios, composite score, `arena.json` |
+| `src/live_book.py` | The $500 book: entry/exit rules, marks, closed trades |
+| `src/ledger.py` | Backtest round-trip ledger |
+| `src/verify_numbers.py` | Number audit: every published figure recomputed from source |
+| `src/build_page.py`, `src/simple.py`, `src/mk_simple_page.py` | Page builders |
+| `src/refresh.sh` | One refresh: refetch -> rebuild -> audit -> lint -> publish |
+| `src/ci/js_lint.py` | Same JS syntax gate the Pages build runs |
+| `research/audit.md` | Engine correctness audit (severity, file:line, fix) |
+| `research/families.md` | 12 strategy families with exact rules and grids |
+| `research/filters.md` | Filter/ranking/haircut spec |
+| `research/QUEUE.md` | Work queue, one family per day |
+| `data/schema.md` | Price CSV schema and known data residue |
+| `samples/` | Real rows: `arena_top20.json`, `live.json`, `ledger_sample.json` |
+
+## Rules that do not change
+
+- Signals from **closed** bars only; the forming candle is never used.
+- Fills at the **next bar's open**; 5 bps charged per side.
+- Out-of-sample = bars after 2024-12-31; a family is never promoted on in-sample numbers.
+- `verify_numbers.py` must pass before any push. No pass, no publish.
+
+## Current headline numbers (2026-12-10)
+
+2,450 portfolios, 5 classes x 490, 8 families. Best Sharpe 1.445, 75th percentile 0.581,
+median 0.322. Four rows clear the multiple-testing bar of 1.39. Live book: 8 open, 0 closed,
+12 on watch, $0 realized. Backtest ledger: 178 round trips across 12 portfolios.
