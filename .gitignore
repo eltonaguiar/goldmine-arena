@@ -1,0 +1,11 @@
+# Runtime caches - never published.
+#
+# engine.py fetches one price CSV per symbol into data/, which is the same
+# folder that holds the published dNNN.json panels. 25 CSVs (~3 MB) sat there
+# after the 2026-12-12 21:13Z refresh, and there is nothing in this file to
+# stop a `git add -A` from committing them into the Pages repo.
+data/*.csv
+
+# Python bytecode from running the arena locally.
+__pycache__/
+*.pyc
