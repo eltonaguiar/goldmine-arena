@@ -28,7 +28,22 @@ $500 book, and a number audit that must pass before anything is published.
 | `research/filters.md` | Filter/ranking/haircut spec |
 | `research/QUEUE.md` | Work queue, one family per day |
 | `data/schema.md` | Price CSV schema and known data residue |
-| `samples/` | Real rows: `arena_top20.json`, `live.json`, `ledger_sample.json` |
+| `samples/` | Real rows: `arena_top20.json`, `live.json`, `ledger_sample.json`, `gates.json` |
+| `src/samples_top20.py` | Rebuilds `samples/arena_top20.json` + `gates_summary.json` from `arena.json` + `research/gates.json` |
+
+## Where the gate numbers come from
+
+`samples/gates_summary.json` (built from `research/gates.json` on the refresh VM) holds every gate reading —
+per-family PBO, DSR, 5-of-6 folds, the 20 bps re-price, plus PBO by class — computed by
+`src/validate.py` and `src/cv_validate.py` on this snapshot:
+
+- `series_all.npz` (4,107,283 bytes, sha256 `9947349846f1b998307a90575d948de70b05f99f31f5c6ef3f8c1ac196f6b554`)
+  is the return/turnover cache written by `src/arena.py`. It is **not** committed because it is
+  rebuilt from the committed `data/*.json` on every refresh: `python3 src/arena.py` regenerates
+  it, and `research/gates.json` records the readings taken from this build.
+- So a reader without the binary can still see the PBO the page quotes: per class and per family,
+  8 CSCV blocks. There is no per-portfolio PBO in this build — `samples/arena_top20.json` carries
+  `pbo_class` and `pbo_family_mean` per row, named for the granularity they are measured at.
 
 ## Rules that do not change
 
