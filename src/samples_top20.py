@@ -47,7 +47,7 @@ def main():
                 "best_sr20_ann", "best_oos20_ann", "frac_positive20_oos", "frac_positive5_oos",
                 "gate1_5of6", "gate2_pbo", "gate3_dsr", "gate4_cost20"]
     summary = {
-        "source": "research/gates.json written by src/validate.py + src/cv_validate.py",
+        "source": "research/gates.json written by validate.py + cv_validate.py (repo root, run by refresh.sh; neither is mirrored into src/)",
         "roster": gates["panel"]["roster"], "n_configs": gates["panel"]["n_configs"],
         "is_end": gates["panel"]["is_end"], "folds": gates["panel"]["folds"],
         "purge_bars": gates["panel"]["purge_bars"],
