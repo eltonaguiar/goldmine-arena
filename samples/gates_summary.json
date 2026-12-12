@@ -1,5 +1,5 @@
 {
- "source": "research/gates.json written by src/validate.py + src/cv_validate.py",
+ "source": "research/gates.json written by validate.py + cv_validate.py (repo root, run by refresh.sh; neither is mirrored into src/)",
  "roster": "2,450 configs / 5 classes / 8 families (frozen run A)",
  "n_configs": 2450,
  "is_end": "2024-12-31",
