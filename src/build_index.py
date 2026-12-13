@@ -39,6 +39,7 @@ def main():
     for r in P:
         fam[r["family"]].append(r)
     lc = L.get("counts", {})
+    F = json.load(open("research/forensics.json")) if os.path.exists("research/forensics.json") else None
 
     # ---------- per class ----------
     by_class = {}
@@ -159,6 +160,48 @@ def main():
         "fleet_in_position": held, "roster_frozen": True,
     }
 
+    # ---------- forensics: how close is any of this to a true edge ----------
+    if F:
+        fc = F["classes"]; cb = F["combined"]; pl = F["pooled"]
+        def icsign(x):
+            cls = "neg" if x < 0 else ("pos" if x > 0.2 else "")
+            return f"<span class='{cls}'>{x:+.3f}</span>"
+        frows = "".join(
+            f"<tr><td><b>{c}</b></td><td>{num(v['median_gross_sr_oos'])}</td>"
+            f"<td>{num(v['median_net_sr_oos'])}</td>"
+            f"<td>{'—' if v['retention'] is None else pct(v['retention'],0)}</td>"
+            f"<td>{num(v['breakeven_cost_bps_median'],1)}</td>"
+            f"<td>{num(v['turnover_x_yr_median'],1)}&times;</td>"
+            f"<td>{icsign(v['rank_ic_gross'])}</td>"
+            f"<td>{num(v['book_oos_chosen_oos'])}</td><td>{num(v['book_is_chosen_oos'])}</td>"
+            f"<td>{pct(v['pct_no_edge'],0)}</td></tr>"
+            for c, v in fc.items())
+        forensic_html = f"""<div class="card" id="forensics">
+  <h2>Forensics — how close is any of this to a true edge?</h2>
+  <p class="hint">Built by <code>forensics.py</code> into <code>research/forensics.json</code>: every figure below is computed from the per-config gross and turnover series in <code>series_all.npz</code>, out-of-sample (bars on/after {F['split']}), net of {F['cost_per_side']*1e4:.0f} bps per side unless labelled gross. This panel asks the question the leaderboard cannot: <b>does being good in the backtest predict being good live?</b></p>
+  <div class="kpis" style="margin:6px 0 14px">
+    <div class="kpi"><div class="l">Selection inflation</div><div class="v neg">{cb['inflation_x']}&times;</div><div class="sub">pick on the answer key vs pick on IS</div></div>
+    <div class="kpi"><div class="l">Pooled IS&rarr;OOS rank IC</div><div class="v">{pl['rank_ic_gross']:+.2f}</div><div class="sub">{pl['configs']:,} configs · 0 means no information</div></div>
+    <div class="kpi"><div class="l">FOREX break-even cost</div><div class="v neg">{num(fc['FOREX']['breakeven_cost_bps_median'],1)} bps</div><div class="sub">per side, median config</div></div>
+    <div class="kpi"><div class="l">CRYPTO rank IC</div><div class="v neg">{fc['CRYPTO']['rank_ic_gross']:+.2f}</div><div class="sub">worse backtest, better result</div></div>
+  </div>
+  <table><thead><tr><th>class</th><th>gross SR</th><th>net SR</th><th>gross kept</th><th>break-even bps</th><th>turnover/yr</th><th>rank IC</th><th>OOS-chosen SR</th><th>IS-chosen SR</th><th>no edge at all</th></tr></thead>
+  <tbody>{frows}</tbody></table>
+  <ul class="tight">
+    <li><b>Selection inflation {cb['inflation_x']}&times;.</b> Picking the top 5 per class on the out-of-sample data scored <b>{num(cb['sr_oos_chosen'])}</b> Sharpe ({pct(cb['cum_oos_chosen']/100)}). Running the <i>same</i> five-per-class procedure on in-sample data — the only choice live money can make — scored <b>{num(cb['sr_is_chosen'])}</b> ({pct(cb['cum_is_chosen']/100)}). It keeps <b>{pct(cb['retention_vs_oos_chosen'],0)}</b> of the apparent edge, so roughly three-quarters of the leaderboard's best rows are the act of choosing on the answer key.</li>
+    <li><b>Rank persistence barely exists.</b> Pooled Spearman IC between IS and OOS Sharpe is <b>{pl['rank_ic_gross']:+.2f}</b>; three of five classes are negative, and <b>CRYPTO is {fc['CRYPTO']['rank_ic_gross']:+.2f}</b> — a better crypto backtest predicts a <i>worse</i> live result. P(OOS positive | IS top quartile) is {pct(pl['p_oos_pos_given_is_topq'],0)} against a {pct(pl['p_oos_pos_base'],0)} base rate: a 7-point lift, not a signal.</li>
+    <li><b>Cost is the killer in exactly one class.</b> FOREX median break-even is <b>{num(fc['FOREX']['breakeven_cost_bps_median'],1)} bps per side</b> — below the {F['cost_per_side']*1e4:.0f} bps assumed here and far below real retail FX (~10 bps) — so {pct(fc['FOREX']['pct_cost_killed'],0)} of its configs flip from positive gross to negative net and it keeps only {pct(fc['FOREX']['retention'],0)} of its gross Sharpe. Everywhere else cost is second-order: ETF, EQUITY and COMMODITY keep {pct(fc['ETF']['retention'],0)}, {pct(fc['EQUITY']['retention'],0)} and {pct(fc['COMMODITY']['retention'],0)} of gross Sharpe.</li>
+    <li><b>CRYPTO is not a cost problem.</b> {pct(fc['CRYPTO']['pct_no_edge'],0)} of crypto configs are negative <i>both</i> gross and net. No execution or fee work fixes a missing edge.</li>
+    <li><b>Correction.</b> An earlier note quoted {num(4.58)}&times; inflation from a differently weighted combined book. Recomputed here from the artifact the figure is <b>{cb['inflation_x']}&times;</b>; the direction and magnitude stand, the exact multiple does not.</li>
+  </ul>
+</div>
+"""
+    else:
+        forensic_html = """<div class="card" id="forensics">
+  <h2>Forensics — how close is any of this to a true edge?</h2>
+  <p class="hint">Dropped for this build: <code>research/forensics.json</code> is missing, so no figure is printed rather than quoting a stale one. Run <code>python3 forensics.py</code> to regenerate it.</p>
+</div>
+"""
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goldmine Lab — paper-money arena</title>
@@ -231,6 +274,7 @@ a{{color:#58a6ff}}
   <table><thead><tr><th>family</th><th>n</th><th>median Sharpe</th><th>% positive</th><th>median max DD</th><th>best</th><th>best Sharpe</th></tr></thead>
   <tbody>{fam_rows}</tbody></table>
 </div>
+{forensic_html}
 {gates_html}
 <div class="card">
   <h2>Leaderboard — top 100 of {counts['total']:,} by composite score</h2>

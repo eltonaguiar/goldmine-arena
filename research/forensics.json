@@ -1,0 +1,194 @@
+{
+ "cost_per_side": 0.0005,
+ "split": "2025-01-01",
+ "annualisation": 252,
+ "classes": {
+  "EQUITY": {
+   "configs": 490,
+   "bars": 1253,
+   "is_bars": 765,
+   "oos_bars": 488,
+   "median_gross_sr_oos": 0.531,
+   "median_net_sr_oos": 0.467,
+   "median_net_sr_is": 0.812,
+   "retention": 0.879,
+   "breakeven_cost_bps_median": 55.74,
+   "breakeven_cost_bps_p90": 346.62,
+   "turnover_x_yr_median": 13.6,
+   "rank_ic_gross": -0.025,
+   "rank_ic_net": -0.02,
+   "book_oos_chosen_oos": 1.193,
+   "book_is_chosen_oos": 0.446,
+   "selection_gap": 0.747,
+   "pct_cost_killed": 0.022,
+   "pct_no_edge": 0.096,
+   "top5_oos": [
+    "EQ-Mean-0364",
+    "EQ-Mean-0292",
+    "EQ-Mean-0211",
+    "EQ-Mean-0223",
+    "EQ-Mean-0199"
+   ],
+   "top5_is": [
+    "EQ-Tren-0004",
+    "EQ-Tren-0010",
+    "EQ-Tren-0022",
+    "EQ-Tren-0028",
+    "EQ-Mome-0379"
+   ]
+  },
+  "ETF": {
+   "configs": 490,
+   "bars": 1253,
+   "is_bars": 765,
+   "oos_bars": 488,
+   "median_gross_sr_oos": 0.864,
+   "median_net_sr_oos": 0.764,
+   "median_net_sr_is": 0.285,
+   "retention": 0.884,
+   "breakeven_cost_bps_median": 31.61,
+   "breakeven_cost_bps_p90": 234.49,
+   "turnover_x_yr_median": 14.4,
+   "rank_ic_gross": 0.238,
+   "rank_ic_net": 0.226,
+   "book_oos_chosen_oos": 1.599,
+   "book_is_chosen_oos": 1.02,
+   "selection_gap": 0.579,
+   "pct_cost_killed": 0.002,
+   "pct_no_edge": 0.004,
+   "top5_oos": [
+    "ET-Mean-0743",
+    "ET-Mean-0761",
+    "ET-Mome-0860",
+    "ET-Mean-0758",
+    "ET-Mean-0845"
+   ],
+   "top5_is": [
+    "ET-Mean-0824",
+    "ET-Mean-0731",
+    "ET-Mean-0827",
+    "ET-Mean-0823",
+    "ET-Mome-0872"
+   ]
+  },
+  "CRYPTO": {
+   "configs": 490,
+   "bars": 1825,
+   "is_bars": 1113,
+   "oos_bars": 712,
+   "median_gross_sr_oos": -0.166,
+   "median_net_sr_oos": -0.206,
+   "median_net_sr_is": 0.255,
+   "retention": null,
+   "breakeven_cost_bps_median": 21.81,
+   "breakeven_cost_bps_p90": 257.59,
+   "turnover_x_yr_median": 14.0,
+   "rank_ic_gross": -0.388,
+   "rank_ic_net": -0.381,
+   "book_oos_chosen_oos": 0.602,
+   "book_is_chosen_oos": -0.443,
+   "selection_gap": 1.045,
+   "pct_cost_killed": 0.039,
+   "pct_no_edge": 0.669,
+   "top5_oos": [
+    "CR-Mean-1066",
+    "CR-Mean-1171",
+    "CR-Mean-1174",
+    "CR-Mean-1144",
+    "CR-Mean-1136"
+   ],
+   "top5_is": [
+    "CR-Brea-1055",
+    "CR-Brea-1050",
+    "CR-Brea-1056",
+    "CR-MACD-1375",
+    "CR-Brea-1045"
+   ]
+  },
+  "FOREX": {
+   "configs": 490,
+   "bars": 1300,
+   "is_bars": 795,
+   "oos_bars": 505,
+   "median_gross_sr_oos": 0.394,
+   "median_net_sr_oos": 0.086,
+   "median_net_sr_is": -0.236,
+   "retention": 0.218,
+   "breakeven_cost_bps_median": 3.51,
+   "breakeven_cost_bps_p90": 17.16,
+   "turnover_x_yr_median": 14.5,
+   "rank_ic_gross": -0.369,
+   "rank_ic_net": -0.235,
+   "book_oos_chosen_oos": 1.348,
+   "book_is_chosen_oos": -0.134,
+   "selection_gap": 1.482,
+   "pct_cost_killed": 0.253,
+   "pct_no_edge": 0.184,
+   "top5_oos": [
+    "FO-Boll-1919",
+    "FO-Boll-1925",
+    "FO-Mean-1628",
+    "FO-Mean-1631",
+    "FO-Boll-1922"
+   ],
+   "top5_is": [
+    "FO-Mean-1707",
+    "FO-Mean-1779",
+    "FO-Mean-1696",
+    "FO-Mean-1708",
+    "FO-Mean-1702"
+   ]
+  },
+  "COMMODITY": {
+   "configs": 490,
+   "bars": 1256,
+   "is_bars": 766,
+   "oos_bars": 490,
+   "median_gross_sr_oos": 0.501,
+   "median_net_sr_oos": 0.425,
+   "median_net_sr_is": 0.272,
+   "retention": 0.849,
+   "breakeven_cost_bps_median": 26.81,
+   "breakeven_cost_bps_p90": 177.07,
+   "turnover_x_yr_median": 13.4,
+   "rank_ic_gross": -0.181,
+   "rank_ic_net": -0.089,
+   "book_oos_chosen_oos": 1.714,
+   "book_is_chosen_oos": 0.921,
+   "selection_gap": 0.793,
+   "pct_cost_killed": 0.037,
+   "pct_no_edge": 0.11,
+   "top5_oos": [
+    "CO-Mean-2132",
+    "CO-Mean-2285",
+    "CO-Mean-2129",
+    "CO-Mean-2282",
+    "CO-Mean-2189"
+   ],
+   "top5_is": [
+    "CO-Mean-2201",
+    "CO-Mean-2216",
+    "CO-Mean-2123",
+    "CO-Mean-2204",
+    "CO-Mean-2272"
+   ]
+  }
+ },
+ "pooled": {
+  "configs": 2450,
+  "rank_ic_gross": 0.119,
+  "pct_oos_positive": 0.715,
+  "p_oos_pos_given_is_topq": 0.782,
+  "p_oos_pos_base": 0.715
+ },
+ "combined": {
+  "legs_oos_chosen": 25,
+  "legs_is_chosen": 25,
+  "sr_oos_chosen": 2.258,
+  "sr_is_chosen": 0.57,
+  "inflation_x": 3.96,
+  "cum_oos_chosen": 30.71,
+  "cum_is_chosen": 5.07,
+  "retention_vs_oos_chosen": 0.253
+ }
+}
