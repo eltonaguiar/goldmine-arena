@@ -1,0 +1,276 @@
+{
+ "roster": "2,450 configs / 5 classes / 8 families (frozen run A)",
+ "cost_bps_per_side": 5.0,
+ "is_end": "2024-12-31",
+ "folds": 6,
+ "purge_bars": 5,
+ "n_configs": 2450,
+ "is_median_all": 0.3011630317277325,
+ "oos_median_all": 0.3320271426911633,
+ "is_pos_frac_all": 0.703265306122449,
+ "oos_pos_frac_all": 0.7118367346938775,
+ "rank_ic_all": 0.09482385207980011,
+ "families": [
+  {
+   "family": "BollBreak",
+   "n": 80,
+   "is_median": 0.3925600212138802,
+   "oos_median": 0.3236105390288009,
+   "is_pos_frac": 0.9,
+   "oos_pos_frac": 0.6125,
+   "rank_ic_mean_of_class": -0.05647058823529412,
+   "best_by_is": {
+    "id": "EQ-Boll-0446",
+    "class": "EQUITY",
+    "params": {
+     "n": 50,
+     "k": 3.0
+    },
+    "is": 1.4398931292785513,
+    "oos": 0.7360112366733524,
+    "folds": [
+     -0.6736241976674509,
+     2.076792678124689,
+     2.73909313225494,
+     -0.6404941042242493,
+     2.5949188927230553,
+     0.3520204154884382
+    ],
+    "fold_pos": 4,
+    "entries": 11
+   },
+   "configs_5of6": 4,
+   "entries_total": 4852,
+   "entries_median": 36
+  },
+  {
+   "family": "BollRev",
+   "n": 135,
+   "is_median": -0.050107693268605674,
+   "oos_median": 0.3457650639739349,
+   "is_pos_frac": 0.4666666666666667,
+   "oos_pos_frac": 0.7333333333333333,
+   "rank_ic_mean_of_class": -0.09670329670329669,
+   "best_by_is": {
+    "id": "EQ-Boll-0464",
+    "class": "EQUITY",
+    "params": {
+     "n": 20,
+     "k": 2.5,
+     "hold": 10
+    },
+    "is": 1.2617726599365957,
+    "oos": 0.5153953557257994,
+    "folds": [
+     1.0595448908044882,
+     0.828237754717256,
+     3.4633999767036965,
+     -0.1931920709773226,
+     0.5422417191491681,
+     0.41795584090212945
+    ],
+    "fold_pos": 5,
+    "entries": 9
+   },
+   "configs_5of6": 21,
+   "entries_total": 9052,
+   "entries_median": 49
+  },
+  {
+   "family": "Breakout",
+   "n": 175,
+   "is_median": 0.40556826302058574,
+   "oos_median": 0.2230800533117328,
+   "is_pos_frac": 0.8,
+   "oos_pos_frac": 0.6285714285714286,
+   "rank_ic_mean_of_class": 0.010084033613445365,
+   "best_by_is": {
+    "id": "CR-Brea-1055",
+    "class": "CRYPTO",
+    "params": {
+     "entry": 80,
+     "exit": 5
+    },
+    "is": 1.5424385922353419,
+    "oos": -0.4148227407589776,
+    "folds": [
+     -1.4391422097999114,
+     -0.7838572263465106,
+     2.8746607528622787,
+     1.9616137696253813,
+     -0.822589115618566,
+     -0.05057147640976794
+    ],
+    "fold_pos": 2,
+    "entries": 15
+   },
+   "configs_5of6": 16,
+   "entries_total": 1419,
+   "entries_median": 8
+  },
+  {
+   "family": "MACD",
+   "n": 240,
+   "is_median": 0.27799277061724015,
+   "oos_median": -0.07990284653398017,
+   "is_pos_frac": 0.8083333333333333,
+   "oos_pos_frac": 0.44583333333333336,
+   "rank_ic_mean_of_class": 0.32075553625705605,
+   "best_by_is": {
+    "id": "CR-MACD-1375",
+    "class": "CRYPTO",
+    "params": {
+     "fast": 12,
+     "slow": 21,
+     "signal": 5
+    },
+    "is": 1.2424536641310873,
+    "oos": -0.34449171815131857,
+    "folds": [
+     -0.9371358513790775,
+     1.8592871333465943,
+     3.082636759538289,
+     0.13290918817848685,
+     0.6602598609402485,
+     -0.22486972777707226
+    ],
+    "fold_pos": 4,
+    "entries": 143
+   },
+   "configs_5of6": 22,
+   "entries_total": 12413,
+   "entries_median": 36
+  },
+  {
+   "family": "MeanReversion",
+   "n": 1440,
+   "is_median": 0.28822870136715045,
+   "oos_median": 0.41607289799901037,
+   "is_pos_frac": 0.6715277777777777,
+   "oos_pos_frac": 0.7555555555555555,
+   "rank_ic_mean_of_class": 0.11049052892235696,
+   "best_by_is": {
+    "id": "EQ-Mean-0313",
+    "class": "EQUITY",
+    "params": {
+     "rsi": 5,
+     "buy": 10,
+     "exit": 60,
+     "hold": 10
+    },
+    "is": 1.7374924231359727,
+    "oos": 0.46944002213199865,
+    "folds": [
+     1.9863712087886378,
+     1.261751922252143,
+     3.6262868900668344,
+     1.265459787996435,
+     0.29504277095163467,
+     0.07445758910281737
+    ],
+    "fold_pos": 6,
+    "entries": 18
+   },
+   "configs_5of6": 379,
+   "entries_total": 20916,
+   "entries_median": 10
+  },
+  {
+   "family": "MomentumRotation",
+   "n": 75,
+   "is_median": 0.28935300760991206,
+   "oos_median": 0.43613553890328194,
+   "is_pos_frac": 0.7866666666666666,
+   "oos_pos_frac": 0.7333333333333333,
+   "rank_ic_mean_of_class": 0.1471428571428571,
+   "best_by_is": {
+    "id": "EQ-Mome-0379",
+    "class": "EQUITY",
+    "params": {
+     "lookback": 126,
+     "top": 3
+    },
+    "is": 1.9515297711585573,
+    "oos": 0.4076349850316419,
+    "folds": [
+     0.5296447615656452,
+     2.5962720629408804,
+     3.021402704659739,
+     -0.3483181491174924,
+     2.6155841178131745,
+     -0.2320069277356848
+    ],
+    "fold_pos": 4,
+    "entries": 14
+   },
+   "configs_5of6": 6,
+   "entries_total": 3436,
+   "entries_median": 17
+  },
+  {
+   "family": "Trend",
+   "n": 225,
+   "is_median": 0.6044028710175106,
+   "oos_median": 0.2904739058182195,
+   "is_pos_frac": 0.7511111111111111,
+   "oos_pos_frac": 0.7644444444444445,
+   "rank_ic_mean_of_class": -0.11006587615283267,
+   "best_by_is": {
+    "id": "EQ-Tren-0004",
+    "class": "EQUITY",
+    "params": {
+     "fast": 10,
+     "slow": 200
+    },
+    "is": 2.027084351554328,
+    "oos": 0.46840121672956375,
+    "folds": [
+     1.9157654387041192,
+     2.8215816803576015,
+     3.0248099797075243,
+     -0.13184182609770223,
+     2.005707645354584,
+     0.23248010214523432
+    ],
+    "fold_pos": 5,
+    "entries": 13
+   },
+   "configs_5of6": 21,
+   "entries_total": 2201,
+   "entries_median": 9
+  },
+  {
+   "family": "VolTarget",
+   "n": 80,
+   "is_median": 0.5039227270025677,
+   "oos_median": 0.33496963222866993,
+   "is_pos_frac": 0.7375,
+   "oos_pos_frac": 0.8,
+   "rank_ic_mean_of_class": 0.06941176470588237,
+   "best_by_is": {
+    "id": "EQ-VolT-0481",
+    "class": "EQUITY",
+    "params": {
+     "fast": 20,
+     "slow": 200,
+     "target": 0.25
+    },
+    "is": 1.7469568771301398,
+    "oos": 0.32956152252081955,
+    "folds": [
+     1.8862552791295182,
+     2.4799479669236937,
+     2.555010064288649,
+     -0.2681118370211234,
+     1.840490694974231,
+     -0.10981225552037938
+    ],
+    "fold_pos": 4,
+    "entries": 44
+   },
+   "configs_5of6": 8,
+   "entries_total": 6795,
+   "entries_median": 66
+  }
+ ]
+}

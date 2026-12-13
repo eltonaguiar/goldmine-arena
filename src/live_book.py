@@ -150,29 +150,42 @@ def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     stamp = now.strftime("%Y-%m-%d %H:%M:%SZ")
     state = {"positions": {}}
-    closed = []
+    closed, history = [], []
     if os.path.exists("live.json"):
         try:
             old = json.load(open("live.json"))
             state["positions"] = {p["id"]: p for p in old.get("positions", [])}
             closed = old.get("closed", [])
+            history = old.get("scan_history", [])[-199:]
         except Exception:
             pass
 
-    marks, watching, errors = [], [], []
+    marks, watching, errors, rows = [], [], [], []
+    signals_long = entries = exits = 0
+    last_bars = []
     for pid, sym, cls, kind, f, p1, p2 in UNIVERSE:
+        row = {"id": pid, "symbol": sym, "class": cls, "rule": kind}
         try:
             px, lo, hi, chg, src = quote(sym)
         except Exception as e:
-            errors.append({"id": pid, "symbol": sym, "error": str(e)[:120]})
+            msg = str(e)[:120]
+            errors.append({"id": pid, "symbol": sym, "error": msg})
+            rows.append({**row, "decision": "ERROR", "why": msg, "px": None, "last_bar": None})
             continue
         b = bars(f)
         if not b:
-            errors.append({"id": pid, "symbol": sym, "error": "no cached bars"}); continue
+            errors.append({"id": pid, "symbol": sym, "error": "no cached bars"})
+            rows.append({**row, "decision": "ERROR", "why": "no cached bars",
+                         "px": round(px, 6), "last_bar": None})
+            continue
         side, why, det = signal(kind, b, p1, p2)
         last_bar, last_close = b[-1][0], b[-1][4]
+        last_bars.append(last_bar)
+        if side == "long":
+            signals_long += 1
 
         pos = state["positions"].get(pid)
+        decision = None
         if pos is None and side == "long":
             notional = BUDGET / (1 + COST)
             qty = notional / px
@@ -185,11 +198,15 @@ def main():
                 "quote_source": src,
             }
             state["positions"][pid] = pos
+            entries += 1
+            decision = "NEW_ENTRY"
 
         if pos is None:
             watching.append({"id": pid, "symbol": sym, "class": cls, "rule": kind,
                              "px": px, "chg": chg, "src": src, "why": why,
                              "last_bar": last_bar, "last_close": last_close, **det})
+            rows.append({**row, "decision": "NO_SIGNAL", "why": why,
+                         "px": round(px, 6), "last_bar": last_bar})
             continue
 
         hit, why_out = exit_signal(kind, b, p1, p2)
@@ -207,22 +224,46 @@ def main():
             watching.append({"id": pid, "symbol": sym, "class": cls, "rule": kind,
                              "px": px, "chg": chg, "src": src,
                              "why": f"EXITED: {why_out}", "last_bar": last_bar, "last_close": last_close})
+            exits += 1
+            rows.append({**row, "decision": "EXIT", "why": why_out,
+                         "px": round(px, 6), "last_bar": last_bar})
             continue
 
         upnl = (px - pos["entry_px"]) * pos["qty"] - pos["notional"] * COST
         pct = (px / pos["entry_px"] - 1) * 100
         marks.append({**pos, "px_now": round(px, 6), "chg": chg, "upnl": round(upnl, 2),
-                      "pct": round(pct, 3), "equity": round(pos["notional"] + upnl, 2),
+                      "pct": round(pct, 3), "equity": round(BUDGET + upnl, 2),
                       "why_now": why})
+        rows.append({**row, "decision": decision or "HOLD", "why": why,
+                     "px": round(px, 6), "last_bar": last_bar})
 
     realized = sum(c.get("realized", 0) for c in closed)
+    scan = {
+        "as_of_utc": stamp,
+        "symbols": len(UNIVERSE),
+        "held": len(marks),
+        "signals_long": signals_long,
+        "new_entries": entries,
+        "exits": exits,
+        "no_signal": sum(1 for r in rows if r["decision"] == "NO_SIGNAL"),
+        "errors": sum(1 for r in rows if r["decision"] == "ERROR"),
+        "last_closed_bar": max(last_bars) if last_bars else None,
+        "rows": rows,
+    }
+    history.append({k: scan[k] for k in ("as_of_utc", "symbols", "held", "signals_long",
+                                         "new_entries", "exits", "no_signal", "errors",
+                                         "last_closed_bar")})
     out = {"generated_utc": stamp, "budget_per_book": BUDGET, "cost_bps_per_side": COST * 1e4,
            "positions": marks, "closed": closed, "watching": watching, "errors": errors,
+           "scan": scan, "scan_history": history[-200:],
            "counts": {"opened_total": len(marks) + len(closed), "open": len(marks),
                       "closed": len(closed), "watching": len(watching), "errors": len(errors),
                       "realized": round(realized, 2)}}
     json.dump(out, open("live.json", "w"), indent=1)
     print(f"{stamp}  open={len(marks)}  watching={len(watching)}  errors={len(errors)}")
+    print(f"  SCAN symbols={scan['symbols']} signals_long={scan['signals_long']} "
+          f"new_entries={scan['new_entries']} exits={scan['exits']} "
+          f"no_signal={scan['no_signal']} held={scan['held']} last_bar={scan['last_closed_bar']}")
     for m in marks:
         print(f"  OPEN {m['id']} {m['symbol']:<9} entry {m['entry_px']:>12,.4f} now {m['px_now']:>12,.4f} {m['pct']:+6.2f}%  ${m['upnl']:+7.2f}  @{m['entry_utc']}")
     for w in watching:

@@ -1,16 +1,22 @@
 """A paper-money arena: thousands of parameterised portfolios, one common daily bar set."""
-import json, math, itertools, datetime as dt
+import json, math, itertools, os, datetime as dt
 import numpy as np, pandas as pd
 import collections
 import engine as E
 
 COST=0.0005; START=100_000.0
 SERIES_KEEP=40; LIVE_TOPN=20
+# Leave-one-out hook (survivorship test): GM_EXCLUDE=NVDA rebuilds the roster with
+# that symbol deleted from its class; GM_SUFFIX=_exNVDA writes arena_exNVDA.json /
+# series_all_exNVDA.npz so the baseline artifacts are never overwritten.
+EXCLUDE={x.strip() for x in os.environ.get("GM_EXCLUDE","").split(",") if x.strip()}
+SUFFIX=os.environ.get("GM_SUFFIX","")
 
 def load():
     data={}
     for cls,syms in E.UNIVERSE.items():
         for s in syms:
+            if s in EXCLUDE: print("excluded",cls,s); continue
             try: data[(cls,s)]=E.yahoo(s)
             except Exception as e: print("skip",s,e)
     return data
@@ -110,11 +116,12 @@ def metrics(eq):
 def run():
     data=load(); out={"generated_utc":dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
                       "start_equity":START,"cost_bps":COST*1e4,"portfolios":[],"classes":{},"live":[]}
-    all_rows=[]
+    all_rows=[]; SER={}
     for cls in E.UNIVERSE:
         syms,px=class_frames(data,cls)
         rets={s:px[s]["close"].pct_change().fillna(0) for s in syms}
         n=len(px[syms[0]])
+        G=[]; TU=[]; PS=[]; META=[]
         out["classes"][cls]={"symbols":syms,"start":str(px[syms[0]].index[0].date()),"end":str(px[syms[0]].index[-1].date()),"bars":n}
         cfgs=[]
         for fast,slow in itertools.product([10,15,20,30,40,50,75,100],[60,90,120,150,200,250]):
@@ -152,12 +159,16 @@ def run():
                 w=pd.DataFrame(W,index=mom.index,columns=syms).shift(1).fillna(0)
                 port=(w*mret).sum(axis=1)-w.diff().abs().sum(axis=1).fillna(0)*COST
                 sigs=w
+                gross=(w*mret).sum(axis=1).fillna(0); turn=w.diff().abs().sum(axis=1).fillna(0)
             else:
-                rs=[]; sg={}
+                rs=[]; sg={}; gs=[]; ts=[]
                 for s in syms:
                     g=fn(px[s]); sg[s]=g
-                    rs.append(g*rets[s]-g.diff().abs().fillna(g.abs())*COST)
+                    ds=g.diff().abs().fillna(g.abs())
+                    rs.append(g*rets[s]-ds*COST); gs.append(g*rets[s]); ts.append(ds)
                 port=pd.concat(rs,axis=1).mean(axis=1).fillna(0); sigs=pd.DataFrame(sg).reindex(port.index).fillna(0)
+                gross=pd.concat(gs,axis=1).mean(axis=1).fillna(0)
+                turn=pd.concat(ts,axis=1).mean(axis=1).fillna(0)
             eq=(1+port).cumprod()*START
             m=metrics(eq)
             if not m: continue
@@ -165,6 +176,15 @@ def run():
             # composite: reward risk-adjusted return, punish drawdown & low sample
             row["score"]=round((m["sharpe"]*0.6+m["calmar"]*0.3+m["tail63"]*2 if m["tail63"] is not None else 0)-abs(m["max_dd"])*1.5,3)
             all_rows.append((row,eq,sigs))
+            G.append(gross.reindex(port.index).fillna(0).values.astype("float32"))
+            PS.append(sigs.reindex(port.index).fillna(0).values.astype("float32"))
+            TU.append(turn.reindex(port.index).fillna(0).values.astype("float32"))
+            META.append({"id":row["id"],"class":cls,"family":fam,"params":params})
+        SER[cls]={"dates":[d.strftime("%Y-%m-%d") for d in px[syms[0]].index],
+                  "gross":np.column_stack(G) if G else np.zeros((n,0),"float32"),
+                  "turn":np.column_stack(TU) if TU else np.zeros((n,0),"float32"),
+                  "pos":np.column_stack(PS) if PS else np.zeros((n,0),"float32"),
+                  "meta":META}
         print(cls,"configs",sum(1 for r in all_rows if r[0]["class"]==cls))
     all_rows.sort(key=lambda t:t[0]["score"],reverse=True)
     kept=[]
@@ -196,7 +216,17 @@ def run():
     out["portfolios"]=kept
     out["counts"]={"total":len(kept),"by_class":{c:sum(1 for r in kept if r["class"]==c) for c in E.UNIVERSE},
                    "by_family":dict(sorted(collections.Counter(r["family"] for r in kept).items()))}
-    json.dump(out,open("arena.json","w"),default=str)
+    json.dump(out,open("arena%s.json"%SUFFIX,"w"),default=str)
+    # Gate harness input: per-config GROSS daily returns and per-day turnover, so
+    # folds / PBO / DSR / cost sensitivity are computable for every config, not
+    # just the 40 that keep a published weekly series (research/dsr.md open item).
+    arrs={}
+    for cls,s in SER.items():
+        arrs[cls+"__dates"]=np.array(s["dates"])
+        arrs[cls+"__meta"]=np.array([json.dumps(m,default=str) for m in s["meta"]])
+        arrs[cls+"__gross"]=s["gross"]; arrs[cls+"__turn"]=s["turn"]; arrs[cls+"__pos"]=s["pos"]
+    np.savez_compressed("series_all%s.npz"%SUFFIX,**arrs)
+    print("series_all.npz", sum(len(s["meta"]) for s in SER.values()), "configs", os.path.getsize("series_all.npz")//1024, "KB")
     print("total",len(kept))
     for r in kept[:12]: print(r["id"],r["class"],r["family"],r["params"],"cagr %.1f%% sh %.2f dd %.0f%% score %.2f"%(r["cagr"]*100,r["sharpe"],r["max_dd"]*100,r["score"]))
 

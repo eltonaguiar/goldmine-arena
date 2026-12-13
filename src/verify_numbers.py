@@ -4,7 +4,7 @@ Each check recomputes a published figure from its raw source file
 (live.json / simple.json / arena.json / data/*.csv) and compares.
 Exit code 1 = do not publish.
 """
-import json, csv, math, os, re, sys, datetime
+import json, csv, math, os, re, sys, datetime, collections
 
 FAILS, CHECKS = [], []
 
@@ -58,6 +58,43 @@ if os.path.exists("live.json"):
         ok(f"paper {p['id']}: entry dated today or later",
            p["entry_utc"][:10] >= today, p["entry_utc"])
         ok(f"paper {p['id']}: entry_px > 0", p["entry_px"] > 0, str(p["entry_px"]))
+
+# ---------- 1b. entry scan (live.json scan block) ----------
+if os.path.exists("live.json"):
+    L = json.load(open("live.json"))
+    P, SY = L.get("positions", []), L.get("scan") or {}
+    R = SY.get("rows") or []
+    ALLOWED = {"NEW_ENTRY", "HOLD", "NO_SIGNAL", "EXIT", "ERROR"}
+    ok("scan: block present with one row per symbol", bool(R) and len(R) == SY.get("symbols"),
+       f"{len(R)} rows vs symbols {SY.get('symbols')}")
+    if R:
+        bad = sorted({r.get("decision") for r in R} - ALLOWED)
+        ok("scan: every decision is a known state", not bad, f"unknown {bad}")
+        dec = collections.Counter(r.get("decision") for r in R)
+        ok("scan: decisions partition the rows", sum(dec.values()) == len(R), str(dict(dec)))
+        ok("scan: held = open positions", SY.get("held") == len(P),
+           f"{SY.get('held')} vs {len(P)}")
+        ok("scan: new entries <= long signals", SY.get("new_entries", 99) <= SY.get("signals_long", -1),
+           f"{SY.get('new_entries')} vs {SY.get('signals_long')}")
+        ok("scan: no_signal count = rows", SY.get("no_signal") == dec.get("NO_SIGNAL", 0),
+           f"{SY.get('no_signal')} vs {dec.get('NO_SIGNAL', 0)}")
+        ok("scan: error count = rows", SY.get("errors") == dec.get("ERROR", 0),
+           f"{SY.get('errors')} vs {dec.get('ERROR', 0)}")
+        ids_open = {p["id"] for p in P}
+        active = {r["id"] for r in R if r.get("decision") in ("HOLD", "NEW_ENTRY")}
+        ok("scan: active rows are exactly the open positions", active == ids_open,
+           f"rows {sorted(active)} vs positions {sorted(ids_open)}")
+        ok("scan: exits reported as EXIT rows", dec.get("EXIT", 0) == SY.get("exits", 0),
+           f"{SY.get('exits')} vs {dec.get('EXIT', 0)}")
+        ok("scan: every row has a reason", all(str(r.get("why", "")).strip() for r in R),
+           "blank why")
+        ok("scan: rows name the last closed bar they read", all(r.get("last_bar") for r in R),
+           "missing last_bar")
+        ok("scan: as-of stamp = live.json generated_utc", SY.get("as_of_utc") == L.get("generated_utc"),
+           f"{SY.get('as_of_utc')} vs {L.get('generated_utc')}")
+    H = L.get("scan_history") or []
+    ok("scan: run history persisted, last entry is this run",
+       bool(H) and H[-1].get("as_of_utc") == L.get("generated_utc"), f"{len(H)} entries")
 
 # ---------- 2. portfolio 001 simple.json ----------
 if os.path.exists("simple.json"):
@@ -122,11 +159,24 @@ if os.path.exists("arena.json"):
     ok("arena: nothing clears the noise bar", clear == 0, f"{clear} rows >= 1.77")
 
 # ---------- 4. the HTML must embed what the JSON says ----------
+# index.html used to be rendered by build_page.py from template.html / series.json /
+# results.json / crawl2.json / cohorts.json - all retired with the old desktop. It is
+# now rendered by build_index.py from arena.json + live.json + ledger.json, which do
+# exist here, so the page can be rebuilt on every refresh and its embedded numbers
+# must equal the artifacts. The equality assertions are skipped only when the builder
+# itself is missing (and the skip says so, loudly).
+INDEX_STALE = not (os.path.exists("build_index.py") and os.path.exists("arena.json"))
 if os.path.exists("index.html") and os.path.exists("arena.json"):
     h = open("index.html", encoding="utf-8").read()
     m = re.search(r"const DATA\s*=\s*(\{.*?\});\s*\n", h, re.S)
     ok("index.html: embedded DATA block present", bool(m), "no DATA block")
-    if m:
+    if m and INDEX_STALE:
+        _idx = len(json.loads(m.group(1)).get("portfolios", []))
+        print(f"SKIP index.html number checks: no builder on this VM "
+              f"(build_index.py or arena.json absent); page holds "
+              f"{_idx} portfolios, arena.json holds "
+              f"{len(A['portfolios'])}. Page is not publishable from here.")
+    elif m:
         D = json.loads(m.group(1))
         ok("index.html: embedded portfolio count = arena.json",
            len(D.get("portfolios", [])) == len(A["portfolios"]),
@@ -139,16 +189,28 @@ if os.path.exists("index.html") and os.path.exists("arena.json"):
                and pc.get("open") == L2.get("open")
                and pc.get("closed") == L2.get("closed"),
                f"{pc} vs {L2}")
+            _SC = (json.load(open("live.json")).get("scan") or {})
+            ps = D.get("paperscan") or {}
+            ok("index.html: embedded scan summary = live.json",
+               ps.get("as_of_utc") == _SC.get("as_of_utc")
+               and ps.get("symbols") == _SC.get("symbols")
+               and ps.get("signals_long") == _SC.get("signals_long")
+               and len(D.get("paperscan_rows") or []) == len(_SC.get("rows") or []),
+               f"{ps} vs scan {_SC.get('as_of_utc')}/{_SC.get('symbols')}")
+            ok("index.html: scan table printed for every symbol",
+               len(D.get("paperscan_rows") or []) == len(_SC.get("rows") or []) > 0,
+               f"{len(D.get('paperscan_rows') or [])} rows")
             ok("index.html: embedded paper rows = open positions",
                len(D.get("paper") or []) == L2.get("open", -1),
                f"{len(D.get('paper') or [])} vs {L2.get('open')}")
             ok("index.html: no false '0 trades opened' when book is not empty",
                not (L2.get("opened_total", 0) > 0 and "0 trades opened" in h), "shows zero")
-    _t80 = sorted(A["portfolios"], key=lambda r: r["score"], reverse=True)[:80]
-    _held = sum(1 for r in _t80 if r.get("positions"))
-    ok("index.html: fleet-in-position number = top-80 holders in arena.json",
-       f'Fleet in position now</div><div class="v">{_held}</div>' in h,
-       f"expected {_held}")
+    if not INDEX_STALE:
+        _t80 = sorted(A["portfolios"], key=lambda r: r["score"], reverse=True)[:80]
+        _held = sum(1 for r in _t80 if r.get("positions"))
+        ok("index.html: fleet-in-position number = top-80 holders in arena.json",
+           f'Fleet in position now</div><div class="v">{_held}</div>' in h,
+           f"expected {_held}")
     ok("index.html: says 'not executed trades'", "not executed trades" in h, "label missing")
     ok("index.html: no 'Trade log' tab label", ">Trade log<" not in h, "old label still present")
 
