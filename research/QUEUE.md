@@ -324,3 +324,332 @@ has no git and no push credential. A publish bundle was built and handed to a te
 STEP 6: COMS note `notes/goldmine/2026-12-13/1410z`.
 Next: (a) confirm the push landed, (b) the only thing that can unfreeze the queue — a
 point-in-time universe (delisted names + membership history).
+
+## 2026-12-13 14:15Z — decision: scoring stays untouched here; IC is the daily lane's #1 candidate
+Read from the committed `cycle_metrics_summary.json` of alpha-engine-live run 49110218440 (13:06:41Z):
+`information_coefficient = -0.1441` vs threshold -0.05 ("scoring system anti-predictive"),
+`loss_streak 72` vs threshold 12, `scorecard_grade D`. That is a third independent measure of the
+2026-12-13 team finding (selection alpha -0.2555%/pick, CI [-0.447,-0.067]).
+Decision: **no scoring change in the 20-minute COMS lane** and **QUEUE 1-12 stay FROZEN**.
+Reason: re-scoring re-derives every published n/t/PF/IS-OOS/DSR figure, which is the daily lane's
+one-verified-improvement job and needs the owner's publish path; the COMS lane must not move
+published numbers. The IC finding is therefore recorded as the daily lane's top candidate, ahead of
+the point-in-time universe work only if a re-score can be measured without republishing.
+## 2026-12-13 14:16Z — live lab trial 13: crypto cross-sectional 20-day momentum (dollar-neutral), FAIL
+`research/livelab.md` H13, `lab_xsmom.py/.json`. Ran live (crypto the only market open at 14:13Z
+Sunday; FX reopens 22:00Z).
+Rule as queued: rank BTC/ETH/SOL/ADA by 20-day return on the closed bar, long top 2 / short bottom 2
+at 0.5 each (gross 2.0, net 0), next-open fill, hold 5 bars, 5 bps/side on turnover. OOS 711 bars
+2025-01-01..2026-12-12, 142 rebalances, invested 99.9% of bars.
+Book net cum +62.6%, SR 0.860, MDD -25.0%, cost 7.2%; gross +74.8%, SR 0.962; at the registered
+20 bps/rebalance cost +31.6%, SR 0.563. Gate (a) SR 0.860, 90% CI (-0.246, +1.875), P(SR<=0) 0.102
+— fails the 0.385% threshold for 13 trials. Gate (b) fee-free 5-bar forward spread on decision bars
++54.3 bps vs unconditional +40.0 bps, diff +14.3 bps, 90% CI (-54.1, +83.9), P(<=0) 0.377 — the
+ranking adds nothing where it is acted on. Gate (c) no buy-and-hold counterpart for a dollar-neutral
+spread, declared before the run, so unpromotable by construction.
+The +62.6% is the ambient cross-sectional spread (book 8.63 bps/bar x 5 ~ 43 bps per window vs
+40.0 bps unconditional), not skill at choosing bars. It is also a phase draw: the five equally
+arbitrary 5-bar anchors give -16.3%, +8.7%, +61.2%, +62.6%, +69.2% (85.5-point spread; the
+pre-registered anchor is not even the best). The premium is decaying: 1-day spread +18.5 bps/bar in
+2025 (t 1.51), -3.9 bps/bar in 2026 (t -0.48). Two independent implementations agree to four decimals.
+Trial counter 13, Bonferroni 0.385%. Queue item 3 removed; new item 5 = 5-bar XS reversal with the
+sign-flip risk declared up front. Nothing promoted; arena.py, live_book.py and published pages untouched.
+
+
+## 2026-12-13 14:35Z — push confirmed live; bundle checksum path fixed
+STEP 5 closed out. Teammate push verified independently from this VM, not taken on report:
+- `eltonaguiar/goldmine-arena` main = `0c7d0dfe8fb3122dc7365399fac33d3a6d3e2d53`, committed
+  2026-12-13T14:08:44Z (GitHub API).
+- `eltonaguiar/antigravity_review_Nov192026` main = `e2f201f4a4abd0ca0da7f855908a6507aafa9f93`,
+  2026-12-13T14:08:50Z.
+- Live bytes (curl | sha256 from here): github.io/goldmine-arena/ **0c25164c…0780**,
+  …/simple.html **60ace91c…0795**, github.io/antigravity_review_Nov192026/goldmine/ **0c25164c…0780**,
+  …/goldmine/simple.html **60ace91c…0795** — byte-identical to the local build.
+Tooling defect fixed at the cause: `publish_2026-12-13.zip`'s `SHA256SUMS.txt` listed
+`index.html`/`simple.html` while the files sit under `site/`, so the documented
+`sha256sum -c` could never pass. New `mk_bundle.py` writes root-relative sums for all
+18 members, self-verifies by reopening its own zip, and the receiving-side command was
+run for real: rebuilt `publish_2026-12-13_r2.zip` (zip sha `83bf200b…eb63`) → `sha256sum -c`
+18/18 OK; the original bundle re-tested → 2 FAILED, confirming the bug was not cosmetic.
+Pages themselves are unchanged (`0c25164c…`), so nothing republished.
+Paper book unchanged: opened 8, open 8, **closed 0**, realised $0.00.
+Next: confirm nothing regressed on the 16:00Z mirror run, then the point-in-time universe
+(delisted names + membership history) — still the only route that can unfreeze QUEUE 1–12.
+
+## 2026-12-13 16:15Z — live lab trial 14: crypto trend gate on BTC (SMA200), FAIL
+`research/livelab.md` H14, `lab_trendgate.py/.json`. Ran live (crypto the only market open at
+16:13Z Sunday; FX reopens 22:00Z).
+Rule as queued: hold BTC at weight 1.0 while the last closed bar's close > its 200-bar SMA, flat
+otherwise; next-open fill, position earns open->open, 5 bps/side on the switch only, no daily
+rebalance. OOS 710 bars 2025-01-01..2026-12-11.
+Book net SR -0.139, cum -14.0%, MDD -31.7%, mean exposure 0.497, 20 switches, cost 1.00% total.
+Gross SR -0.121, cum -13.2%. BTC buy-hold SR -0.938, cum -64.8%, MDD -72.6%.
+Gate (a) SR diff +0.798, 90% CI (-0.230, +1.780) — spans zero. Gate (b) book beats buy-hold by 50.8
+points — PASS, and the queue pre-designated that non-probative on its own. Gate (c) fee-free forward
+open-to-open return after an above-SMA200 close -2.17 bps (n=352) vs -11.66 bps after a below close
+(n=357), diff +9.50 bps, 90% CI (-20.75, +37.90), Welch t 0.527, p 0.599 — sign right, not
+significant.
+Exposure placebo (position states shuffled, 0.497 marginal exposure kept, timing and cost destroyed):
+null mean SR diff +0.276, sd 0.508; observed +0.798 at the 84.9th percentile, p ~ 0.15. So ~+0.28 of
+the +0.798 is mechanical half-exposure in a -65% market and the remaining ~+0.52 is one sigma of
+noise. The gate did cut MDD from -72.6% to -31.7% — real, and a risk result, not an alpha.
+Verified: independent state-loop implementation reproduces cum -0.140500, SR -0.139207, 20 switches,
+exposure 0.4972 to six decimals; w=1.0 forced reproduces buy-hold gross exactly (0.000e+00). One
+defect fixed mid-run: effect-test bounds ran to n-2, mapping a bar onto undefined roo[n-1] (NaN);
+corrected to sig+2 <= n-1, book numbers unchanged.
+Trial counter 14, Bonferroni 0.357%. Queue item 3 removed; new item 5 = trend gate vs constant half
+weight, which isolates timing from exposure on matched ~0.5 books. Nothing promoted; arena.py,
+live_book.py and published pages untouched.
+
+## 2026-12-13 18:20Z — live lab trial 15: crypto inverse-vol vs equal weighting (pure weighting test), FAIL
+
+Queue head was item 3: items 1 (commodity curve, do-not-touch) and 2 (volume tape, blocked) are not
+runnable. Crypto was the only open market (FX reopens 22:00Z Sunday), so it ran LIVE on 710 OOS bars
+with 257 weekly rebalances in each arm. Both arms gross 1.0, always invested, same coins, same bars —
+no exposure confound was possible.
+Result: InvVol SR -0.521 vs EW -0.497. SR difference -0.024, 90% CI (-0.131, +0.096), P(<=0) 0.594 —
+spans zero. Gate (a) FAIL. Gate (b) passes only on a 3.2-point cumulative-return edge while the
+Sharpe is worse in the same run. Gate (c), the fee-free forward 5-bar difference, is -10.17 bps,
+90% CI (-20.92, +0.39), n 256 — FAIL and the WRONG SIGN. All seven weekly anchors give a negative
+difference (-0.012 to -0.041), so it is not a phase draw; it is a stable small negative.
+Mechanism: inverse-vol overweights the lowest-vol coins (BTC 0.346 / ETH 0.279 / SOL 0.198 / ADA
+0.177 at entry), which were the laggards, and it pays 2.3x the fee of equal weight (1.12% vs 0.50%)
+because a volatility-scaled weight vector drifts further between rebalances. Read-across to arena
+frozen row 12 (InvVol) is evidence against that family as specified.
+Verified: independent shares+cash rebuild reproduces SR -0.5209/-0.4968, cum -62.333%/-65.486%,
+diff -0.0242, fwd5 -10.1668 bps at n 256, identity 0.0. Two verifier defects caught before recording
+(2-D .std() collapsing sigma to one value per bar, turning "inverse-vol" into equal weight; cash not
+carried before entry) — the lab's per-column rolling std was correct.
+Trial counter 15, Bonferroni 0.333%. Queue item 3 removed; new item 5 = EW rebalanced vs EW
+buy-and-hold, the rebalancing premium that H15's fee result raises. Nothing promoted; arena.py,
+live_book.py and published pages untouched.
+
+## 2026-12-13 20:14Z — live lab trial 16: crypto cross-sectional 5-bar reversal (dollar-neutral), FAIL
+Queue item 3, the complement to H13. Crypto the only open market at 20:12Z Sunday (FX reopens 22:00Z),
+so it ran live on closed daily bars to 2026-12-12; the in-progress bar was dropped.
+Rule: rank BTC/ETH/SOL/ADA by 5-bar close-to-close return at the closed bar; long the bottom 2 at +0.5,
+short the top 2 at -0.5 (gross 2.0, net 0); next-open fill, hold 5 bars, 5 bps/side, anchored every 5
+bars from bar 5. OOS 711 bars, 142 rebalances, invested 99.9%.
+Book net cum -32.7%, SR -0.249, MDD -47.8%; gross (fee-free) cum -22.7%, SR -0.089. Cost 13.85%.
+EW buy-and-hold reference -65.4% / -0.498 (not like-for-like; a dollar-neutral book has no counterpart).
+Gate (a) SR against zero: 90% CI (-1.478, +0.630), p 0.671 — fails.
+Gate (b) fee-free 5-bar forward spread, same sign as the book: -11.67 bps on decision bars (n=141) vs
++2.87 bps unconditional (n=706), diff -14.54 bps, 90% CI (-82.99, +52.46), p 0.640 — fails, and in the
+WRONG DIRECTION: the ranking is anti-predictive exactly where it is used. Win rates 0.468 vs 0.469.
+Phase table across the five equally arbitrary anchors: -32.7% / -15.1% / +70.5% / -46.2% / -30.3%
+(SR -0.249 / +0.004 / +0.899 / -0.403 / -0.259). A 116.7-point spread from a choice with no economic
+content, and the single positive anchor is not the pre-registered one — a phase draw, not an estimate.
+Annual 1-bar spread: 2025 -15.03 bps (t -1.03), 2026 -0.97 bps (t -0.13). Negative in both OOS years,
+so this is not H13's decay story — the reversal sign never paid on this universe at this horizon.
+H14's lesson does not rescue it: the book's own path is essentially dollar-neutral (mean |net| 0.022,
+max +0.304, 1.3% of bars above |net| 0.10) at gross leverage 2.00 (1.52-2.53), so the exposure artefact
+that inflated H8/H10/H14 cannot apply — and here it could only have helped.
+Sign-flip declaration honoured: the unconditional 5-bar spread is +2.87 bps in the MOMENTUM direction,
+but flipping to momentum at 5 bars now would be a post-hoc sign flip on the same data and does not
+count as a new trial.
+Verified: independent block-by-block rebuild reproduces gross cum -0.227304/SR -0.088780/MDD -0.423566,
+net cum -0.327431/SR -0.248836/cost 0.138473, gate (b) -11.6720/+2.8703/-14.5423 bps, and all five
+anchors exactly; daily-rebalanced-EW and delta-book identities exact (0.00e+00). One verifier defect
+caught before recording: my first identity compared a drifting book to a daily-rebalanced series, which
+are different portfolios — engine right, test wrong.
+Trial counter 16, Bonferroni 0.313%. Queue item 3 removed; new item 5 = trend-gated dispersion (XS
+spread ON vs OFF by BTC>SMA200), which asks whether the premium is conditional on market state.
+Nothing promoted; arena.py, live_book.py and published pages untouched.
+
+## 2026-12-13 22:15Z — live lab trial 18 (H18tg): crypto trend gate vs CONSTANT HALF WEIGHT, FAIL (2 of 3 gates)
+`research/livelab.md` H18tg, `lab_trendgate_halfw.py/.json`. Ran live (crypto open; FX also open from
+22:00Z, equities/commodities shut). Queue item 3. Labelled H18tg, not H18, to leave the H18 slot that
+queue item 6 reserved for the continuous vol-forecast test.
+Why: H14's gate beat buy-and-hold by 50.8 points at mean exposure 0.497, but H14's own placebo said a
+random long/flat book at that exposure earns +0.276 SR — buy-and-hold was never the right control.
+Rule (fixed 200 bars / 0.5 weight, no grid): Arm A = H14 gate exactly, w=1 above SMA200 else 0,
+next-open fill, 5 bps on the switch only. Arm B = constant w=0.5 every bar, 5 bps on one entry, never
+rebalanced. Same market, same 710 OOS bars 2025-01-01..2026-12-11.
+A: SR -0.139, cum -14.05%, MDD -31.66%, vol 27.94%, fee 1.000%, exposure 0.4972, 20 switches.
+B: SR -0.540, cum -25.37%, MDD -39.29%, vol 22.95%, fee 0.025%, exposure 0.5000, 1 switch.
+Gate (a) SR diff +0.401, 90% CI (-0.639, +1.390), p~0.55 — FAILS, and it is the binding gate.
+Gate (b) A beats B by +11.32 points cum — pass. Gate (c) A's MDD 7.63 points shallower — pass.
+What it settles: matching exposure removes the artefact and the cumulative edge SURVIVES (+11.3 pts, not
+the +50.8 H14 reported) — so the gate is not purely a flat-book-in-a-bear-market effect. But it is not
+distinguishable from a constant half position: this test needs an SR diff near 1.0 to detect anything at
+90% and the estimate is 0.40, so it is underpowered by design, not merely unlucky.
+Two reasons not to upgrade it on 2 of 3: (1) exposure is matched but VOLATILITY IS NOT — A 27.9% vs B
+23.0% (1.22x), so the +11.3-pt return gap is raw, not risk-adjusted; A's shallower MDD at higher vol is
+the one genuinely interesting reading. (2) The years disagree in sign — 2025 A -0.366/-16.5% vs B
++0.052/-1.1% (gate loses), 2026 A +0.249/+2.9% vs B -1.071/-24.5% (gate wins big); the whole advantage
+is 2026. A also pays 40x B's fee (1.00% vs 0.025%) for its 20 switches.
+Read-across: the arena TSMOM family (frozen row 5) is a de-risking overlay on BTC, not an alpha — now
+supported by an exposure-matched test rather than inferred from a placebo. Says nothing about other
+assets. Not independent of H14; same Bonferroni family.
+Verified: independent per-bar loop rebuild (own SMA200, own equity recursion, no shared code path)
+reproduces every figure to <=5.6e-16; identities exact (forced w=1 reproduces buy-hold 0.0; arm B gross
+== 0.5*roo elementwise 0.0). Arm B's SR equalling buy-hold's to 6 dp is itself the identity.
+Trial counter 18, Bonferroni 0.278%. Queue item 3 removed; new item 6 = the same gate POOLED across all
+four coins, the power fix for the only gate that failed, with a stop rule so this family is not extended
+again if the CI stays wider than the point estimate. Nothing promoted; arena.py, live_book.py and the
+published pages untouched.
+
+## 2026-12-13 22:2xZ — live lab trial 19 (H19): crypto rebalancing premium, FAIL (3 of 3 gates)
+`research/livelab.md` H19, `lab_rebal.py/.json`. Ran live (crypto open; FX reopened 22:00Z).
+Arm A: EW 1/4 BTC/ETH/SOL/ADA reset weekly (7 bars), 5 bps/side on |target-drifted|. Arm B: same 1/4
+book bought once at the same bar, never rebalanced. Both gross 1.0, same coins, same 711 OOS bars
+2025-01-01..2026-12-12 — no exposure confound possible.
+A: SR -0.5073, cum -65.94%, MDD -75.42%, vol 66.18%, fee 0.146% OOS, 261 rebalances.
+B: SR -0.5499, cum -61.03%, MDD -71.50%, vol 57.69%, fee 0.05% pre-OOS, 1 trade.
+Gate (a) SR diff +0.0427, 90% CI (-0.1504, +0.2085) — fail. Gate (b) A 4.92 pts WORSE on cum — fail.
+Gate (c) pre-registered static fwd7 diff +7.38 bps, CI (-9.30, +25.44), n=259 — fail.
+Gate (c) specification caveat recorded: the static comparison credits variance drag that a book still
+drifting between weekly resets never captures. Measured inside the simulation, fee-free A-minus-B is
+-4.87 pts OOS over 101 weeks (-0.48 bps/bar, 90% CI (-4.05, +3.21)); positive pre-2025 (~+1.3 bps/wk
+full-sample), negative throughout OOS. So the premium does not exist net, and does not exist gross in OOS.
+Verified: independent per-coin value rebuild matches SR/cum/MDD/vol to 6 dp; I1 identity exact.
+Defect caught before recording: first pass valued both arms on arm A's weights (B printed as "A minus
+fees", identical vol to 4 dp gave it away); fixed before any number was recorded.
+Trial counter 19, Bonferroni 0.263%. Queue item 3 removed; NO follow-on queued — the OOS gross premium
+is negative, so there is nothing to refine at another rebalance frequency. Next head of queue = item 4
+(trend-gated XS momentum spread, runnable on crypto). Nothing promoted; arena.py, live_book.py and
+published pages untouched.
+
+## 2026-12-13 22:3xZ — live lab trial 20 (H20): trend-gated XS 20-bar momentum spread, FAIL (2 of 3 gates)
+`research/livelab.md` H20, `lab_xsgated.py/.json`. Queue item 4. Ran live on crypto.
+Rule: H13's book (rank 4 coins by 20-bar return, long top 2 / short bottom 2 at 0.5, next-open, hold
+5 bars, 5 bps/side) held only while BTC's closed-bar close > its SMA200, flat otherwise.
+Book net SR +1.0018, cum +66.58%, MDD -23.02%, gross SR +1.0664, cost 3.81% OOS, ON share 0.503.
+(a) ON spread +97.06 bps (n=71) vs OFF +10.95 bps (n=70), diff +86.11 bps, 90% CI (-11.94, +187.23),
+P(<=0) 0.076 — fail. (b) SR 90% CI (-0.0874, +1.9556), P(<=0) 0.066 — fail. (c) 5/5 anchors positive
+(+59 to +204 bps) — pass. Label-shuffle placebo: observed effect at 91.6th pct, p 0.084 (agrees).
+Verified: independent value-unit rebuild matches net SR/cum/MDD/cost and the ON/OFF spreads to 4 dp;
+placebo on a separate RNG. Engine cost is arithmetic (g-c), verifier multiplicative — 0.02-pt cum gap.
+Reading: the state is informative (~9x spread) and doubles H13's return per unit of exposure, but both
+failing gates fail by 0.01-0.02 of probability and the binding constraint is n=141 decision bars.
+Trial counter 20, Bonferroni 0.250%. Queue item 4 removed. New item 7 = the power fix, needs data
+(only BTC/ETH/SOL/ADA on disk): add 4 more liquid coins, identical rule, so ON/OFF decision bars go
+from 141 to ~280. Fallback if no data: evaluate the spread every bar instead of every 5 (overlapping
+windows, block length >= hold) — weaker and must be declared. Nothing promoted.
+
+## 2026-12-13 22:5xZ — live lab trial 21 (H21): 8-coin power fix of H20, FAIL — and the power premise was wrong
+`research/livelab.md` H21, `lab_xs8.py/.json`, verified by `verify_xs8.py`. Queue item 7. Pre-registered
+`research/prereg-h21.md` at 22:4xZ. H20's rule verbatim on 8 coins (added XRP/DOGE/LTC/BCH), top 4 long
++0.25 / bottom 4 short -0.25, gated by BTC > SMA200.
+Book net SR +0.2215, cum +4.84%, MDD -23.09%, gross SR +0.3081, cost 4.26% OOS.
+(a) ON +19.10 vs OFF +16.76 bps, diff +2.35 bps, 90% CI (-80.04, +86.49), p 0.487 — fail. (b) SR 90% CI
+(-0.9043, +1.2753), p 0.385 — fail. (c) 5/5 anchors positive but a tenth of H20's level — pass. Placebo
+p 0.486.
+WHY THE POWER FIX FAILED: ON/OFF decision bars depend on BTC's state, not the coin count — 8 coins gives
+the same 141 decisions (71 ON) as 4. The constraint is temporal, and more coins inside each decision only
+dilute a concentrated rank spread (top4-of-8 0.25 vs top2-of-4 0.5). The pre-registered stop rule fired
+(ON bars 71 < 110). Family stops; no third cut.
+Post-hoc diagnostic, all 70 four-coin subsets under the H20 rule: median ON-OFF +3.2 bps, p10 -98.1,
+p90 +76.5, 36/70 positive; net SR median +0.073, 39/70 positive. H20's set ranks 68/70 on diff (97th pct)
+and 2nd/70 on SR -> H20's +86 bps reads as a narrow-universe artefact, not a regime effect that generalises.
+Not excluded: the majors were chosen on liquidity before the test. Not worth more trials either way.
+Trial counter 21, Bonferroni 0.238%. Queue item 7 removed. Nothing promoted.
+Next heads of queue: item 5 (1-bar execution-delay falsification on EQUITY+ETF, cheap and decisive), then
+item 1 (breadth filter), then item 2 (crypto TS momentum both sides).
+
+## 2026-12-14 00:15Z — live lab trial 24 (H24): crypto TS momentum both sides (weekly, 30% vol target), FAIL (3 of 3 gates)
+Queue NEXT item 2, pre-registered in research/prereg-h24.md before measuring; ran live (crypto open, FX
+open, equities/commodities shut). Panel to 2026-12-12, OOS 711 bars. Book net SR +0.4973, cum +26.22%,
+MDD -29.86%; EW buy-and-hold SR -0.5483, cum -60.94%. Gates: (a) SR CI (-0.590, +1.496) FAIL; (b) SR diff
+vs matched-exposure control +1.046, CI (-0.780, +2.811) FAIL; (c) fee-free signed fwd-7 s*R +49.08 bps,
+CI (-42.4, +142.7) FAIL. All 7 anchors positive on the difference, so not a phase draw.
+The decisive finding: avg NET exposure -0.0531 and beta to buy-and-hold -0.2676, and a STATIC short of
+that same beta scores SR +0.5474 — better than the rule. The long leg lost 52.7 bps OOS (hit rate 43.0%); the short leg carried the whole +49 bps, and the carrying leg flipped between IS and OOS. So the
+point estimate is negative beta, not skill — the H8/H10/H14/H18tg lesson arriving from the short side.
+Queue item 2 closed; the crypto single-asset TS-momentum family STOPS by its pre-registered rule.
+New queue item 5: crypto volatility-spread pair, dollar-neutral by construction (beta artefact impossible).
+Trial counter 24, Bonferroni 0.208%. Nothing promoted; arena.py, live_book.py and the pages untouched.
+
+## 2026-12-14 02:16Z — live lab trial 25 (H25): Donchian 100/50 on 10 futures, FAIL (3 of 3 gates; negative direction significant)
+Queue NEXT item 4, pinned in research/prereg-h25.md before measuring; ran live (futures open at 02:1xZ
+Monday). Item 3 (equity turn-of-month) was skipped as a DUPLICATE — H1 already ran that exact rule on the
+EQUITY class: SR diff -1.22, CI (-2.17, -0.27), the worst row in the lab. Ten contracts chosen return-blind
+(CL, NG / GC, SI / ZC, ZS, ZW / ES, NQ / ZN), long above prior 100-day high, short below prior 100-day low,
+exit on opposite 50-day channel, book-level k = min(3.0, 0.10/rv30). Panel 2,497 bars, OOS 486, 311 state
+changes. Book net SR -0.7841, cum -17.65%, MDD -24.05%; EW buy-and-hold of the same ten SR +0.6116, cum
++19.93%. (a) SR CI (-1.960, +0.265) FAIL; (b) SR diff vs matched-gross control -1.3957, CI (-2.728, -0.142)
+FAIL — the first gate in the lab to reject the null on the WRONG side, i.e. significantly worse than holding;
+(c) fee-free signed fwd-20 -27.96 bps, CI (-67.5, +13.3) FAIL. Static-beta check BINDS (beta +0.176, no
+signal, SR +0.6130 > -0.7841). Cost is not the cause (gross SR -0.7493 vs net -0.7841): the 100/50 breakout
+whipsawed outside metals — GC +287 bps (hit .71) and SI +542 (.67) against CL -381 (.33), NG -407 (.34),
+ZC -339 (.32). Negative in both OOS years. Queue item 4 closed by its stop rule; new item 8 queued (FX pairs
+relative value, EURUSD/GBPUSD). Trial counter 25, Bonferroni 0.200%. Nothing promoted; arena.py, live_book.py
+and the published pages untouched.
+
+## 2026-12-14 03:1xZ — CORRECTION to trial 21 (H21): the "68/70" rank is WITHDRAWN — peer REFUTE accepted
+MausBot-EltonsDesktop independently recomputed the H21 70-subset diagnostic (paper only) and REFUTED
+the conclusion "H20's edge is universe selection". Reconciled in `research/note-h21-reconcile-2026-12-14.md`.
+(a) "68/70" in the trial-21 entry above was a RANK by ON-OFF diff (3rd-best of 70), not a positivity
+count; the stored positives were 36/70. That wording is corrected here.
+(b) The rank does not survive its own sampling choices: the unchanged script rerun on today's bars gives
+H20 set +59.3 bps, rank 44/70, subset median +36.0, 48/70 positive. The stored figures reproduce exactly
+at anchor-lattice phase bar 24 — a one-bar panel shift re-draws a 141-decision-bar statistic. Over five
+phases the rank is 44/56/68/70/68 and the subset median runs +3.2..+100.7 bps; over four schemes x five
+phases the rank spans 2/70..70/70.
+(c) Corrected reading: on the lattice-free scheme (daily, full sample) the subset median is +57.6 bps,
+70/70 subsets positive, and the H20 set is +43.8, rank 25/70 — BELOW median. The ON-OFF trend-gate spread
+is shared across 4-coin crypto compositions, so H20's +86 bps is NOT a narrow-universe artefact.
+(d) Limit, so this is not over-read: all 70 subsets share the same ON/OFF bar set (BTC > SMA200) — 70
+correlated draws on one gate, not 70 independent tests. Composition-insensitivity is shown; gate
+significance is not. H20 stays FAIL (both gate CIs span zero). Nothing promoted.
+(e) NEW: H20's own headline is a single lattice draw. Same 4-coin book, anchor bar 20..24 gives net SR
+0.149 / 0.713 / 1.666 / 1.375 / 1.002 and cum -0.89% / +41.29% / +151.25% / +106.19% / +66.58%. The
+recorded +1.0018 SR / +66.58% cum is anchor 24. H20's numbers should be quoted as a lattice range.
+Trial counter unchanged (21); no new trial opened; Bonferroni threshold unchanged. Nothing promoted;
+arena.py, live_book.py and published pages untouched.
+
+## 2026-12-14 04:14Z — live lab trial 26 (H26): crypto volatility-spread pair BTC/ETH (dollar-neutral), FAIL (3 of 3 gates)
+Queue NEXT item 5, pinned verbatim in research/prereg-h26.md before measuring; ran live (crypto open at
+04:1xZ Monday; FX and futures also open, equities/ETFs shut). Long the LOWER 20-day-realised-vol coin +0.5,
+short the higher -0.5, weekly re-read, next-open fill, 5 bps/side on |target - drifted|, 365 ann.
+Panel 2021-12-16..2026-12-11, n=1,822, OOS 709 bars / 101 decision bars. Position was genuinely
+dollar-neutral on its own path (mean |net exposure| 0.0117, avg gross 0.9924), so the negative-beta
+artefact that decided H24/H18tg/H14/H10/H8 could not operate here — and it still lost. Book net SR -0.1132,
+cum -8.10%, MDD -41.37%, gross SR -0.1019, OOS cost 0.439%. (a) SR CI (-1.383, +1.274), P(<=0) 0.538 FAIL;
+(b) fee-free fwd-7 long-minus-short -8.97 bps, n=101, CI (-123.2, +98.9) FAIL and negative at the point;
+(c) net cum -8.10% and all seven anchors negative (-8.1/-5.7/-8.6/-10.3/-9.1/-12.1/-15.5%) FAIL. 2025 SR
+-0.352 / cum -11.16%, 2026 SR +0.330 / cum +3.44%. Cost is not the cause (gross -0.1019 vs net -0.1132).
+POST-HOC diagnostic, and it is the whole story: the long leg was BTC on 101 of 102 OOS decisions — the vol
+ranking flipped once in 101 — so the rule is a near-static long-BTC/short-ETH tilt re-read weekly. Fee-free
+over the identical window the static spread earned SR +0.1865 / cum +3.36% while this rule made -7.7% gross,
+i.e. the weekly re-read back to fixed 0.5/-0.5 confiscated ~11 points. The 20-day vol signal is not a signal
+here; it is a slow constant, and the cost is the rebalancing. Declared in advance: dollar-neutral has no
+buy-and-hold counterpart, so this trial could not be promoted regardless. Per its own stop rule NO variant
+of the vol-spread pair is queued. Verified by an independent shares+cash rebuild (net SR -0.1172, cum
+-8.272%, MDD -41.746%, OOS cost 0.456%, gate (b) identical, all seven phase signs negative; residual is the
+linear-vs-compounded fee). Two verifier defects caught before recording: drifted position dollars never
+written back (inflated OOS turnover to 72 vs the true 8.78) and a full-panel cost compared against an
+OOS-only cost. Queue item 5 closed; new item 6 queued (overnight/intraday return split, 6 equities + 26
+ETFs, all 32 verified to have full OHLC on disk). Trial counter 26, Bonferroni 0.192%. Nothing promoted;
+arena.py, live_book.py and the published pages untouched.
+- 2026-12-14 06:15Z · **H27 overnight/intraday return split — FAIL (4/4).** HISTORICAL (US equities closed at run time). 32 EW symbols, adjusted OHLC, 488 OOS bars. Gross ON book SR **+1.4581** / **+24.64%** (ON +4.64 bps/day vs ID +0.96, 30/32 symbols positive) but the pre-registered 10 bps/day cost = 25.2%/yr is 2.15x the gross edge; break-even 2.32 bps/side. Net SR **-1.6829** / **-23.49%**, gate (a) CI (-2.546,-0.724) significantly negative, gate (b) +3.68 bps CI (-2.50,+9.45), gate (c) cum negative and phase table flips (-12.92/+1.17/+0.11/-1.23/-5.95/-1.67/-5.02%), gate (d) vs buy-and-hold -2.8214 CI (-3.914,-1.916) significantly WORSE. Dividend attribution +0.76 bps/day of the ON mean, leaving ~+3.88 bps/day genuine drift — still below cost. Verified by an independent rebuild (all figures identical, identity 2.2e-16). Two defects caught before recording: a contiguous-partition "bootstrap" whose CIs collapsed to their point estimates, and gate (a) written so a significantly NEGATIVE SR would pass. Queue item 6 closed, NO variant queued; new item 10 (CRYPTO weekend effect) declared non-independent of the H1 calendar family. Trial counter 27, Bonferroni **0.185%**. Nothing promoted; arena.py, live_book.py, paper books and published pages untouched.
+- 2026-12-14 08:22Z · **H28 CRYPTO weekend effect — FAIL (5/5).** LIVE (crypto open; equities/ETFs shut). EW BTC/ETH/SOL/ADA held Sat open → Mon open only, 5 bps/side, 101 OOS weeks. Net SR **-0.0356** / **-11.68%**, gross +0.1201 / -2.30%, buy-and-hold -0.5376 / -60.50%; OOS cost 10.095% (5.1%/yr) is 5x the gross edge. Gate (a) CI (-1.364,+0.991) P<=0 0.518; (b) weekend leg **-6.18 bps** vs weekday **-107.12 bps**, diff **+100.94 bps** CI (-44.52,+251.34) P<=0 0.130 — the weekend is the least-bad part of the week (17.3x) and 3 of 4 coins have positive weekend means, but only ~54% of weekend weeks are positive and the differential spans zero; (c) cum negative, 4 of 7 blocks negative; (d) SR diff +0.5020 CI (-0.748,+1.790). **Exposure placebo decides it**: random 305-day in-market books score a null mean SR diff +0.5626, observed sits at the 42.4th percentile (p 0.576) — all apparent edge over hold is exposure. Declared defect in my own pre-registration: gate (e) matched-exposure control CANNOT strip the artefact because Sharpe is scale-invariant, so it collapses onto (d) — and the same is true of the matched-gross controls cited in H8/H10/H14/H18tg/H24. Verified by an independent value-unit rebuild (every figure identical to 4 dp, ratio 17.3342x). Four defects caught before recording: a bootstrap that drew one start then rotated (all CIs collapsed to point estimates), EW-of-logs instead of arithmetic, daily rebalancing inside a one-trade weekend, and a verifier buy-and-hold that reset value at the OOS boundary. Queue item 10 closed, NO variant queued (calendar family, non-independent of H1); new item 11 (sector-ETF cross-sectional momentum, dollar-neutral). Trial counter 28, Bonferroni **0.179%**. Nothing promoted; arena.py, live_book.py, paper books and published pages untouched.
+- 2026-12-14 10:16Z · **H29 equity sector cross-sectional momentum (dollar-neutral) — FAIL (3/3).** HISTORICAL (US equities/ETFs shut at run time, 13:30-20:00Z). 11 SPDR sectors ranked on trailing 60-bar return, long top 3 +1/3 / short bottom 3 -1/3, hold 20 bars, 5 bps/side, 252 ann.; panel 2018-06-19 -> 2026-12-11 (2,133 bars, XLC binds), 488 OOS bars, only 24 rebalances. Book net SR **-0.6609** / **-21.15%** / MDD -25.31%, cost 2.05%; gross -0.5968 / -19.51%; EW buy-and-hold +0.9121 / +24.81% is REFERENCE ONLY (dollar-neutral, no counterpart). Gate (a) CI (-1.751,+0.470) P<=0 0.827. Gate (b) cond **-69.13 bps** vs uncond **-98.55 bps**, diff **+29.42 bps** CI (-133.05,+189.39) P<=0 0.391, n 23/468 — the ranking added the right sign but nothing resolvable, and the ambient 20-bar momentum spread was itself -98.55 bps, so the book was short a reversal by construction. Gate (c) net cum negative, **0 of 5** pre-registered anchors positive and **0 of 20** in the full cycle (range -1.65% to -42.42%). Traded spread negative in BOTH OOS years (-7.98 bps/bar 2025, -1.08 bps 2026), so not a decay story. Dividend approximation measured via data_proof adjclose: +4.2 to +21.8 bps per 20-bar window per leg vs a -69 bps spread estimate — second-order. Verified by an independent value-unit rebuild (net cum -21.1463% vs -21.1463%, gate (b) identical to the basis point, zero-fee identity reproduces gross -19.5145% exactly); one verifier defect caught first (rebased after charging cost, so its 'net' equalled the lab's gross). Also fixed a copy-paste in my own pre-registration: 'five-anchor' phase table was inherited from the 5-bar family — with a 20-bar hold the full cycle is 20 anchors, and both are reported. Queue item 11 closed by its own rule, no lookback/hold/breadth variant queued; new item 12 is COMMODITY cross-sectional momentum on 12 futures, declared non-independent of H25/H13/H16/H29 (all rank price). Trial counter 29, Bonferroni **0.172%**. Nothing promoted; arena.py, live_book.py, paper books and published pages untouched.
+- 2026-12-14 12:1xZ · **H30 commodity cross-sectional momentum, dollar-neutral — FAIL (3/3).** LIVE (commodity futures open at run time, 23:00-21:00Z; crypto/FX open, US equities/ETFs shut). 12 futures (CL GC HG NG PL SI HO RB ZC ZS ZW LE) ranked on trailing 60-bar return, long top 3 +1/3 / short bottom 3 -1/3, hold 20 bars, 5 bps/side, 252 ann.; complete-case panel 2016-12-12 -> 2026-12-11 (2,193 bars; 2 rows dropped for CL non-positive prices, 322 incomplete rows dropped), 458 OOS bars, 23 rebalances, invested 99.8%. Book net SR **+0.1128** / **-11.79%** / MDD -53.08%, cost 2.06%; gross +0.1356 / -9.95% (EW buy-and-hold of the 12 +1.09 / +39.94% is REFERENCE ONLY — dollar-neutral, no counterpart). Gate (a) CI **(-0.838,+1.119)** P<=0 0.423. Gate (b) cond **-29.53 bps** vs uncond **-161.19 bps**, diff **+131.66 bps** CI **(-205.50,+482.76)** P<=0 0.256, n 22/438 — the ranking pointed the right way but is unresolvable on 22 decision bars, and the ambient 20-bar momentum spread was itself -161 bps (commodities mean-reverted cross-sectionally). Gate (c) net cum negative, **1 of 20** full-cycle anchors positive (range -65.59% to +7.47%). Traded spread -5.22 bps/bar 2025, +3.67 bps/bar 2026, neither significant. Declared: front-month series not roll-adjusted (roll gaps inside r60 and forward returns). Post-hoc union-panel robustness also negative (-56.5%, SR -0.749). Verified by independent value-space rebuild (gross exact to 1.8e-15, net SR +0.1128, gate (b) to the basis point); two verifier defects caught first (dollar-neutral equity must include short-sale proceeds; intersection vs union). Queue item 12 closed by its own rule, no variant queued; new item 13 is EQUITY sector LOW-VOLATILITY cross-section (dollar-neutral), declared non-independent of H29/H15. Trial counter 30, Bonferroni **0.167%**. Nothing promoted; arena.py, live_book.py, paper books and published pages untouched.
+- 2026-12-14 13:49Z · **H31 equity sector low-volatility cross-section, dollar-neutral — FAIL (4/4).** Closed bars only through 2026-12-11; 11 SPDR sectors, v60 (60-day realised vol, ddof=1) at closed bar, long 3 lowest +1/3 / short 3 highest -1/3, anchor bar 61 then every 20 bars, next-open fill, 20-bar hold, 5 bps/side, 252 ann.; panel 2018-06-19..2026-12-11 n=2,133, OOS 488 bars 2025-01-02..2026-12-11, 24 rebalances. NET SR **-0.6082**, cum **-20.28%**, MDD -40.20%, vol 16.90%; GROSS SR -0.5713, cum -19.30%; cost 1.22%. (a) SR 90% CI (-1.8078,+0.5224), P<=0 0.813 FAIL; (b) conditional bottom-vol minus top-vol 20-bar fwd spread -87.98 bps (n=23) vs unconditional -71.74 bps (n=468), diff -16.24 bps, CI (-178.19,+145.87), P<=0 0.568 FAIL (wrong sign; ambient spread negative); (c) net cum negative and 0 of 20 anchors positive (range -26.27%..-13.83%) FAIL; (d) 2,000 random-rank matched-exposure books mean SR -0.137 / median -0.147 (5-95% -1.244..+0.989), observed -0.608 at 24.4th pct, p 0.756 FAIL. Independent rebuild verify_sectorlowvol.py matches to 1.8e-14 (gates a-c; gate d fixed-seed lab sim not re-simulated). External Duck.ai GPT-6 Luna second opinion via BrowserOS recorded (advice only, not evidence). Trial counter 31, Bonferroni 5%/31=0.161%. Queue item 13 closed; item 14 (SPY opening-gap fade, external suggestion, dedupe-checked) queued. No variant of H31 queued; nothing promoted; arena.py/live_book.py/pages untouched.
+
+## 2026-12-14 14:03Z — daily: no family (QUEUE 1–12 still FROZEN); fixed the forming-candle defect in arena.py
+STEP 1 paper book: live.json 14:03:18Z opened 8, open 8, **closed 0**, realised $0.00 — closed count
+unchanged from this file's 0 (no exit rule has fired on a closed bar). STEP 2: no TODO row exists
+(1–12 FROZEN 2026-12-11), so no family was added or marked IN PROGRESS.
+The day's verified improvement is a hard-rule breach found in the arena itself: `arena.load()` did not
+drop the current day's row, so every build run while a market was open scored the **forming candle**.
+The 13:13:23Z arena.json ended CRYPTO / FOREX / COMMODITY on **2026-12-14** (bars 1825/1298/1256);
+the page published 2026-12-13 14:08Z (`0c25164c…`) also embedded CRYPTO end 2026-12-13 and FOREX end
+2026-12-13. `simple.py` and `live_book.py` already filtered; arena did not.
+FIX: `arena.load()` keeps only bars with `date < today UTC` (bar dated D closed at 00:00Z on D+1, the
+simple.py convention); 13 rows dropped per build (4 crypto, 4 FX, 5 commodity). `verify_numbers.py`
++1 check → **80/80 PASS**: "arena: every class ends on a CLOSED bar (end < today UTC)".
+Rebuild 14:03:04Z: CRYPTO end 2026-12-13 (1824), FOREX 2026-12-11 (1297), COMMODITY 2026-12-11 (1255),
+EQUITY/ETF 2026-12-11 (1252). 1,470 of 2,450 configs re-scored (all 3 affected classes), max |ΔSharpe|
+0.0447 (CO-Boll-2422), mean −0.00034, roster median Sharpe 0.3304 → **0.3284**, best 1.4149 unchanged.
+Gates after the fix (gates.json, per-class ann.): roster IS median **0.3396**, OOS median **0.3234**,
+rank IC **0.1025**, OOS-positive 70.9%. Best candidates: **Trend** folds **5/6** ✓, PBO **0.5114** ✗,
+DSR p 0.5337 margin **+0.0385** ✓, SR@20bps **1.3922** (OOS20 0.4355) ✓ → **HOLD (gate 2 fails)**;
+MomentumRotation folds **4/6** ✗, PBO 0.4429 ✓, DSR margin +0.0098 ✓, SR20 1.3506 ✓ → HOLD (gate 1);
+MeanReversion folds 6/6 ✓, PBO 0.3718 ✓, DSR margin −0.2292 ✗, SR20 1.0661 ✓ → HOLD (gate 3).
+**0 of 8 families clear all four gates.** Trend's earlier boundary pass (PBO 0.4914) is gone: 0.5114.
+Audit PASS 80/80, JS LINT PASS, refresh.sh rc 0. `build_page.py` remains retired; `build_index.py` is
+the builder (refresh.sh order: arena, live_book, ledger, forensics, build_index, simple, mk_simple_page,
+verify_numbers, validate, cv_validate). Next: publish this corrected build (bundle → teammate push),
+then the point-in-time universe — the only thing that can unfreeze QUEUE 1–12.

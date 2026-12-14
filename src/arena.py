@@ -13,12 +13,27 @@ EXCLUDE={x.strip() for x in os.environ.get("GM_EXCLUDE","").split(",") if x.stri
 SUFFIX=os.environ.get("GM_SUFFIX","")
 
 def load():
+    """Daily bars, CLOSED only.
+
+    HARD RULE: a daily bar dated D is closed once its UTC day has ended (00:00Z on D+1).
+    That is the convention simple.py and live_book.py already use. The vendor returns the
+    current day's row as a partial candle (crypto 24/7; FX and futures from 22:00Z/23:00Z
+    Sunday; equities from the 13:30Z open). Before 2026-12-14 this function kept it, so a
+    build run during the session scored the forming bar: arena.json ended CRYPTO / FOREX /
+    COMMODITY on 2026-12-14 at 13:13Z and every metric drifted with the time of day.
+    """
     data={}
+    today=dt.datetime.now(dt.UTC).date()
     for cls,syms in E.UNIVERSE.items():
         for s in syms:
             if s in EXCLUDE: print("excluded",cls,s); continue
-            try: data[(cls,s)]=E.yahoo(s)
-            except Exception as e: print("skip",s,e)
+            try: df=E.yahoo(s)
+            except Exception as e: print("skip",s,e); continue
+            n0=len(df); df=df[df.index.date < today]
+            if len(df) < n0:
+                print("drop forming bar",cls,s,"%d row(s); last closed %s"%(n0-len(df),df.index[-1].date()))
+            if len(df)==0: print("skip",s,"no closed bars"); continue
+            data[(cls,s)]=df
     return data
 
 def class_frames(data, cls):

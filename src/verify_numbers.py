@@ -157,6 +157,14 @@ if os.path.exists("arena.json"):
        max(r["total"] for r in P) < 1_000_000, f"max total {max(r['total'] for r in P):.0f}")
     clear = sum(1 for r in P if r["sharpe"] >= 1.77)
     ok("arena: nothing clears the noise bar", clear == 0, f"{clear} rows >= 1.77")
+    # HARD RULE: signals from closed bars only. A daily bar dated D is closed once its UTC
+    # day has ended (00:00Z on D+1); today's row is a forming candle and must never be scored.
+    # Added 2026-12-14 after the 13:13Z build ended CRYPTO/FOREX/COMMODITY on 2026-12-14.
+    today_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    ends = {c: v.get("end") for c, v in A.get("classes", {}).items()}
+    ok("arena: every class ends on a CLOSED bar (end < today UTC)",
+       bool(ends) and all(str(e)[:10] < today_utc for e in ends.values()),
+       f"{ends} vs today {today_utc}")
 
 # ---------- 4. the HTML must embed what the JSON says ----------
 # index.html used to be rendered by build_page.py from template.html / series.json /
