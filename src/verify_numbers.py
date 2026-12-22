@@ -212,7 +212,7 @@ if os.path.exists("index.html") and os.path.exists("arena.json"):
                len(D.get("paper") or []) == L2.get("open", -1),
                f"{len(D.get('paper') or [])} vs {L2.get('open')}")
             ok("index.html: no false '0 trades opened' when book is not empty",
-               not (L2.get("opened_total", 0) > 0 and "0 trades opened" in h), "shows zero")
+               not (L2.get("opened_total", 0) > 0 and re.search(r"(?<!\d)0 trades opened ·", h)), "shows zero")
     if not INDEX_STALE:
         _t80 = sorted(A["portfolios"], key=lambda r: r["score"], reverse=True)[:80]
         _held = sum(1 for r in _t80 if r.get("positions"))
@@ -234,6 +234,22 @@ if os.path.exists("simple.html"):
         if L3.get("closed", 0) == 0:
             ok("simple.html: zero-closed warning present",
                "No completed trades yet" in h, "warning missing")
+
+# ---------- 5. research/QUEUE.md paper-book line must agree with live.json ----------
+# The queue header carries a human-readable mirror of the paper book counts. It went
+# stale when the first exit fired (said "0 (opened 8, open 8)" while live.json had
+# 2 closed / 10 opened / 8 open / $53.51 realised). sync_queue_book.py rewrites it from
+# live.json on every refresh; this check fails the audit if the two ever disagree.
+if os.path.exists("research/QUEUE.md") and os.path.exists("live.json"):
+    _L = json.load(open("live.json"))
+    _c = _L.get("counts", {})
+    _q = open("research/QUEUE.md", encoding="utf-8").read()
+    _m = re.search(r"^- closed trades at last review:(.*)$", _q, re.M)
+    _want = (f"**{_c.get('closed')}** (opened {_c.get('opened_total')}, open {_c.get('open')}, "
+             f"closed {_c.get('closed')}, realized ${float(_c.get('realized', 0)):.2f})")
+    ok("research/QUEUE.md: closed-trades line = live.json counts",
+       bool(_m) and _m.group(1).strip() == _want,
+       f"{( _m.group(1).strip() if _m else 'line missing')} vs {_want}")
 
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:

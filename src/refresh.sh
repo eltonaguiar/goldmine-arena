@@ -1,46 +1,110 @@
-#!/bin/bash
-# Rebuild the paper-money arena from fresh bars and mirror it to GitHub Pages.
+#!/usr/bin/env bash
+# Rebuild + verify the paper-trading arena, then report publish status.
+# Numbers are only ever quoted from verify_numbers.py; nothing is pushed here
+# because this VM has no git binary and no push credential.
 set -uo pipefail
 cd /home/cua/workspace/goldmine || exit 1
 LOG=refresh.log
-say(){ echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
-say "=== refresh start ==="
 
-# 1. age the price cache so engine.yahoo() refetches instead of using 6h-old bars
-python3 - <<'PY'
-import glob, os
-for p in glob.glob("data/*.csv"):
-    os.utime(p, (0, 0))
-print("cache aged:", len(glob.glob("data/*.csv")), "files")
-PY
-
-# 2. rebuild arena -> arena.json, results.json, series.json
-if ! python3 arena.py >>"$LOG" 2>&1; then say "arena.py FAILED"; exit 2; fi
-say "arena.json $(python3 -c 'import json;a=json.load(open("arena.json"));print(a["counts"]["total"],"portfolios",a["generated_utc"])')"
-
-# 3. refresh the paper book FIRST so the pages read today's marks, not last cycle's
-if ! python3 live_book.py >>"$LOG" 2>&1; then say "live_book.py FAILED"; exit 3; fi
-say "paper book $(python3 -c 'import json;c=json.load(open("live.json"))["counts"];print(c)')"
-
-# 3b. rebuild the backtest round-trip ledger from the engine (never reused from disk)
-if ! python3 ledger.py >>"$LOG" 2>&1; then say "ledger.py FAILED"; exit 4; fi
-
-# 3c. rebuild pages
-if ! python3 build_page.py >>"$LOG" 2>&1; then say "build_page.py FAILED"; exit 5; fi
-if ! python3 simple.py >>"$LOG" 2>&1; then say "simple.py FAILED"; exit 6; fi
-if ! python3 mk_simple_page.py >>"$LOG" 2>&1; then say "mk_simple_page.py FAILED"; exit 7; fi
-
-# 3d. NUMBER AUDIT - every published figure recomputed from source. No pass, no publish.
-if ! python3 verify_numbers.py >>"$LOG" 2>&1; then
-  say "NUMBER AUDIT FAILED - not pushing. See verify_numbers.py output:"
-  python3 verify_numbers.py 2>&1 | grep FAIL | head -20 | tee -a "$LOG"
-  exit 8
+exec 9>/tmp/goldmine-refresh.lock
+if ! flock -n 9; then
+  echo "$(date -u +%FT%TZ) SKIP: another refresh already holds the lock"; exit 0
 fi
-say "number audit $(python3 verify_numbers.py 2>&1 | head -1)"
 
-# 4. same JS syntax gate the Pages build runs, so a bad build never reaches main
-if ! python3 ci/js_lint.py index.html simple.html >>"$LOG" 2>&1; then say "js_lint FAILED - not pushing"; exit 6; fi
+run() {
+  local f="$1"
+  echo "--- $(date -u +%FT%TZ) python3 $f"
+  python3 "$f"
+  local rc=$?
+  if [ "$rc" -ne 0 ]; then
+    echo "FAILED: python3 $f exited $rc"
+    echo "ABORT: stopped before the next step"
+    exit 1
+  fi
+  echo "ok: $f"
+}
 
-# 5. mirror
-if ! python3 push_pages.py >>"$LOG" 2>&1; then say "push FAILED"; exit 7; fi
-say "=== refresh done: $(grep -c . <<< "$(tail -2 $LOG)") ==="
+# A page builder failing must not hide the number audit: the audit is the gate
+# that decides whether anything may be published. Record the degradation, keep
+# going, and let the audit's own verdict stand.
+run_optional() {
+  local f="$1"
+  echo "--- $(date -u +%FT%TZ) python3 $f (optional)"
+  python3 "$f"
+  local rc=$?
+  if [ "$rc" -ne 0 ]; then
+    echo "DEGRADED: python3 $f exited $rc - page not rebuilt; continuing to the number audit"
+    DEGRADED="$DEGRADED $f"
+    return 0
+  fi
+  echo "ok: $f"
+}
+
+DEGRADED=""
+{
+  echo "########## refresh $(date -u +%FT%TZ)"
+  echo "--- age price cache so daily bars are refetched (engine.yahoo refetches past 6h)"
+  find data -maxdepth 1 -name '*.csv' -exec touch -d '7 hours ago' {} + 2>/dev/null || true
+
+  run arena.py
+  run live_book.py
+  run ledger.py
+  # Mirror the paper book counts into the QUEUE.md header (checked again by
+  # verify_numbers.py, so a stale header fails the audit instead of shipping).
+  run sync_queue_book.py
+  # forensics.json must be recomputed before the page is rendered, or the
+  # Forensics panel would quote a previous build's numbers.
+  run_optional forensics.py
+  # index.html is rendered by build_index.py from arena.json + live.json +
+  # ledger.json (the artifacts that exist here) plus research/gates.json when
+  # present. build_page.py is retired: its five inputs died with the old desktop
+  # and its page was frozen at a roster the arena no longer contains.
+  run build_index.py
+  run simple.py
+  run_optional mk_simple_page.py
+
+  echo "--- $(date -u +%FT%TZ) python3 verify_numbers.py"
+  if ! python3 verify_numbers.py; then
+    echo "FAILED: the number audit did not pass - nothing may be published"
+    echo "ABORT: stopped at the number audit"
+    exit 1
+  fi
+  echo "NUMBER AUDIT: PASS"
+
+  # Gate readings are recomputed from series_all.npz on every refresh so a stale
+  # gates.json can never be quoted; a failure here is reported, not fatal, and
+  # never weakens the audit above.
+  run_optional validate.py
+  run_optional cv_validate.py
+
+  echo "--- JavaScript syntax check of the published pages"
+  python3 - <<'PY'
+import re,subprocess,tempfile,os,sys
+bad=[]
+for page in ["index.html","simple.html","portfolio.html","portfolios.html","validation.html","repeat.html","prompts.html"]:
+    if not os.path.exists(page): continue
+    html=open(page,encoding="utf-8",errors="replace").read()
+    for i,m in enumerate(re.finditer(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", html, re.S|re.I)):
+        code=m.group(1)
+        if not code.strip(): continue
+        with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:
+            f.write(code); p=f.name
+        r=subprocess.run(["node","--check",p],capture_output=True,text=True)
+        if r.returncode!=0:
+            bad.append(f"{page} block {i}: {r.stderr.strip().splitlines()[:3]}")
+        os.unlink(p)
+print("JS LINT: PASS" if not bad else "JS LINT: FAIL\n"+"\n".join(bad))
+sys.exit(1 if bad else 0)
+PY
+  if [ $? -ne 0 ]; then echo "ABORT: JavaScript syntax check failed"; exit 1; fi
+
+  if [ -n "$DEGRADED" ]; then
+    echo "PAGES: NOT fully rebuilt - degraded steps:$DEGRADED (see DEGRADED lines above)"
+  else
+    echo "PAGES: rebuilt and verified"
+  fi
+  echo "PUBLISH_SKIPPED: this VM has no git binary and no push credential, so nothing was pushed. The public site still shows the last successful push."
+  echo "########## done $(date -u +%FT%TZ)"
+} >> "$LOG" 2>&1
+
+tail -n 12 "$LOG"
