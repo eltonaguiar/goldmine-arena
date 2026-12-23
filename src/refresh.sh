@@ -76,6 +76,10 @@ DEGRADED=""
   # never weakens the audit above.
   run_optional validate.py
   run_optional cv_validate.py
+  # samples/arena_top20.json and samples/gates_summary.json are built from
+  # arena.json + research/gates.json; refresh them after the gates are rewritten
+  # so the published samples never lag the gate readings.
+  run_optional samples_top20.py
 
   echo "--- JavaScript syntax check of the published pages"
   python3 - <<'PY'

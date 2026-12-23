@@ -80,6 +80,8 @@ def main():
 
     # ---------- gates ----------
     gates_html = ""
+    npass = 0
+    nfam = 0
     if Gj:
         cv = Gj["cv"]; pan = {f["family"]: f for f in Gj["panel"]["families"]}
         def yn(b): return "<span class='pill grn'>pass</span>" if b else "<span class='pill' style='border-color:#5c1d1d;color:#ff8a8a'>fail</span>"
@@ -94,6 +96,7 @@ def main():
                       f"<td>{num(f['best_sr20_ann'])}</td>"
                       f"<td>{yn(f['gate1_5of6'])} {yn(f['gate2_pbo'])} {yn(f['gate3_dsr'])} {yn(f['gate4_cost20'])}</td></tr>")
         npass = sum(1 for f in cv["families"] if f["gate1_5of6"] and f["gate2_pbo"] and f["gate3_dsr"] and f["gate4_cost20"])
+        nfam = len(cv["families"])
         gates_html = f"""
 <div class="card">
   <h2>Promotion gates — all four, every family</h2>
@@ -202,6 +205,12 @@ def main():
   <p class="hint">Dropped for this build: <code>research/forensics.json</code> is missing, so no figure is printed rather than quoting a stale one. Run <code>python3 forensics.py</code> to regenerate it.</p>
 </div>
 """
+    gate_banner = (f"{npass} of {nfam} families clear all four promotion gates, but every "
+                   f"figure is still an in-sample backtest with no forward record, so nothing "
+                   f"here is a proven edge — treat the leaderboard as a list of hypotheses."
+                   if npass else
+                   "No family on this page clears all four promotion gates, so nothing here is "
+                   "a proven edge — treat the leaderboard as a list of hypotheses.")
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goldmine Lab — paper-money arena</title>
@@ -231,7 +240,7 @@ footer{{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}}
 a{{color:#58a6ff}}
 </style></head><body><div class="wrap">
 <div class="honest" style="border:1px solid #7f1d1d;background:#1c0f0f;color:#fca5a5;padding:10px 14px;border-radius:10px;margin:0 0 16px;font-size:13px;line-height:1.45">
-<b>Read this before the numbers.</b> Every figure below is an <b>in-sample backtest</b> on daily bars with next-open fills and 5 bps per side. These are <b>not executed trades</b> and there is no forward record. No family on this page clears all four promotion gates, so nothing here is a proven edge — treat the leaderboard as a list of hypotheses.</div>
+<b>Read this before the numbers.</b> Every figure below is an <b>in-sample backtest</b> on daily bars with next-open fills and 5 bps per side. These are <b>not executed trades</b> and there is no forward record. {gate_banner}</div>
 <header>
   <div><h1>Goldmine <span>Lab</span></h1><div class="sub">Paper-money arena &middot; {counts['total']:,} portfolios &middot; {A['classes'][classes[0]]['start']} → {A['classes'][classes[0]]['end']} &middot;
   <a href="simple.html">the $500 book</a> &middot; <a href="validation.html">validation notes</a> &middot; <a href="repeat.html">repeat winners</a></div></div>

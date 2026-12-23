@@ -251,6 +251,31 @@ if os.path.exists("research/QUEUE.md") and os.path.exists("live.json"):
        bool(_m) and _m.group(1).strip() == _want,
        f"{( _m.group(1).strip() if _m else 'line missing')} vs {_want}")
 
+# ---------- 6. samples/gates_summary.json must agree with research/gates.json ----------
+# refresh.sh ran validate.py and cv_validate.py but never rebuilt samples/, so the
+# published gate summary sat at 2026-12-12 while research/gates.json moved on
+# (samples showed 0 of 8 families passing while gates.json had Trend passing all four).
+if os.path.exists("research/gates.json") and os.path.exists("samples/gates_summary.json"):
+    _G = json.load(open("research/gates.json"))
+    _S = json.load(open("samples/gates_summary.json"))
+    _cv = _G["cv"]
+    _npass = sum(1 for f in _cv["families"] if f["gate1_5of6"] and f["gate2_pbo"]
+                  and f["gate3_dsr"] and f["gate4_cost20"])
+    ok("samples/gates_summary.json: families_passing_all_four = research/gates.json",
+       _S.get("families_passing_all_four") == _npass,
+       f"{_S.get('families_passing_all_four')} vs {_npass}")
+    ok("samples/gates_summary.json: pbo_by_class = research/gates.json",
+       _S.get("pbo_by_class") == _cv.get("pbo_by_class"),
+       f"{_S.get('pbo_by_class')} vs {_cv.get('pbo_by_class')}")
+    _sf = {f["family"]: f for f in _S.get("families", [])}
+    _bad = [f["family"] for f in _cv["families"]
+            if f["family"] not in _sf
+            or (_sf[f["family"]].get("gate1_5of6"), _sf[f["family"]].get("gate2_pbo"),
+                _sf[f["family"]].get("gate3_dsr"), _sf[f["family"]].get("gate4_cost20"))
+            != (f["gate1_5of6"], f["gate2_pbo"], f["gate3_dsr"], f["gate4_cost20"])]
+    ok("samples/gates_summary.json: per-family gate flags = research/gates.json",
+       not _bad, f"mismatch {_bad}")
+
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:
     if not good:

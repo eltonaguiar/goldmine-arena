@@ -52,8 +52,8 @@ per-family PBO, DSR, 5-of-6 folds, the 20 bps re-price, plus PBO by class — co
 - Out-of-sample = bars after 2024-12-31; a family is never promoted on in-sample numbers.
 - `verify_numbers.py` must pass before any push. No pass, no publish.
 
-## Current headline numbers (2026-12-10)
+## Current headline numbers (2026-12-23 01:13Z refresh)
 
-2,450 portfolios, 5 classes x 490, 8 families. Best Sharpe 1.445, 75th percentile 0.581,
-median 0.322. Four rows clear the multiple-testing bar of 1.39. Live book: 8 open, 0 closed,
-12 on watch, $0 realized. Backtest ledger: 178 round trips across 12 portfolios.
+2,450 portfolios, 5 classes x 490, 8 families. Best Sharpe 1.407, 75th percentile 0.544,
+median 0.277. Three rows clear the multiple-testing bar of 1.39. Live book: 8 open, 2 closed
+(10 opened), 12 on watch, $53.51 realized. Backtest ledger: 178 round trips across 12 portfolios.
