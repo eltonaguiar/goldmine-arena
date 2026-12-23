@@ -318,6 +318,80 @@ if os.path.exists("validation.html") and os.path.exists("arena.json") and os.pat
     ok("validation.html: no retired 4,330-config roster figures", not _retired,
        "found %s" % _retired)
 
+# ---------- 8. detail data, portfolio pages and repeat.html must match arena.json ----------
+# data/index.json + data/dNNN.json were written 2026-12-11 for the retired 4,330-config /
+# 3,880-id roster (2,197 current ids missing, 3,627 stale ids, ids mapped to different
+# parameters) and repeat.html embedded the same retired roster. src/build_detail_data.py
+# and src/build_repeat.py now rebuild them from arena.json + series_all.npz + data/*.csv.
+if os.path.exists("arena.json") and os.path.exists("data/index.json"):
+    _A2 = json.load(open("arena.json"))
+    _I = json.load(open("data/index.json"))
+    _ids = {p["id"] for p in _A2["portfolios"]}
+    _gen2 = _A2["generated_utc"].replace("+00:00", "Z")
+    ok("data/index.json: generated_utc = arena.json",
+       _I.get("generated_utc") == _gen2, f"{_I.get('generated_utc')} vs {_gen2}")
+    ok("data/index.json: ids exactly the arena.json roster",
+       set(_I.get("meta", {})) == _ids and set(_I.get("chunk_of", {})) == _ids
+       and _I.get("n") == len(_ids),
+       f"meta {len(_I.get('meta', {}))} chunk_of {len(_I.get('chunk_of', {}))} n {_I.get('n')} vs arena {len(_ids)}")
+    _class_len = {c: v["bars"] for c, v in _A2["classes"].items()}
+    ok("data/index.json: calendar length per class = arena.json bars",
+       all(len(_I.get("cal", {}).get(c, [])) == n for c, n in _class_len.items()),
+       str({c: len(_I.get("cal", {}).get(c, [])) for c in _class_len}))
+    _pmap = {p["id"]: p for p in _A2["portfolios"]}
+    _mism = [pid for pid, m in _I.get("meta", {}).items()
+              if pid not in _pmap
+              or m.get("c") != _pmap[pid]["class"] or m.get("f") != _pmap[pid]["family"]
+              or abs(m.get("tot", 0) - round(_pmap[pid]["total"], 4)) > 1e-6
+              or abs(m.get("sh", 0) - round(_pmap[pid]["sharpe"], 3)) > 1e-6
+              or abs(m.get("cagr", 0) - round(_pmap[pid]["cagr"], 4)) > 1e-6
+              or abs(m.get("dd", 0) - round(_pmap[pid]["max_dd"], 4)) > 1e-6]
+    ok("data/index.json: meta class/family/total/cagr/sharpe/dd = arena.json", not _mism,
+       f"mismatch {_mism[:5]}")
+    _chunks = sorted(set(_I.get("chunk_of", {}).values()))
+    _missing_files = [c for c in _chunks if not os.path.exists(os.path.join("data", c + ".json"))]
+    ok("data/index.json: every chunk file exists", not _missing_files, str(_missing_files[:5]))
+    _on_disk = sorted(f[:-5] for f in os.listdir("data")
+                       if f.startswith("d") and f.endswith(".json"))
+    ok("data/index.json: no stale chunk files on disk", _on_disk == _chunks,
+       f"disk {len(_on_disk)} vs index {len(_chunks)}")
+    _bad = []
+    _seen = set()
+    _trades = 0
+    for c in _chunks:
+        fp = os.path.join("data", c + ".json")
+        if not os.path.exists(fp):
+            continue
+        _doc = json.load(open(fp)).get("p", {})
+        for pid, v in _doc.items():
+            _seen.add(pid)
+            _trades += len(v.get("t", []))
+            if _I["chunk_of"].get(pid) != c:
+                _bad.append((pid, c))
+            if not v.get("s") or any(len(t) != 7 for t in v.get("t", [])):
+                _bad.append((pid, "shape"))
+    ok("data/dNNN.json: every chunk id maps back and has 7-field trades",
+       not _bad and _seen == _ids, f"bad {_bad[:5]} seen {len(_seen)} of {len(_ids)}")
+if os.path.exists("repeat.html") and os.path.exists("arena.json") and os.path.exists("data/index.json"):
+    _R = open("repeat.html", encoding="utf-8").read()
+    _m = re.search(r"const D = (\{.*?\});\n", _R, re.S)
+    ok("repeat.html: embedded const D present", bool(_m), "missing")
+    if _m:
+        _RD = json.loads(_m.group(1))
+        _ids2 = {p["id"] for p in _A2["portfolios"]}
+        _gen3 = _A2["generated_utc"].replace("+00:00", "Z")
+        ok("repeat.html: generated_utc = arena.json",
+           _RD.get("generated_utc") == _gen3, f"{_RD.get('generated_utc')} vs {_gen3}")
+        ok("repeat.html: n_total = arena.json portfolio count",
+           _RD.get("n_total") == len(_ids2), f"{_RD.get('n_total')} vs {len(_ids2)}")
+        _stale = [r["id"] for r in _RD.get("rows", []) if r["id"] not in _ids2]
+        ok("repeat.html: every repeat row id is in arena.json", not _stale, str(_stale[:5]))
+        _mism2 = [r["id"] for r in _RD.get("rows", [])
+                   if r["id"] in _pmap and abs(r.get("total", 0) - round(_pmap[r["id"]]["total"], 4)) > 1e-6]
+        ok("repeat.html: row total = arena.json total", not _mism2, str(_mism2[:5]))
+        ok("repeat.html: no retired 4,330-config roster figures",
+           "4,330" not in _R and "4330" not in _R, "found 4,330")
+
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:
     if not good:
