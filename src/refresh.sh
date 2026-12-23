@@ -80,6 +80,9 @@ DEGRADED=""
   # repeat.html were from the retired 4,330-config / 3,880-id roster too.
   run_optional src/build_detail_data.py
   run_optional src/build_repeat.py
+  # samples/live.json + samples/ledger_sample.json + the "(current book: ...)"
+  # line in BLOCKERS.md / prompts.html are refreshed from live.json / ledger.json.
+  run_optional src/samples_live.py
 
   echo "--- $(date -u +%FT%TZ) python3 verify_numbers.py"
   if ! python3 verify_numbers.py; then

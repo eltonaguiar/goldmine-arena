@@ -392,6 +392,37 @@ if os.path.exists("repeat.html") and os.path.exists("arena.json") and os.path.ex
         ok("repeat.html: no retired 4,330-config roster figures",
            "4,330" not in _R and "4330" not in _R, "found 4,330")
 
+# ---------- 9. samples/live.json, samples/ledger_sample.json and the book line in BLOCKERS/prompts ----------
+# Both samples were written 2026-12-11 (8 open / 0 closed / $0 realized) and went stale when
+# the first exits fired; src/samples_live.py refreshes them on every refresh.
+if os.path.exists("live.json") and os.path.exists("samples/live.json"):
+    _L9 = json.load(open("live.json"))
+    _S9 = json.load(open("samples/live.json"))
+    ok("samples/live.json: generated_utc = live.json",
+       _S9.get("generated_utc") == _L9.get("generated_utc"),
+       f"{_S9.get('generated_utc')} vs {_L9.get('generated_utc')}")
+    ok("samples/live.json: counts = live.json",
+       _S9.get("counts") == _L9.get("counts"),
+       f"{_S9.get('counts')} vs {_L9.get('counts')}")
+    ok("samples/live.json: open position ids = live.json",
+       [x.get("id") for x in _S9.get("positions", [])] == [x.get("id") for x in _L9.get("positions", [])],
+       f"{[x.get('id') for x in _S9.get('positions', [])]} vs {[x.get('id') for x in _L9.get('positions', [])]}")
+    ok("samples/live.json: closed ids = live.json",
+       [x.get("id") for x in _S9.get("closed", [])] == [x.get("id") for x in _L9.get("closed", [])],
+       f"{[x.get('id') for x in _S9.get('closed', [])]} vs {[x.get('id') for x in _L9.get('closed', [])]}")
+    _book = "(current book: %s open, %s closed, %s watching)" % (
+        _L9["counts"].get("open"), _L9["counts"].get("closed"), _L9["counts"].get("watching"))
+    for _fn in ("BLOCKERS.md", "prompts.html"):
+        if os.path.exists(_fn):
+            _txt = open(_fn, encoding="utf-8").read()
+            ok(f"{_fn}: current book line = live.json counts", _book in _txt,
+               f"expected {_book!r}")
+if os.path.exists("ledger.json") and os.path.exists("samples/ledger_sample.json"):
+    _G9 = json.load(open("ledger.json"))
+    _LS = json.load(open("samples/ledger_sample.json"))
+    ok("samples/ledger_sample.json: first 3 portfolios of ledger.json",
+       _LS == _G9[:3], f"{[x.get('id') for x in _LS]} vs {[x.get('id') for x in _G9[:3]]}")
+
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:
     if not good:

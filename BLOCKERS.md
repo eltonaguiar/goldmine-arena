@@ -78,7 +78,7 @@ You are a statistician helping me size a live paper-trading record so that it ca
 
 Read first:
 - https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/src/live_book.py  (entry/exit rules; signal() and exit_signal())
-- https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/samples/live.json  (current book: 8 open, 0 closed, 12 watching)
+- https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/samples/live.json  (current book: 8 open, 2 closed, 12 watching)
 - https://raw.githubusercontent.com/eltonaguiar/goldmine-arena/main/research/audit.md  (finding on day-level profit factor vs trade-level stats)
 
 Current state: 20 candidate symbols across 5 classes, one $500 book per position, 5 bps per side, fills at the next bar's open after a closed-bar signal. Rules: RSI(2) < 10 mean reversion (exit RSI > 60 or 5 bars), SMA50 > SMA200 trend (exit on the cross), 20-day breakout (exit on a 10-day low). Today 8 positions are open, 0 are closed, and 12 symbols are on watch because the mean-reversion trigger rarely fires in this tape. The backtest ledger holds 178 round trips across 12 portfolios, but the live book records no trade-level statistics. My audit showed a backtest win rate of 67% on RSI(3)<5 collapsing to about 38% once fills move to the next open.

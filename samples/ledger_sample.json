@@ -1,5 +1,153 @@
 [
  {
+  "id": "ET-Mean-0742",
+  "class": "ETF",
+  "family": "MeanReversion",
+  "params": {
+   "rsi": 4,
+   "buy": 15,
+   "exit": 60,
+   "hold": 5
+  },
+  "trades": [
+   {
+    "symbol": "SPY",
+    "entry": "2026-12-17",
+    "exit": "2026-12-21",
+    "entry_px": 702.6192,
+    "exit_px": 731.34,
+    "ret": 4.09,
+    "days": 4
+   },
+   {
+    "symbol": "QQQ",
+    "entry": "2026-11-24",
+    "exit": "2026-12-02",
+    "entry_px": 638.925,
+    "exit_px": 664.3007,
+    "ret": 3.97,
+    "days": 8
+   },
+   {
+    "symbol": "IWM",
+    "entry": "2026-11-24",
+    "exit": "2026-12-01",
+    "entry_px": 262.9535,
+    "exit_px": 273.0824,
+    "ret": 3.85,
+    "days": 7
+   },
+   {
+    "symbol": "EEM",
+    "entry": "2026-11-24",
+    "exit": "2026-12-02",
+    "entry_px": 56.388,
+    "exit_px": 58.9619,
+    "ret": 4.56,
+    "days": 8
+   },
+   {
+    "symbol": "SPY",
+    "entry": "2026-11-23",
+    "exit": "2026-12-01",
+    "entry_px": 721.9762,
+    "exit_px": 733.1298,
+    "ret": 1.54,
+    "days": 8
+   },
+   {
+    "symbol": "GLD",
+    "entry": "2026-11-20",
+    "exit": "2026-11-30",
+    "entry_px": 326.98,
+    "exit_px": 331.26,
+    "ret": 1.31,
+    "days": 10
+   },
+   {
+    "symbol": "TLT",
+    "entry": "2026-11-16",
+    "exit": "2026-11-23",
+    "entry_px": 78.8726,
+    "exit_px": 80.43,
+    "ret": 1.97,
+    "days": 7
+   },
+   {
+    "symbol": "QQQ",
+    "entry": "2026-11-09",
+    "exit": "2026-11-13",
+    "entry_px": 661.4856,
+    "exit_px": 687.3405,
+    "ret": 3.91,
+    "days": 4
+   },
+   {
+    "symbol": "EEM",
+    "entry": "2026-11-09",
+    "exit": "2026-11-13",
+    "entry_px": 59.2972,
+    "exit_px": 60.0565,
+    "ret": 1.28,
+    "days": 4
+   },
+   {
+    "symbol": "QQQ",
+    "entry": "2026-10-20",
+    "exit": "2026-10-27",
+    "entry_px": 714.004,
+    "exit_px": 713.8741,
+    "ret": -0.02,
+    "days": 7
+   },
+   {
+    "symbol": "EEM",
+    "entry": "2026-10-19",
+    "exit": "2026-10-26",
+    "entry_px": 62.9361,
+    "exit_px": 60.4411,
+    "ret": -3.96,
+    "days": 7
+   },
+   {
+    "symbol": "IWM",
+    "entry": "2026-10-16",
+    "exit": "2026-10-23",
+    "entry_px": 274.407,
+    "exit_px": 273.7398,
+    "ret": -0.24,
+    "days": 7
+   },
+   {
+    "symbol": "IWM",
+    "entry": "2026-10-02",
+    "exit": "2026-10-07",
+    "entry_px": 281.1895,
+    "exit_px": 277.126,
+    "ret": -1.45,
+    "days": 5
+   },
+   {
+    "symbol": "TLT",
+    "entry": "2026-09-30",
+    "exit": "2026-10-07",
+    "entry_px": 76.8988,
+    "exit_px": 75.5292,
+    "ret": -1.78,
+    "days": 7
+   },
+   {
+    "symbol": "GLD",
+    "entry": "2026-09-30",
+    "exit": "2026-10-07",
+    "entry_px": 384.39,
+    "exit_px": 374.97,
+    "ret": -2.45,
+    "days": 7
+   }
+  ]
+ },
+ {
   "id": "EQ-Mean-0156",
   "class": "EQUITY",
   "family": "MeanReversion",
@@ -11,12 +159,21 @@
   },
   "trades": [
    {
+    "symbol": "JPM",
+    "entry": "2026-12-16",
+    "exit": "2026-12-21",
+    "entry_px": 290.01,
+    "exit_px": 305.0,
+    "ret": 5.17,
+    "days": 5
+   },
+   {
     "symbol": "MSFT",
     "entry": "2026-12-08",
     "exit": "2026-12-10",
     "entry_px": 461.89,
-    "exit_px": 453.413,
-    "ret": -1.84,
+    "exit_px": 452.72,
+    "ret": -1.99,
     "days": 2
    },
    {
@@ -135,163 +292,6 @@
     "exit_px": 98.2613,
     "ret": -1.73,
     "days": 7
-   },
-   {
-    "symbol": "JPM",
-    "entry": "2025-03-13",
-    "exit": "2025-03-20",
-    "entry_px": 221.4414,
-    "exit_px": 228.4525,
-    "ret": 3.17,
-    "days": 7
-   }
-  ]
- },
- {
-  "id": "ET-Mean-0742",
-  "class": "ETF",
-  "family": "MeanReversion",
-  "params": {
-   "rsi": 4,
-   "buy": 15,
-   "exit": 60,
-   "hold": 5
-  },
-  "trades": [
-   {
-    "symbol": "QQQ",
-    "entry": "2026-11-24",
-    "exit": "2026-12-02",
-    "entry_px": 640.04,
-    "exit_px": 665.46,
-    "ret": 3.97,
-    "days": 8
-   },
-   {
-    "symbol": "IWM",
-    "entry": "2026-11-24",
-    "exit": "2026-12-01",
-    "entry_px": 264.02,
-    "exit_px": 274.19,
-    "ret": 3.85,
-    "days": 7
-   },
-   {
-    "symbol": "EEM",
-    "entry": "2026-11-24",
-    "exit": "2026-12-02",
-    "entry_px": 57.18,
-    "exit_px": 59.79,
-    "ret": 4.56,
-    "days": 8
-   },
-   {
-    "symbol": "SPY",
-    "entry": "2026-11-23",
-    "exit": "2026-12-01",
-    "entry_px": 724.33,
-    "exit_px": 735.52,
-    "ret": 1.54,
-    "days": 8
-   },
-   {
-    "symbol": "GLD",
-    "entry": "2026-11-20",
-    "exit": "2026-11-30",
-    "entry_px": 326.98,
-    "exit_px": 331.26,
-    "ret": 1.31,
-    "days": 10
-   },
-   {
-    "symbol": "TLT",
-    "entry": "2026-11-16",
-    "exit": "2026-11-23",
-    "entry_px": 79.193,
-    "exit_px": 80.7567,
-    "ret": 1.97,
-    "days": 7
-   },
-   {
-    "symbol": "QQQ",
-    "entry": "2026-11-09",
-    "exit": "2026-11-13",
-    "entry_px": 662.64,
-    "exit_px": 688.54,
-    "ret": 3.91,
-    "days": 4
-   },
-   {
-    "symbol": "EEM",
-    "entry": "2026-11-09",
-    "exit": "2026-11-13",
-    "entry_px": 60.13,
-    "exit_px": 60.9,
-    "ret": 1.28,
-    "days": 4
-   },
-   {
-    "symbol": "QQQ",
-    "entry": "2026-10-20",
-    "exit": "2026-10-27",
-    "entry_px": 715.25,
-    "exit_px": 715.12,
-    "ret": -0.02,
-    "days": 7
-   },
-   {
-    "symbol": "EEM",
-    "entry": "2026-10-19",
-    "exit": "2026-10-26",
-    "entry_px": 63.82,
-    "exit_px": 61.29,
-    "ret": -3.96,
-    "days": 7
-   },
-   {
-    "symbol": "IWM",
-    "entry": "2026-10-16",
-    "exit": "2026-10-23",
-    "entry_px": 275.52,
-    "exit_px": 274.85,
-    "ret": -0.24,
-    "days": 7
-   },
-   {
-    "symbol": "IWM",
-    "entry": "2026-10-02",
-    "exit": "2026-10-07",
-    "entry_px": 282.33,
-    "exit_px": 278.25,
-    "ret": -1.45,
-    "days": 5
-   },
-   {
-    "symbol": "TLT",
-    "entry": "2026-09-30",
-    "exit": "2026-10-07",
-    "entry_px": 77.2111,
-    "exit_px": 75.836,
-    "ret": -1.78,
-    "days": 7
-   },
-   {
-    "symbol": "GLD",
-    "entry": "2026-09-30",
-    "exit": "2026-10-07",
-    "entry_px": 384.39,
-    "exit_px": 374.97,
-    "ret": -2.45,
-    "days": 7
-   },
-   {
-    "symbol": "TLT",
-    "entry": "2026-09-14",
-    "exit": "2026-09-21",
-    "entry_px": 79.8388,
-    "exit_px": 80.7279,
-    "ret": 1.11,
-    "days": 7
    }
   ]
  },
@@ -306,6 +306,24 @@
    "hold": 10
   },
   "trades": [
+   {
+    "symbol": "ZC=F",
+    "entry": "2026-12-16",
+    "exit": "2026-12-17",
+    "entry_px": 443.75,
+    "exit_px": 438.0,
+    "ret": -1.3,
+    "days": 1
+   },
+   {
+    "symbol": "CL=F",
+    "entry": "2026-12-15",
+    "exit": "2026-12-21",
+    "entry_px": 77.4,
+    "exit_px": 81.58,
+    "ret": 5.4,
+    "days": 6
+   },
    {
     "symbol": "SI=F",
     "entry": "2026-11-23",
@@ -422,24 +440,6 @@
     "exit_px": 2.741,
     "ret": -5.58,
     "days": 14
-   },
-   {
-    "symbol": "SI=F",
-    "entry": "2026-06-26",
-    "exit": "2026-07-08",
-    "entry_px": 59.19,
-    "exit_px": 60.905,
-    "ret": 2.9,
-    "days": 12
-   },
-   {
-    "symbol": "CL=F",
-    "entry": "2026-06-17",
-    "exit": "2026-07-02",
-    "entry_px": 76.59,
-    "exit_px": 68.03,
-    "ret": -11.18,
-    "days": 15
    }
   ]
  }
