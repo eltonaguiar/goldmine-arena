@@ -114,6 +114,17 @@ def build_livebook(d: dict[str, Any]) -> str:
             "when its exit rule fires on a later closed bar — that is when it moves "
             "to the closed count.</div>"
         )
+    else:
+        parts.append(
+            '<div class="note" style="border-left-width:5px;margin:18px 0 6px;'
+            'font-size:14.5px">'
+            f"<b>{opened_total} trades opened &middot; {n_open} still open &middot; "
+            f"{n_closed} closed &middot; ${_money(realized)} realized P&amp;L.</b> "
+            "A closed trade is one whose exit rule fired on a later <b>closed</b> daily bar; "
+            "each was exited at the live quote stamped in <code>live.json</code> with 5 bps "
+            "charged on entry and exit. Open positions are marked to the live price below "
+            "and are not results yet.</div>"
+        )
 
     heading_date = ""
     for p in pos:
@@ -179,6 +190,39 @@ def build_livebook(d: dict[str, Any]) -> str:
         parts.append(
             '<div class="empty">No open positions right now — every rule below is '
             "watching a closed bar for its trigger.</div>"
+        )
+
+    if closed:
+        crows = []
+        for c in closed:
+            rp = float(c.get("ret_pct") or 0.0)
+            rz = float(c.get("realized") or 0.0)
+            crows.append(
+                "<tr>"
+                f'<td>{escape(str(c.get("id", "—")))}</td>'
+                f'<td class="strong">{escape(str(c.get("symbol", "—")))}</td>'
+                f'<td class="mut">{escape(str(c.get("class", "—")))}</td>'
+                f'<td class="mut">{escape(str(c.get("rule", "—")))}</td>'
+                f"{_entry_cell(str(c.get('entry_utc', '')))}"
+                f'<td>{float(c.get("entry_px") or 0.0):,.4f}</td>'
+                f"{_entry_cell(str(c.get('exit_utc', '')))}"
+                f'<td>{float(c.get("exit_px") or 0.0):,.4f}</td>'
+                f'<td class="{_cls(rp)}">{rp:+.3f}%</td>'
+                f'<td class="{_cls(rz)}">${_signed(rz)}</td>'
+                '<td class="mut" style="text-align:left;max-width:300px">'
+                f'{escape(str(c.get("why_out", "")))}</td>'
+                "</tr>"
+            )
+        parts.append(
+            '<h2><span class="n">&#10003;</span>Closed trades — exit rule fired on a closed bar</h2>'
+            '<div class="note">A trade closes only when its exit rule fires on a later '
+            "<b>closed</b> daily bar. The exit is the live quote stamped below; 5 bps was "
+            "charged on entry and exit. Closed P&amp;L is realised, not a mark.</div>"
+            '<table style="margin-top:14px"><thead><tr><th>ID</th><th>Symbol</th>'
+            "<th>Class</th><th>Rule</th><th>Entry (UTC / local)</th><th>Entry px</th>"
+            "<th>Exit (UTC / local)</th><th>Exit px</th><th>Return</th><th>Realized</th>"
+            "<th>Why out</th></tr></thead>"
+            f'<tbody>{"".join(crows)}</tbody></table>'
         )
 
     return "".join(parts)

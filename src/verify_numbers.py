@@ -426,6 +426,49 @@ if os.path.exists("ledger.json") and os.path.exists("samples/ledger_sample.json"
     ok("samples/ledger_sample.json: first 3 portfolios of ledger.json",
        _LS == _G9[:3], f"{[x.get('id') for x in _LS]} vs {[x.get('id') for x in _G9[:3]]}")
 
+# ---------- 10. closed paper trades must be listed on both pages ----------
+# live.json closed trades were only counted, never listed, until 2026-12-23: index.html
+# said "closed trades are listed at the realised price" with no table, and simple.html
+# said "No completed trades yet" for closed=0 only and showed nothing for closed>0.
+if os.path.exists("live.json"):
+    _LC = json.load(open("live.json")).get("closed", [])
+    if os.path.exists("index.html"):
+        _HI = open("index.html", encoding="utf-8").read()
+        _miss_i = []
+        for c in _LC:
+            try:
+                exit_s = f"{float(c.get('exit_px') or 0):.4f}"
+                ret_s = f"{float(c.get('ret_pct') or 0):+.2f}%"
+                real_s = f"{float(c.get('realized') or 0):+.2f}"
+                row_s = (f"<code>{c.get('id')}</code></td><td>{c.get('symbol')}</td>"
+                         f"<td>{c.get('rule')}</td>")
+            except Exception:
+                _miss_i.append(str(c.get("id"))); continue
+            if not (row_s in _HI and f">{exit_s}<" in _HI and f">{ret_s}<" in _HI and f">{real_s}<" in _HI):
+                _miss_i.append(str(c.get("id")))
+        ok("index.html: every closed paper trade is listed (id, symbol, rule, exit px, %, realised)",
+           not _miss_i, f"missing {_miss_i}")
+        _m10 = re.search(r"const DATA\s*=\s*(\{.*?\});\s*\n", _HI, re.S)
+        if _m10:
+            _pc = json.loads(_m10.group(1)).get("paperclosed", [])
+            ok("index.html: embedded paperclosed = live.json closed rows",
+               len(_pc) == len(_LC) and [x.get("id") for x in _pc] == [x.get("id") for x in _LC],
+               f"{[x.get('id') for x in _pc]} vs {[x.get('id') for x in _LC]}")
+    if os.path.exists("simple.html") and _LC:
+        _HS = open("simple.html", encoding="utf-8").read()
+        _miss_s = []
+        for c in _LC:
+            try:
+                exit_s = f"{float(c.get('exit_px') or 0):,.4f}"
+                ret_s = f"{float(c.get('ret_pct') or 0):+.3f}%"
+                real_s = f"${float(c.get('realized') or 0):+,.2f}"
+            except Exception:
+                _miss_s.append(str(c.get("id"))); continue
+            if not (f">{exit_s}<" in _HS and f">{ret_s}<" in _HS and f">{real_s}<" in _HS):
+                _miss_s.append(str(c.get("id")))
+        ok("simple.html: every closed paper trade is listed (exit px, %, realised)",
+           not _miss_s, f"missing {_miss_s}")
+
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:
     if not good:

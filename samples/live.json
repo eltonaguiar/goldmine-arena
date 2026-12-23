@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23 06:44:14Z",
+ "generated_utc": "2026-12-23 14:09:17Z",
  "budget_per_book": 500.0,
  "cost_bps_per_side": 5.0,
  "counts": {
@@ -180,11 +180,11 @@
    "signal_bar": "2026-12-18",
    "signal_close": 3.571000099182129,
    "quote_source": "Yahoo Finance",
-   "px_now": 3.524,
+   "px_now": 3.178,
    "chg": null,
-   "upnl": 1.03,
-   "pct": 0.256,
-   "equity": 501.03,
+   "upnl": -48.16,
+   "pct": -9.587,
+   "equity": 451.84,
    "why_now": "RSI(2) 49.9 \u2014 no oversold trigger (<10 needed)"
   }
  ],
@@ -194,39 +194,39 @@
    "symbol": "BTCUSDT",
    "class": "CRYPTO",
    "rule": "mean-rev",
-   "px": 47161.07,
-   "chg": 5.353,
+   "px": 47031.13,
+   "chg": 3.642,
    "src": "Binance spot",
-   "why": "RSI(2) 22.0 \u2014 no oversold trigger (<10 needed)",
-   "last_bar": "2026-12-21",
-   "last_close": 44984.3203125,
-   "rsi": 21.9610886345028
+   "why": "RSI(2) 78.4 \u2014 no oversold trigger (<10 needed)",
+   "last_bar": "2026-12-22",
+   "last_close": 47983.51953125,
+   "rsi": 78.41781794941612
   },
   {
    "id": "L02",
    "symbol": "ETHUSDT",
    "class": "CRYPTO",
    "rule": "mean-rev",
-   "px": 1521.05,
-   "chg": 4.606,
+   "px": 1513.89,
+   "chg": 2.661,
    "src": "Binance spot",
-   "why": "RSI(2) 28.5 \u2014 no oversold trigger (<10 needed)",
-   "last_bar": "2026-12-21",
-   "last_close": 1485.6739501953125,
-   "rsi": 28.532621208472335
+   "why": "RSI(2) 68.3 \u2014 no oversold trigger (<10 needed)",
+   "last_bar": "2026-12-22",
+   "last_close": 1545.01025390625,
+   "rsi": 68.32800578000439
   },
   {
    "id": "L03",
    "symbol": "SOLUSDT",
    "class": "CRYPTO",
    "rule": "mean-rev",
-   "px": 58.44,
-   "chg": 2.96,
+   "px": 58.82,
+   "chg": 2.154,
    "src": "Binance spot",
-   "why": "RSI(2) 33.9 \u2014 no oversold trigger (<10 needed)",
-   "last_bar": "2026-12-21",
-   "last_close": 58.00668716430664,
-   "rsi": 33.85944722892606
+   "why": "RSI(2) 75.2 \u2014 no oversold trigger (<10 needed)",
+   "last_bar": "2026-12-22",
+   "last_close": 60.40728759765625,
+   "rsi": 75.1671266197738
   },
   {
    "id": "L05",
@@ -240,7 +240,7 @@
    "last_bar": "2026-12-21",
    "last_close": 677.989990234375,
    "fast": 675.5121899414063,
-   "slow": 685.5616912841797
+   "slow": 685.5616931152343
   },
   {
    "id": "L06",
@@ -273,7 +273,7 @@
    "symbol": "EURUSD=X",
    "class": "FOREX",
    "rule": "trend",
-   "px": 1.068,
+   "px": 1.0671,
    "chg": null,
    "src": "Yahoo Finance",
    "why": "SMA50 1.10 < SMA200 1.14 \u2014 downtrend, no long",
@@ -287,7 +287,7 @@
    "symbol": "GC=F",
    "class": "COMMODITY",
    "rule": "breakout",
-   "px": 3604.5,
+   "px": 3590.8,
    "chg": null,
    "src": "Yahoo Finance",
    "why": "close 3,607.30 below 20-day high 3,881.20",
@@ -307,7 +307,7 @@
    "last_bar": "2026-12-21",
    "last_close": 267.5899963378906,
    "fast": 271.86775299072264,
-   "slow": 278.3616221618652
+   "slow": 278.361622543335
   },
   {
    "id": "L17",
@@ -342,7 +342,7 @@
    "symbol": "CL=F",
    "class": "COMMODITY",
    "rule": "trend",
-   "px": 83.67,
+   "px": 81.93,
    "chg": null,
    "src": "Yahoo Finance",
    "why": "SMA50 88.87 < SMA200 89.59 \u2014 downtrend, no long",

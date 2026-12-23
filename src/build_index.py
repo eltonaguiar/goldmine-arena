@@ -122,6 +122,32 @@ def main():
         f"<td class='{'pos' if p['pct']>=0 else 'neg'}'>{p['pct']:+.2f}%</td>"
         f"<td>{p['entry_utc'][:16].replace('T',' ')}</td></tr>" for p in L.get("positions", []))
 
+    # Closed paper trades: the hint above promises "closed trades are listed at the
+    # realised price", but until 2026-12-23 no builder rendered live.json["closed"] at all.
+    # Added the day the first two exits fired (L05 QQQ, L19 CL=F, 2026-12-21 01:15:02Z).
+    def closedrow(p):
+        r = float(p.get("realized", 0) or 0)
+        rp = float(p.get("ret_pct", 0) or 0)
+        return (f"<tr><td><code>{html.escape(str(p.get('id', '—')))}</code></td>"
+                f"<td>{html.escape(str(p.get('symbol', '—')))}</td>"
+                f"<td>{html.escape(str(p.get('rule', '—')))}</td>"
+                f"<td>{float(p.get('entry_px', 0) or 0):.4f}</td>"
+                f"<td>{float(p.get('exit_px', 0) or 0):.4f}</td>"
+                f"<td class='{'pos' if rp >= 0 else 'neg'}'>{rp:+.2f}%</td>"
+                f"<td class='{'pos' if r >= 0 else 'neg'}'>{r:+.2f}</td>"
+                f"<td>{html.escape(str(p.get('entry_utc', ''))[:16].replace('T', ' '))}</td>"
+                f"<td>{html.escape(str(p.get('exit_utc', ''))[:16].replace('T', ' '))}</td>"
+                f"<td style='text-align:left;white-space:normal'>{html.escape(str(p.get('why_out', '')))}</td></tr>")
+
+    closed_rows = "".join(closedrow(p) for p in L.get("closed", []))
+    closed_card = (f"""<div class="card">
+  <h2>Closed paper trades — {len(L.get('closed', []))} realised</h2>
+  <p class="hint">Each row is one $500 paper book whose exit rule fired on a <b>closed</b> daily bar, exited at the live quote stamped in <code>live.json</code>, with 5 bps charged on entry and exit. Realised total: ${sum(float(p.get('realized', 0) or 0) for p in L.get('closed', [])):,.2f}.</p>
+  <table><thead><tr><th>book</th><th>symbol</th><th>rule</th><th>entry px</th><th>exit px</th><th>%</th><th>realised $</th><th>entered (UTC)</th><th>exited (UTC)</th><th>why out</th></tr></thead>
+  <tbody>{closed_rows}</tbody></table>
+</div>
+""") if L.get("closed") else ""
+
     SC = L.get("scan") or {}
     def dpill(d):
         k = {"NEW_ENTRY": "grn", "EXIT": "neg", "ERROR": "neg"}.get(d, "")
@@ -156,6 +182,7 @@ def main():
         "generated": gen, "counts": counts, "classes": A["classes"],
         "portfolios": [{k: v for k, v in r.items() if k not in ("series", "positions")} for r in P],
         "papercounts": lc, "paper": L.get("positions", []),
+        "paperclosed": L.get("closed", []),
         "paperscan": {k: SC.get(k) for k in ("as_of_utc", "symbols", "held", "signals_long",
                                              "new_entries", "exits", "no_signal", "errors",
                                              "last_closed_bar")},
@@ -301,6 +328,7 @@ a{{color:#58a6ff}}
   <tbody>{paper_rows}</tbody></table>
   {ledger_line}
 </div>
+{closed_card}
 
 <footer>Goldmine Lab · built {built} UTC · arena generated {gen} · paper only, nothing here is investment advice</footer>
 <script>

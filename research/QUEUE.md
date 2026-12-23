@@ -778,3 +778,54 @@ STEP 4/4b gate readings from the 14:15Z rebuild (research/gates.json, 2,450 conf
 STEP 5: refresh.sh reports PUBLISH_SKIPPED on this VM (no git binary/push credential inside the VM); the built
   pages were pushed from the host with the owner's GitHub credential in this run.
 Next: point-in-time universe remains the only route to unfreeze QUEUE 1–12 (research/pit-feasibility.md).
+
+- 2026-12-23 11:10Z · **Trial 101 / H101 BTC -> altcoin 1-hour lead-lag, next-hour long-only (ETH/SOL/ADA, Binance spot 1h) — FAIL (0 of 5 gates).** HISTORICAL on closed 1h bars (2020-08-11..2026-12-22; 2,313 complete days), OOS 720 days 2025-01-01..2026-12-21. Rule: signal at close t if BTC hourly return > 0 and |btc_r| >= 0.5 * rolling std(60h); long ETH/SOL/ADA each 1/3 at open t+1, hold 1 bar, exit open t+2, 5 bps/side, 365 ann. Pre-reg `research/h101/PREREG_H101.md` sha256 `ad06b4edfc3713c69254d94d93215854e13aef2adcfa3e89fbedaf30a704b71f` sealed before measurement; script `research/h101/h101.py`, independent rebuild `research/h101/verify_h101.py` PASS 23/23. Results: A book SR -4.4265 / cum -96.67% (gross SR -0.1201 / -19.90%, MDD -96.67%, mean gross 0.249, entries OOS 4309) vs EW rebalanced -0.4919 / -65.14% vs EW B&H net -0.5274 / -65.45%. Gates: (a) FAIL [-6.3375, -4.0767]; (b) FAIL [-3.8302, -1.2672]; (c) FAIL 7 of 7 blocks negative; (d) FAIL observed -4.4265 vs null p95 -0.4317; (e) beats EW B&H net FAIL diff -3.8991 CI [-5.1029, -2.8516]. Pooled OOS 1h event-study diff +0.2148 bps CI [-0.7559, +1.1560]. No variant queued; family stops; nothing promoted. Trial counter 101, Bonferroni 5%/101 = 0.0495%.
+
+
+## 2026-12-23 14:09Z — daily: no family (QUEUE 1–12 still FROZEN); closed paper trades now listed on both pages + audited
+STEP 0/1 paper book: live.json 2026-12-23 14:09:17Z reports **opened 10, open 8, closed 2, realised $53.51**
+  (closed count UNCHANGED from the 2026-12-22 review: still 2 closed, 8 open; no exit rule has fired since
+  2026-12-21 01:15:02Z). Latest scan: 20 symbols, held 8, signals_long 7, new_entries 0, exits 0,
+  no_signal 12, errors 0, last closed bar 2026-12-22. Open positions: L04 SPY +15.81, L08 TLT -0.87,
+  L11 MSFT +20.59, L12 AAPL +3.32, L13 AMZN +39.92, L14 JPM +6.20, L15 XOM +18.98, L20 NG=F -48.16
+  (sum unrealised +$55.79).
+  DEFECT FOUND: with closed = 2, neither page listed the two closed trades. index.html printed
+  "closed trades are listed at the realised price" but its table only rendered live.json["positions"]
+  (open); simple.html only had a warning for closed == 0 and rendered nothing for closed > 0. So the
+  only closed trades in the book could not be seen anywhere.
+  FIX (the day's one verified improvement): build_index.py now renders a "Closed paper trades" card
+  (id, symbol, rule, entry px, exit px, %, realised $, entered/exited UTC, why out) from live.json["closed"],
+  embeds "paperclosed" in the DATA block; live_section.py (simple.html) renders a closed-trades table and a
+  closed-count banner when closed > 0; verify_numbers.py gained 3 checks (111 -> 114): index.html lists
+  every closed trade, index.html embedded paperclosed = live.json closed rows, simple.html lists every
+  closed trade. Demonstrated the 3 new checks FAIL on the old pages (111/114, missing L05, L19) and PASS
+  after rebuilding (114/114).
+STEP 2: no TODO row exists (all twelve rows FROZEN by the 2026-12-11 decision). No family added, none
+  marked IN PROGRESS.
+STEP 3: bash refresh.sh at 2026-12-23T14:08:57Z exited 0: NUMBER AUDIT PASS 114/114, JS LINT PASS,
+  PAGES: rebuilt and verified; PUBLISH_SKIPPED inside the VM (no git binary / no push credential there).
+  build_page.py remains retired (fails: FileNotFoundError: [Errno 2] No such file or directory: 'results.json').
+STEP 4/4b gate readings from the 14:09Z rebuild (research/gates.json, 2,450 configs, 5 bps/side, OOS after
+  2024-12-31; roster IS median 0.2100, OOS median 0.3285, rank IC 0.0754, OOS positive 71.59%;
+  N_eff 1,446.82; SR0 daily N 0.0843 / N_eff 0.0809):
+  family            folds  PBO     DSR p   margin   SR@20   OOS@20  gates(1-4) verdict
+  Trend             5/6    0.4771  0.5595  +0.0680   1.3840  +0.4598  1111  HOLD (boundary)
+  MomentumRotation  4/6    0.4343  0.5497  +0.0556   1.3595  +0.3862  0111  HOLD (gate 1 fails)
+  BollRev           6/6    0.4314  0.1692  -0.3448   0.8681  +0.4753  1101  HOLD (gate 3 fails)
+  VolTarget         5/6    0.3457  0.3676  -0.1543   1.1328  +0.3402  1101  HOLD (gate 3 fails)
+  MeanReversion     5/6    0.3749  0.1884  -0.2934   0.9522  +0.8145  1101  HOLD (gate 3 fails)
+  MACD              4/6    0.4714  0.0137  -0.9823   0.5044  -0.4136  0101  HOLD (gates 1,3 fail)
+  BollBreak         4/6    0.5571  0.3409  -0.1852   1.1426  +0.7734  0001  HOLD (gates 1,2,3 fail)
+  Breakout          2/6    0.5686  0.0868  -0.5876   0.9808  -0.4799  0001  HOLD (gates 1,2,3 fail)
+  Verdict: Trend reads PASS on all four gate numbers at S=8 (folds 5/6, PBO 0.4771 < 0.50, DSR p 0.5595 /
+  margin +0.0680 > 0, SR@20bps 1.3840 > 0) and PBO is below 0.50 in all five block counts tested
+  (S=4/6/8/10/12 -> 0.4000/0.4900/0.4771/0.4968/0.4697; research/pbo-stability.json). It stays **HOLD**, not
+  PROMOTE: the PBO margin is 0.0032 at S=10 and was 0.5048 there on the 2026-12-22 build — a boundary that
+  flips with the data vintage is not a margin (same hold as 2026-12-13), and QUEUE 1-12 stay FROZEN pending the
+  point-in-time universe (research/pit-feasibility.md). No family is promoted; nothing is proven on in-sample numbers.
+  Best-by-IS config per family (IS / OOS, entries): BollBreak EQ-Boll-0446 1.4466/0.7853 (11); BollRev
+  EQ-Boll-0464 1.3924/0.5790 (9); Breakout CR-Brea-1055 1.5495/-0.4122 (15); MACD CR-MACD-1375
+  1.1825/-0.2838 (143); MeanReversion EQ-Mean-0318 1.4699/0.8719 (16); MomentumRotation EQ-Mome-0379
+  1.9606/0.4375 (14); Trend EQ-Tren-0004 1.9899/0.4942 (13); VolTarget EQ-VolT-0481 1.7143/0.4037 (46).
+  PBO by class: COMMODITY 0.4571, CRYPTO 0.3286, EQUITY 0.5000, ETF 0.3714, FOREX 0.4853.
+Next: point-in-time universe remains the only route to unfreeze QUEUE 1–12 (research/pit-feasibility.md).
