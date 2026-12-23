@@ -173,7 +173,10 @@ if os.path.exists("arena.json"):
 # exist here, so the page can be rebuilt on every refresh and its embedded numbers
 # must equal the artifacts. The equality assertions are skipped only when the builder
 # itself is missing (and the skip says so, loudly).
-INDEX_STALE = not (os.path.exists("build_index.py") and os.path.exists("arena.json"))
+# In the repo the builders live under src/; in the VM working copy they sit at the
+# repo root. Accept either so a clean checkout runs the same checks as the VM.
+_BUILD_INDEX = next((p for p in ("build_index.py", "src/build_index.py") if os.path.exists(p)), None)
+INDEX_STALE = not (_BUILD_INDEX and os.path.exists("arena.json"))
 if os.path.exists("index.html") and os.path.exists("arena.json"):
     h = open("index.html", encoding="utf-8").read()
     m = re.search(r"const DATA\s*=\s*(\{.*?\});\s*\n", h, re.S)

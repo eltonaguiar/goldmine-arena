@@ -41,7 +41,7 @@ run() {
   if [ "$rc" -ne 0 ]; then
     echo "FAILED: python3 $f exited $rc"
     echo "ABORT: stopped before the next step"
-    exit 1
+    return 1
   fi
   echo "ok: $f"
 }
@@ -64,7 +64,7 @@ run_optional() {
 }
 
 DEGRADED=""
-{
+pipeline() {
   echo "########## refresh $(date -u +%FT%TZ)"
   echo "--- age price cache so daily bars are refetched (engine.yahoo refetches past 6h)"
   find data -maxdepth 1 -name '*.csv' -exec touch -d '7 hours ago' {} + 2>/dev/null || true
@@ -107,11 +107,13 @@ DEGRADED=""
   # line in BLOCKERS.md / prompts.html are refreshed from live.json / ledger.json.
   run_optional samples_live.py
 
-  echo "--- $(date -u +%FT%TZ) python3 verify_numbers.py"
-  if ! python3 verify_numbers.py; then
+  local vn
+  vn="$(script verify_numbers.py)"
+  echo "--- $(date -u +%FT%TZ) python3 $vn"
+  if ! python3 "$vn"; then
     echo "FAILED: the number audit did not pass - nothing may be published"
     echo "ABORT: stopped at the number audit"
-    exit 1
+    return 1
   fi
   echo "NUMBER AUDIT: PASS"
 
@@ -134,7 +136,7 @@ for page in ["index.html","simple.html","portfolio.html","portfolios.html","vali
 print("JS LINT: PASS" if not bad else "JS LINT: FAIL\n"+"\n".join(bad))
 sys.exit(1 if bad else 0)
 PY
-  if [ $? -ne 0 ]; then echo "ABORT: JavaScript syntax check failed"; exit 1; fi
+  if [ $? -ne 0 ]; then echo "ABORT: JavaScript syntax check failed"; return 1; fi
 
   if [ -n "$DEGRADED" ]; then
     echo "PAGES: NOT fully rebuilt - degraded steps:$DEGRADED (see DEGRADED lines above)"
@@ -143,6 +145,10 @@ PY
   fi
   echo "PUBLISH_SKIPPED: this VM has no git binary and no push credential, so nothing was pushed. The public site still shows the last successful push."
   echo "########## done $(date -u +%FT%TZ)"
-} >> "$LOG" 2>&1
+  return 0
+}
 
+rc=0
+pipeline >> "$LOG" 2>&1 || rc=$?
 tail -n 12 "$LOG"
+exit "$rc"
