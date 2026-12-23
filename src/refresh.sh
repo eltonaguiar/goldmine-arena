@@ -2,8 +2,21 @@
 # Rebuild + verify the paper-trading arena, then report publish status.
 # Numbers are only ever quoted from verify_numbers.py; nothing is pushed here
 # because this VM has no git binary and no push credential.
+#
+# Relocatable (issue #5): the repo root is the folder holding index.html and
+# data/ that encloses this script (so `bash src/refresh.sh` works in a fresh
+# clone, not only in /home/cua/workspace/goldmine), and every step is looked up
+# in the root first and then in src/ (the VM working copy keeps most scripts at
+# the root; the GitHub repo keeps them under src/).
 set -uo pipefail
-cd /home/cua/workspace/goldmine || exit 1
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -f "$HERE/index.html" ] && [ -d "$HERE/data" ]; then
+  ROOT="$HERE"
+else
+  ROOT="$(cd "$HERE/.." && pwd)"
+fi
+ROOT="${GOLDMINE_ROOT:-$ROOT}"
+cd "$ROOT" || exit 1
 LOG=refresh.log
 
 exec 9>/tmp/goldmine-refresh.lock
@@ -11,8 +24,17 @@ if ! flock -n 9; then
   echo "$(date -u +%FT%TZ) SKIP: another refresh already holds the lock"; exit 0
 fi
 
+# Resolve a step name to a path relative to ROOT: ROOT/<name> if present, else
+# src/<name>. Keeps one refresh.sh working in both layouts.
+script() {
+  if [ -f "$ROOT/$1" ]; then echo "$1"
+  elif [ -f "$ROOT/src/$1" ]; then echo "src/$1"
+  else echo "$1"; fi
+}
+
 run() {
-  local f="$1"
+  local f
+  f="$(script "$1")"
   echo "--- $(date -u +%FT%TZ) python3 $f"
   python3 "$f"
   local rc=$?
@@ -28,7 +50,8 @@ run() {
 # that decides whether anything may be published. Record the degradation, keep
 # going, and let the audit's own verdict stand.
 run_optional() {
-  local f="$1"
+  local f
+  f="$(script "$1")"
   echo "--- $(date -u +%FT%TZ) python3 $f (optional)"
   python3 "$f"
   local rc=$?
@@ -75,14 +98,14 @@ DEGRADED=""
   run_optional samples_top20.py
   # validation.html is rebuilt from arena.json + research/gates.json (the old
   # page was a hand build from the retired 4,330-config roster).
-  run_optional src/build_validation.py
+  run_optional build_validation.py
   # data/index.json + data/dNNN.json (portfolio.html / portfolios.html) and
   # repeat.html were from the retired 4,330-config / 3,880-id roster too.
-  run_optional src/build_detail_data.py
-  run_optional src/build_repeat.py
+  run_optional build_detail_data.py
+  run_optional build_repeat.py
   # samples/live.json + samples/ledger_sample.json + the "(current book: ...)"
   # line in BLOCKERS.md / prompts.html are refreshed from live.json / ledger.json.
-  run_optional src/samples_live.py
+  run_optional samples_live.py
 
   echo "--- $(date -u +%FT%TZ) python3 verify_numbers.py"
   if ! python3 verify_numbers.py; then
