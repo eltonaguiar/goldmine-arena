@@ -52,7 +52,7 @@ per-family PBO, DSR, 5-of-6 folds, the 20 bps re-price, plus PBO by class — co
 - Out-of-sample = bars after 2024-12-31; a family is never promoted on in-sample numbers.
 - `verify_numbers.py` must pass before any push. No pass, no publish.
 
-## Current headline numbers (2026-12-23 17:28Z refresh)
+## Current headline numbers (2026-12-23 19:13Z refresh)
 
 2,450 portfolios, 5 classes x 490, 8 families. Best Sharpe 1.407, 75th percentile 0.543,
 median 0.279. Three rows clear the multiple-testing bar of 1.39. Live book: 8 open, 2 closed
