@@ -63,6 +63,20 @@ DEGRADED=""
   run simple.py
   run_optional mk_simple_page.py
 
+  # Gate readings are recomputed from series_all.npz on every refresh so a stale
+  # gates.json can never be quoted. Both steps run before the number audit so the
+  # pages, samples and validation page built from gates.json are audited in the
+  # same run.
+  run_optional validate.py
+  run_optional cv_validate.py
+  # samples/arena_top20.json and samples/gates_summary.json are built from
+  # arena.json + research/gates.json; refresh them after the gates are rewritten
+  # so the published samples never lag the gate readings.
+  run_optional samples_top20.py
+  # validation.html is rebuilt from arena.json + research/gates.json (the old
+  # page was a hand build from the retired 4,330-config roster).
+  run_optional build_validation.py
+
   echo "--- $(date -u +%FT%TZ) python3 verify_numbers.py"
   if ! python3 verify_numbers.py; then
     echo "FAILED: the number audit did not pass - nothing may be published"
@@ -70,16 +84,6 @@ DEGRADED=""
     exit 1
   fi
   echo "NUMBER AUDIT: PASS"
-
-  # Gate readings are recomputed from series_all.npz on every refresh so a stale
-  # gates.json can never be quoted; a failure here is reported, not fatal, and
-  # never weakens the audit above.
-  run_optional validate.py
-  run_optional cv_validate.py
-  # samples/arena_top20.json and samples/gates_summary.json are built from
-  # arena.json + research/gates.json; refresh them after the gates are rewritten
-  # so the published samples never lag the gate readings.
-  run_optional samples_top20.py
 
   echo "--- JavaScript syntax check of the published pages"
   python3 - <<'PY'

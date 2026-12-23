@@ -276,6 +276,48 @@ if os.path.exists("research/gates.json") and os.path.exists("samples/gates_summa
     ok("samples/gates_summary.json: per-family gate flags = research/gates.json",
        not _bad, f"mismatch {_bad}")
 
+# ---------- 7. validation.html must agree with arena.json + research/gates.json ----------
+# The page was a hand build from the retired 4,330-config roster (667 effective trials,
+# 14.7% deflated Sharpe, EQ-Tren-0005) and had no generator. src/build_validation.py now
+# rebuilds it from arena.json + research/gates.json; this check fails if it drifts.
+if os.path.exists("validation.html") and os.path.exists("arena.json") and os.path.exists("research/gates.json"):
+    _V = open("validation.html", encoding="utf-8").read()
+    _A = json.load(open("arena.json"))
+    _G = json.load(open("research/gates.json"))
+    _pan, _cv = _G["panel"], _G["cv"]
+    _gen = _A["generated_utc"].replace("+00:00", "Z")
+    ok("validation.html: arena generated timestamp = arena.json",
+       ("arena generated %s" % _gen) in _V, _gen)
+    _npass = sum(1 for f in _cv["families"] if f["gate1_5of6"] and f["gate2_pbo"]
+                  and f["gate3_dsr"] and f["gate4_cost20"])
+    ok("validation.html: families clearing all four = research/gates.json",
+       ("%d of %d families clear all four" % (_npass, len(_cv["families"]))) in _V,
+       "%d of %d" % (_npass, len(_cv["families"])))
+    _missing = [f["family"] for f in _cv["families"]
+                 if not re.search(r"<td class=\"l\">%s</td><td>%d</td><td>%.1f%%</td>"
+                                   % (re.escape(f["family"]), f["n"], 100 * f["pbo_mean"]), _V)]
+    ok("validation.html: per-family PBO mean = research/gates.json", not _missing,
+       "missing %s" % _missing)
+    _missing = [f["family"] for f in _cv["families"]
+                 if ("<td>%.3f</td>" % f["dsr_prob_Neff"]) not in _V]
+    ok("validation.html: per-family DSR p(N_eff) = research/gates.json", not _missing,
+       "missing %s" % _missing)
+    _missing = [c for c, v in sorted(_cv["pbo_by_class"].items())
+                 if not re.search(r"<td class=\"l\">%s</td><td>%.1f%%</td>" % (re.escape(c), 100 * v), _V)]
+    ok("validation.html: PBO by class = research/gates.json", not _missing,
+       "missing %s" % _missing)
+    ok("validation.html: N_eff and config count = research/gates.json",
+       ("%s</div><div class=\"d\">of %s configs" % (format(_cv["n_eff_total"], ",.0f"),
+                                                      format(_pan["n_configs"], ","))) in _V,
+       "%.2f / %d" % (_cv["n_eff_total"], _pan["n_configs"]))
+    _best = max(_A["portfolios"], key=lambda r: r["sharpe"])
+    ok("validation.html: best-by-Sharpe config and Sharpe = arena.json",
+       ("<code>%s</code> (Sharpe %.3f" % (_best["id"], _best["sharpe"])) in _V,
+       "%s %.3f" % (_best["id"], _best["sharpe"]))
+    _retired = [x for x in ("4,330 portfolios", "667 effective trials", "EQ-Tren-0005") if x in _V]
+    ok("validation.html: no retired 4,330-config roster figures", not _retired,
+       "found %s" % _retired)
+
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:
     if not good:
