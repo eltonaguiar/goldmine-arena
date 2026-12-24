@@ -138,17 +138,32 @@ def published_audit_path(tmp: str) -> str | None:
     The local src/ mirror can be ahead of GitHub (the publish step copies root ->
     src/ only when someone pushes). To test what a reader of the repo gets, the
     script has to come from the repo, not from the working copy.
+
+    Fetched through the GitHub API (contents endpoint), NOT raw.githubusercontent:
+    on 2026-12-24 raw.githubusercontent served a CACHED older revision for
+    minutes after the push while the API already returned the new blob
+    (raw 27,796 B vs API 30,322 B for the same path). A parity check must read
+    what the repo holds, not what a CDN still has cached.
     """
     repo = os.environ.get("GOLDMINE_REPO", "eltonaguiar/goldmine-arena")
     ref = os.environ.get("GOLDMINE_REF", "main")
-    url = f"https://raw.githubusercontent.com/{repo}/{ref}/src/verify_numbers.py"
     dest = os.path.join(tmp, "published_verify_numbers.py")
     try:
+        import base64
+        import json as _json
         import urllib.request
 
-        req = urllib.request.Request(url, headers={"User-Agent": "goldmine-parity/1.0"})
+        url = f"https://api.github.com/repos/{repo}/contents/src/verify_numbers.py?ref={ref}"
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "goldmine-parity/1.0",
+            "Accept": "application/vnd.github+json",
+        })
+        tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+        if tok:
+            req.add_header("Authorization", f"Bearer {tok}")
         with urllib.request.urlopen(req, timeout=25) as r:
-            data = r.read()
+            doc = _json.loads(r.read().decode())
+        data = base64.b64decode(doc["content"])
         with open(dest, "wb") as f:
             f.write(data)
         return dest
