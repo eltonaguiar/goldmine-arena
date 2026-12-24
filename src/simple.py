@@ -86,6 +86,18 @@ for i in range(len(closed)):
             pending, entry["why"] = "sell", "close < SMA10"
     eq_bt.append(round(cash + qty*c[i], 2))
 
+# The backtest window can end while a position is still open (no exit rule fired before the
+# last closed bar).  equity_end then marks that position to the last close, so the published
+# return is NOT the same as compounding the closed trades alone.  Publish the open position
+# so the number audit can rebuild the same equity instead of guessing.
+open_pos = None
+if pos == 1 and entry:
+    mark = float(c[-1])
+    open_pos = {"date": entry["date"], "px": float(entry["px"]), "qty": float(qty),
+                "mark_px": mark, "mark_date": dates[-1],
+                "unrealized": round(qty*(mark-entry["px"]) - qty*entry["px"]*COST, 2),
+                "why": entry.get("why", entry.get("reason", ""))}
+
 bt_ret = (eq_bt[-1]/BUDGET-1)*100 if eq_bt else 0.0
 wins = [t for t in trades if t["pnl"] > 0]
 peak, mdd = BUDGET, 0.0
@@ -118,6 +130,7 @@ out = {
                "max_dd_pct": round(mdd*100,2),
                "start": dates[20] if len(dates)>20 else dates[0], "end": dates[-1],
                "fills": "next bar's open, 5 bps per side",
+               "open_position": open_pos,
                "buy_hold_pct": round((float(c[-1])/float(c[20])-1)*100,2) if len(c)>20 else 0.0},
   "market": snap,
   "now_signal": {"bar": dates[last_i], "close": float(c[last_i]),

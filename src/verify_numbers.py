@@ -108,13 +108,33 @@ if os.path.exists("simple.json"):
        close(lv["equity"], lv["cash"] + lv["unrealized"], 1e-9),
        f"{lv['equity']} vs {lv['cash']}+{lv['unrealized']}")
 
-    # recompute compounded return from the published trade list
+    # Rebuild the equity curve from the published trade list.  Each closed trade deploys the
+    # whole book at the next open for 5 bps and repays 5 bps on the exit, so the equity
+    # multiplier is (1-C)^2 * exit/entry, NOT 1+ret_pct.  If the window ends while a position
+    # is still open, that position is marked to the last close, so it must be added too.
+    C = 0.0005
     eq = 500.0
     for t in bt["trades"]:
-        eq *= (1 + t["ret_pct"] / 100.0)
-    ok("001 backtest: compounded trades reproduce published return",
+        eq *= (C * C) + ((1 - C) ** 2) * (t["exit_px"] / t["px"])
+    op = bt.get("open_position")
+    if op:
+        eq *= (C * C) + (1 - C) * (op["mark_px"] / op["px"])
+    ok("001 backtest: rebuilt equity reproduces published return",
        abs((eq / 500.0 - 1) * 100 - bt["return_pct"]) <= 0.6,
        f"{(eq/500.0-1)*100:.2f}% vs published {bt['return_pct']}%")
+
+    # the closed-trades-only compounding must still agree when the book ends flat
+    if not op:
+        eq2 = 500.0
+        for t in bt["trades"]:
+            eq2 *= (1 + t["ret_pct"] / 100.0)
+        ok("001 backtest: compounded trades reproduce published return (flat book)",
+           abs((eq2 / 500.0 - 1) * 100 - bt["return_pct"]) <= 0.6,
+           f"{(eq2/500.0-1)*100:.2f}% vs published {bt['return_pct']}%")
+    else:
+        ok("001 backtest: open position published with entry, qty and mark",
+           bool(op.get("date")) and bool(op.get("px")) and bool(op.get("mark_px")) and "qty" in op,
+           json.dumps(op)[:120])
 
     wins = sum(1 for t in bt["trades"] if t["ret_pct"] > 0)
     ok("001 backtest: wins count", wins == bt["wins"], f"{wins} vs {bt['wins']}")
@@ -468,6 +488,33 @@ if os.path.exists("live.json"):
                 _miss_s.append(str(c.get("id")))
         ok("simple.html: every closed paper trade is listed (exit px, %, realised)",
            not _miss_s, f"missing {_miss_s}")
+
+# ---------- 11. the root pipeline and the src/ mirror must be byte-identical ----------
+# The pipeline exists in two layouts at once (working copy at the root, published
+# repo under src/) and refresh.sh resolves each step as ROOT/<name> then
+# src/<name>. If the two copies drift, a step can run one revision locally and
+# ship another, and a clean checkout of the repo cannot reproduce the pages.
+# sync_src.py copies root -> src/; this check fails the audit if they differ.
+_PIPELINE = [
+    "arena.py", "gates.py", "dsr.py", "engine.py", "live_book.py", "live_section.py",
+    "ledger.py", "build_index.py", "build_page.py", "build_validation.py",
+    "build_detail_data.py", "build_repeat.py", "forensics.py", "verify_numbers.py",
+    "validate.py", "cv_validate.py", "survivor.py", "pbo_stability.py",
+    "cost_margin.py", "sync_queue_book.py", "simple.py", "mk_simple_page.py",
+    "samples_live.py", "samples_top20.py", "refresh.sh",
+]
+if os.path.isdir("src"):
+    _drift = []
+    for _n in _PIPELINE:
+        _r, _s = _n, os.path.join("src", _n)
+        if not os.path.exists(_r):
+            continue
+        if not os.path.exists(_s):
+            _drift.append(f"{_n}: src/ copy missing"); continue
+        if open(_r, "rb").read() != open(_s, "rb").read():
+            _drift.append(f"{_n}: root != src/")
+    ok("src/ mirror: every pipeline script is byte-identical to the root copy",
+       not _drift, "; ".join(_drift[:6]))
 
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:

@@ -75,6 +75,9 @@ pipeline() {
   # Mirror the paper book counts into the QUEUE.md header (checked again by
   # verify_numbers.py, so a stale header fails the audit instead of shipping).
   run sync_queue_book.py
+  # Keep the src/ mirror identical to the root pipeline, so a clean checkout of
+  # the published repo runs the same code that produced the pages.
+  run sync_src.py
   # forensics.json must be recomputed before the page is rendered, or the
   # Forensics panel would quote a previous build's numbers.
   run_optional forensics.py

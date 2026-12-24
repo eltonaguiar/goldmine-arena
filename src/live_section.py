@@ -59,13 +59,17 @@ def _entry_cell(ts: str) -> str:
 
 
 def _load_live(d: dict[str, Any]) -> dict[str, Any]:
-    path = os.path.join(_HERE, "live.json")
-    if os.path.exists(path):
-        try:
-            with open(path, encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            pass
+    # live.json lives in the repo ROOT (refresh.sh runs from there); src/ only holds the
+    # page builders.  Look in both places, root first, so the live book is never silently
+    # replaced by the single-book fallback below.
+    for _cand in (os.path.join(os.path.dirname(_HERE), "live.json"),
+                  os.path.join(_HERE, "live.json")):
+        if os.path.exists(_cand):
+            try:
+                with open(_cand, encoding="utf-8") as f:
+                    return json.load(f)
+            except Exception:
+                pass
     # Fall back to the single-book view mk_simple_page already holds.
     live = d.get("live") or {}
     trades = live.get("trades") or []

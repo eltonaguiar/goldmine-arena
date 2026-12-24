@@ -36,7 +36,10 @@ A carries half: it is the only term with a null model behind it. D next: a 27% d
 
 ## 3. Top 3 per class — the haircut
 
-What counts is configurations *searched*. Nominal 2,450, but neighbours inside a family×class cell are near-duplicates: measured correlation among the 40 rows with a `series` is **0.77** within a cell. `N_eff = Σ_cells [1 + (n_c−1)(1−ρ)]` = **594** at ρ=0.77 (402 at 0.85). Bar **1.39** globally, **1.36** per class (490 scanned there). Best Sharpe in the arena is 1.45 — four rows clear the global bar.
+What counts is configurations *searched*. Nominal 2,450, but neighbours inside a family×class cell are near-duplicates: measured correlation among the 40 rows with a `series` is **0.77** within a cell. `N_eff = Σ_cells [1 + (n_c−1)(1−ρ)]` = **594** at ρ=0.77 (402 at 0.85). Bar **1.39** globally, **1.36** per class (490 scanned there). Best Sharpe in the arena is 1.45 — four rows
+clear the 1.39 bar, but only at ~55% deflated-Sharpe probability; under the no-haircut bar of 1.77 nothing
+clears. 1.39 assumes ρ=0.77 measured on 40 retained series and extrapolated to all 2,450 — a sensitivity
+assumption, not a measured N_eff, so the honest interval for the bar is **1.39–1.77**.
 
 ```js
 const G=0.5772156649, T=260, TY=5, SU=Math.sqrt(52);
