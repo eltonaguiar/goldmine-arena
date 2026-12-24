@@ -860,3 +860,81 @@ Next: point-in-time universe remains the only route to unfreeze QUEUE 1–12 (re
 - 2026-12-24 13:35Z · **Trial 117 / H117 Treasury auction concession (BOND), 10-Year primary arm - INSUFFICIENT_N** (sample feasibility only; NO return/Sharpe/CI was computed). Pre-reg sealed 2026-12-24T10:40Z (sealed-text sha256 abc5bc38b1ff0d7c4231e3f3fb831bb329549ab72fb7390f713c027080e3e063), family key `auction-concession`, new. Measured: 2026 Note auctions 64 total (matches the prereg feasibility line) but the OOS half-year 2026-07-01..2026-12-31 holds only 23 and the last auction dated in the data is 2026-10-22; the policy-selected 10-Year arm has **n_resolved = 2** (2026-07-23, 2026-08-12), 3 in IS -> the pre-registered kill criterion n_resolved<30 FIRES and no WR/PF/DSR is read. Two defects found on the way: (1) the prereg's API path `fiscal_service/v2/.../auctions_query` is HTTP 404 (working path is `fiscal_service/v1/accounting/od/auctions_query`); (2) the rule's when-issued leg has NO reachable source - auctions_query carries no when-issued field and every `when_issued*` endpoint is 404 under v1 and v2, so the par curve cannot stand in for it. **The family stops on data grounds, not on a failed result, and must not be re-queued without a real when-issued yield source.** Independent rebuild `research/h117/verify_h117.py` PASS 15/15 (own HTTP fetch, own counting, own endpoint probes). Trial counter 117, Bonferroni 5%/117 = 0.0427%. Nothing promoted.
 
 - 2026-12-24 14:05Z · **Trial 118 / H118 power-adequacy re-read of the momentum SPY-timing family - FAIL (both arms), and a power-adequacy audit of the whole trial record.** The lab's own gate audits give joint power at IR 1.0 of **0.62** fully invested / **0.044** sparse on a T=489 window (research/lab_gate_power_audit_v2.json) versus **0.99** / **0.96** at T=2000 (research/lab_gate_power_audit_v5.json). `research/h118/power_audit.py` applied that to the record: **7 of the last 17 trials were decided on fewer than 2000 OOS bars** - 100 (721), 101 (720), 111 (142), 112 (487), 113 (487), 114 (396), 116 (710) - so their FAILs are evidence the gate could not see an edge, not evidence there is none. Re-read on the long window (same rule, same benchmark, same costs, same gates): gold momentum (H112 re-read) OOS **4,262** bars 2010-01-04..2026-12-11, A SR +0.6336 cum +180.73% vs SPY B&H +0.8482 / +745.38%; oil momentum (H113/H115 re-read) OOS **4,269** bars 2010-01-04..2026-12-22, A SR +0.5991 cum +159.95% vs SPY B&H +0.8580 / +773.26%. Both arms **0 of 5 gates**, and gate (b) is entirely BELOW zero on both (gold [-1.0364, -0.1325], oil [-1.0306, -0.2589]) - each filter is *significantly worse than simply holding* on a paired basis, not merely unable to beat it. So the powered verdict matches the underpowered one and is stronger: the momentum SPY-timing family is closed on evidence, not on sample size. Independent rebuild `research/h118/verify_h118.py` PASS 28/28. Trial counter 118, Bonferroni 5%/118 = 0.0424%. Nothing promoted. **Still to re-read on a long window: 100, 101, 111, 114, 116** - 114 (USDJPY momentum) is re-readable on data_proof/USDJPY_X.csv (6,491 rows from 2001-12-11) and is next; 100/101/111/116 are crypto and the deep crypto history starts 2020-04, so their reachable window is shorter. Each re-read needs its own pre-registration and is a re-read, not a fresh trial.
+
+
+## 2026-12-24 14:10Z — daily: no family (QUEUE 1–12 still FROZEN); published src/ mirror had drifted from the pipeline that ran
+STEP 0/1 paper book: live.json 2026-12-24 14:10:20Z reports **opened 10, open 8, closed 2, realised $53.51**
+  (closed count UNCHANGED since 2026-12-22: still 2 closed, 8 open; no exit rule has fired since 2026-12-21 01:15:02Z).
+  Scan: 20 symbols, held 8, signals_long 6 (down from 7 on 2026-12-23), new_entries 0, exits 0, no_signal 12,
+  errors 0, last closed bar 2026-12-23. Open: L04 SPY +19.87, L08 TLT -0.81, L11 MSFT +22.06, L12 AAPL +4.64,
+  L13 AMZN +40.73, L14 JPM +8.66, L15 XOM +20.65, L20 NG=F -57.83 (sum unrealised +$57.33).
+STEP 2: no TODO row exists (all twelve rows FROZEN by the 2026-12-11 decision). No family added, none marked IN PROGRESS.
+STEP 3: bash refresh.sh at 2026-12-24T14:10:00Z exited 0: NUMBER AUDIT PASS **116/116**, JS LINT PASS,
+  PAGES: rebuilt and verified; PUBLISH_SKIPPED inside the VM (no git binary / no push credential there).
+  build_page.py is still retired (fails: FileNotFoundError: [Errno 2] No such file or directory: 'results.json').
+DEFECT FOUND AND FIXED (the day's one verified improvement): the PUBLISHED repo's src/ copies of the
+  pipeline had drifted from the working copy that actually produced the pages. The pipeline exists in two
+  layouts (VM root + repo src/) and refresh.sh resolves each step as ROOT/<name> then src/<name>, so a step
+  can run one revision locally and ship another. Concretely: src/simple.py, src/verify_numbers.py and
+  src/live_section.py in eltonaguiar/goldmine-arena were the previous revision, and running the PUBLISHED
+  audit (src/verify_numbers.py fetched from GitHub) against today's artifacts FAILED 4 checks, including
+  "001 backtest: compounded trades reproduce published return (41.11% vs published 38.17%)" - the repo's own
+  audit could not reproduce the repo's own published number. Independently confirmed: the review copy of
+  tools/ci_anchor_gate.py had the same shape of drift (ETF-SWEEP-1 bench 9.0 vs the FTE authority's 8.6,
+  AUTHORITY_CHANGED 2026-12-09 vs 2026-12-19) and its "Shared modules - authority drift" job has been red
+  every day since 2026-12-22.
+  FIXES (all in this workspace + the published repo):
+   - NEW src/sync_src.py: copies the root pipeline into src/ (idempotent; --check mode), called from
+     refresh.sh right after sync_queue_book.py, so the mirror cannot lag the code that ran.
+   - verify_numbers.py: new check "src/ mirror: every pipeline script is byte-identical to the root copy"
+     (audit 115 -> 116 checks) - the drift now fails the audit instead of shipping.
+   - NEW src/audit_rebuild_parity.py: rebuilds the published repo layout in a temp dir and runs the audit
+     FETCHED FROM THE REPO against it, so a clean checkout must reproduce the published numbers. It fetches
+     through the GitHub API, not raw.githubusercontent: on 2026-12-24 raw served a CACHED older revision for
+     minutes after the push (27,796 B vs the API's 30,322 B) and the parity gate was testing the old audit.
+     Result after the fix: PASS 3/3 - root/src byte-identical (27 scripts), published audit PASS 116/116 on the
+     repo layout, same check count as the local audit.
+STEP 4/4b gate readings from the 14:10Z rebuild (research/gates.json, 2,450 configs, 5 bps/side, OOS after
+  2024-12-31; roster IS median 0.2030, OOS median 0.3264, rank IC 0.0889, OOS positive 71.76%;
+  N_eff 1,446.58; SR0 daily N 0.0852 / N_eff 0.0817):
+  family            folds  PBO     DSR p   margin   SR@20   OOS@20  gates(1-4) verdict
+  Trend             5/6    0.4771  0.5502  +0.0572   1.3867  +0.4684  1111  HOLD (boundary)
+  MomentumRotation  4/6    0.4829  0.5453  +0.0507   1.3679  +0.4114  0111  HOLD (gate 1 fails)
+  BollRev           6/6    0.4086  0.1664  -0.3480   0.8778  +0.4965  1101  HOLD (gate 3 fails)
+  VolTarget         5/6    0.3286  0.3638  -0.1588   1.1415  +0.3636  1101  HOLD (gate 3 fails)
+  MeanReversion     5/6    0.3825  0.1876  -0.2935   0.9630  +0.8343  1101  HOLD (gate 3 fails)
+  MACD              4/6    0.4600  0.0130  -0.9905   0.5128  -0.4377  0101  HOLD (gates 1,3 fail)
+  BollBreak         4/6    0.5571  0.3367  -0.1903   1.1508  +0.7930  0001  HOLD (gates 1,2,3 fail)
+  Breakout          2/6    0.5714  0.0810  -0.6037   0.9808  -0.4795  0001  HOLD (gates 1,2,3 fail)
+  Verdict: 0 of 8 families promoted. Trend reads PASS on all four gate numbers (folds 5/6, PBO 0.4771 < 0.50,
+  DSR p 0.5502 / margin +0.0572 > 0, SR@20bps 1.3867 > 0) and PBO is below 0.50 in all five block counts
+  (S=4/6/8/10/12 -> 0.4000/0.4900/0.4771/0.4968/0.4697; research/pbo-stability.json), but the S=10 margin is
+  0.0032 and it read 0.5048 there on the 2026-12-22 build - a boundary that flips with the data vintage is
+  not a margin, so it stays **HOLD** (as on 2026-12-13 and 2026-12-22). Nothing is proven on in-sample numbers.
+  Best-by-IS config per family (IS / OOS, entries): BollBreak EQ-Boll-0446 1.4466/0.8048 (11); BollRev
+  EQ-Boll-0464 1.3924/0.6012 (9); Breakout CR-Brea-1055 1.5502/-0.4119 (15); MACD CR-MACD-1375
+  1.2125/-0.3081 (143); MeanReversion EQ-Mean-0318 1.4699/0.8963 (16); MomentumRotation EQ-Mome-0379
+  1.9606/0.4626 (14); Trend EQ-Tren-0004 1.9899/0.5027 (13); VolTarget EQ-VolT-0481 1.7144/0.4272 (46).
+  PBO by class: COMMODITY 0.4571, CRYPTO 0.2714, EQUITY 0.5000, ETF 0.3571, FOREX 0.5303.
+PUBLISH: eltonaguiar/goldmine-arena main = commit b0340354 (2026-12-24 14:11:57Z; the build itself is
+  6b698797). Live check: https://eltonaguiar.github.io/goldmine-arena/ = 10ae590dd408bb49d062514301aa5f3e1ff01d49f8f2c14cc59d6a6bda45ba28 MATCH
+  and .../simple.html = 3a8c69fefabf7dba2c399bf97daaa9d7524362fd7fccad2816b8d422a087f54e MATCH; the live page
+  shows "built 2026-12-24 14:10:23 UTC", "Closed paper trades — 2 realised", "10 trades opened · 8 still open ·
+  2 closed · $53.51 realised". Pages build 14:11:59Z -> built 14:12:48Z (commit b0340354).
+  eltonaguiar/antigravity_review_Nov192026 main = commit d13d5bd609ea912b5662b6022302f0ae3c73d92b
+  (2026-12-24 14:12:05Z) - docs/goldmine/index.html + docs/goldmine/simple.html only; repo bytes verified
+  via the GitHub blob API (index 10ae590d..., simple 3a8c69fe...). Its Pages deploy still FAILS, on a
+  pre-existing defect in that repo's own shared-module vendoring, not on the goldmine files:
+  "Verify the anchor gate agrees with the FTE authority" -> "anchor-gate parity: 4 local / 4 upstream
+  anchors, 1 differ - ETF-SWEEP-1: local={'bench': 9.0, 'verdict': 'BEATS_BENCHMARK'} upstream={'bench': 8.6,
+  'verdict': 'BEATS_BENCHMARK'}". The review copy of tools/ci_anchor_gate.py still carries the pre-2026-12-19
+  canon (bench 9.0, AUTHORITY_CHANGED 2026-12-09) while FTE moved to 8.6 / 2026-12-19; the review's
+  tools/shared_modules_authority.json still pins the old sha aa0bde99ab12 (upstream now e4c8a7e01996) and
+  docs/strategies_hub.json still stamps ETF-SWEEP-1 at bench 9.0 over the window to 2026-11-12 while FTE's
+  hub stamps 8.6 over the window to 2026-12-14 (commit 0765d184 attempted that restamp and 8bee1916 reverted
+  it). The documented procedure is in tools/shared_modules_authority.json: edit the FTE authority, bump
+  FTE's tools/anchor_canon.pin.json, copy the file byte-for-byte into the review repo and update that
+  manifest (sha256 + anchor_canon + pinned_commit) in the same PR. The "Shared modules - authority drift"
+  job has been red every day since 2026-12-22 with the same message plus tools/hc_gates_python.py and
+  tools/forward_horizon.py drift. Left to the owner of that repo - it is not the arena's lane.
+Next: point-in-time universe remains the only route to unfreeze QUEUE 1–12 (research/pit-feasibility.md).
