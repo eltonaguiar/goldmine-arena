@@ -95,6 +95,9 @@ pipeline() {
   # same run.
   run_optional validate.py
   run_optional cv_validate.py
+  # PBO block-count sensitivity for every family (reads series_all.npz and gates.json;
+  # checked by verify_numbers.py so a stale pbo-stability.json fails the audit).
+  run_optional pbo_stability.py
   # samples/arena_top20.json and samples/gates_summary.json are built from
   # arena.json + research/gates.json; refresh them after the gates are rewritten
   # so the published samples never lag the gate readings.

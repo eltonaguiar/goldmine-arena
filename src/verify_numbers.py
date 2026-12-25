@@ -516,6 +516,35 @@ if os.path.isdir("src"):
     ok("src/ mirror: every pipeline script is byte-identical to the root copy",
        not _drift, "; ".join(_drift[:6]))
 
+# ---------- 12. research/pbo-stability.json must agree with research/gates.json ----------
+# pbo_stability.py recomputes gate 2 (CSCV PBO) at S=4/6/8/10/12 for every family.
+# Until 2026-12-25 it was hardcoded to Trend and never run by refresh.sh, so the file
+# froze at an older build while gates.json moved on and a newly 4/4 family
+# (MomentumRotation) had no stability reading at all. refresh.sh now runs it after
+# cv_validate.py; this check fails the audit if the S=8 value disagrees with gates.json
+# or if a family that clears all four gates is missing.
+if os.path.exists("research/gates.json") and os.path.exists("research/pbo-stability.json"):
+    _GP = json.load(open("research/gates.json"))
+    _PS = json.load(open("research/pbo-stability.json"))
+    _pf = _PS.get("families") or {}
+    _cvf = _GP["cv"]["families"]
+    _bad12 = []
+    for f in _cvf:
+        pf = _pf.get(f["family"])
+        if not pf:
+            _bad12.append(f"{f['family']}: missing"); continue
+        s8 = (pf.get("cscv") or {}).get("8", {}).get("pbo")
+        if s8 is None or abs(float(s8) - float(f["pbo_mean"])) > 1e-3:
+            _bad12.append(f"{f['family']}: {s8} vs {f['pbo_mean']:.4f}")
+    ok("research/pbo-stability.json: S=8 PBO per family = research/gates.json",
+       not _bad12, "; ".join(_bad12[:6]))
+    _clearing = sorted(f["family"] for f in _cvf if f["gate1_5of6"] and f["gate2_pbo"]
+                        and f["gate3_dsr"] and f["gate4_cost20"])
+    _missing_clear = [fam for fam in _clearing
+                       if not (_pf.get(fam) or {}).get("clears_all_four")]
+    ok("research/pbo-stability.json: lists every family clearing all four gates",
+       not _missing_clear, f"missing {_missing_clear}")
+
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:
     if not good:
