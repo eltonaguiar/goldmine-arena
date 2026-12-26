@@ -80,6 +80,8 @@ def main():
 
     # ---------- gates ----------
     gates_html = ""
+    npass = 0
+    nfam = 0
     if Gj:
         cv = Gj["cv"]; pan = {f["family"]: f for f in Gj["panel"]["families"]}
         def yn(b): return "<span class='pill grn'>pass</span>" if b else "<span class='pill' style='border-color:#5c1d1d;color:#ff8a8a'>fail</span>"
@@ -94,6 +96,7 @@ def main():
                       f"<td>{num(f['best_sr20_ann'])}</td>"
                       f"<td>{yn(f['gate1_5of6'])} {yn(f['gate2_pbo'])} {yn(f['gate3_dsr'])} {yn(f['gate4_cost20'])}</td></tr>")
         npass = sum(1 for f in cv["families"] if f["gate1_5of6"] and f["gate2_pbo"] and f["gate3_dsr"] and f["gate4_cost20"])
+        nfam = len(cv["families"])
         gates_html = f"""
 <div class="card">
   <h2>Promotion gates — all four, every family</h2>
@@ -118,6 +121,32 @@ def main():
         f"<td class='{'pos' if p['upnl']>=0 else 'neg'}'>{p['upnl']:+.2f}</td>"
         f"<td class='{'pos' if p['pct']>=0 else 'neg'}'>{p['pct']:+.2f}%</td>"
         f"<td>{p['entry_utc'][:16].replace('T',' ')}</td></tr>" for p in L.get("positions", []))
+
+    # Closed paper trades: the hint above promises "closed trades are listed at the
+    # realised price", but until 2026-12-23 no builder rendered live.json["closed"] at all.
+    # Added the day the first two exits fired (L05 QQQ, L19 CL=F, 2026-12-21 01:15:02Z).
+    def closedrow(p):
+        r = float(p.get("realized", 0) or 0)
+        rp = float(p.get("ret_pct", 0) or 0)
+        return (f"<tr><td><code>{html.escape(str(p.get('id', '—')))}</code></td>"
+                f"<td>{html.escape(str(p.get('symbol', '—')))}</td>"
+                f"<td>{html.escape(str(p.get('rule', '—')))}</td>"
+                f"<td>{float(p.get('entry_px', 0) or 0):.4f}</td>"
+                f"<td>{float(p.get('exit_px', 0) or 0):.4f}</td>"
+                f"<td class='{'pos' if rp >= 0 else 'neg'}'>{rp:+.2f}%</td>"
+                f"<td class='{'pos' if r >= 0 else 'neg'}'>{r:+.2f}</td>"
+                f"<td>{html.escape(str(p.get('entry_utc', ''))[:16].replace('T', ' '))}</td>"
+                f"<td>{html.escape(str(p.get('exit_utc', ''))[:16].replace('T', ' '))}</td>"
+                f"<td style='text-align:left;white-space:normal'>{html.escape(str(p.get('why_out', '')))}</td></tr>")
+
+    closed_rows = "".join(closedrow(p) for p in L.get("closed", []))
+    closed_card = (f"""<div class="card">
+  <h2>Closed paper trades — {len(L.get('closed', []))} realised</h2>
+  <p class="hint">Each row is one $500 paper book whose exit rule fired on a <b>closed</b> daily bar, exited at the live quote stamped in <code>live.json</code>, with 5 bps charged on entry and exit. Realised total: ${sum(float(p.get('realized', 0) or 0) for p in L.get('closed', [])):,.2f}.</p>
+  <table><thead><tr><th>book</th><th>symbol</th><th>rule</th><th>entry px</th><th>exit px</th><th>%</th><th>realised $</th><th>entered (UTC)</th><th>exited (UTC)</th><th>why out</th></tr></thead>
+  <tbody>{closed_rows}</tbody></table>
+</div>
+""") if L.get("closed") else ""
 
     SC = L.get("scan") or {}
     def dpill(d):
@@ -153,6 +182,7 @@ def main():
         "generated": gen, "counts": counts, "classes": A["classes"],
         "portfolios": [{k: v for k, v in r.items() if k not in ("series", "positions")} for r in P],
         "papercounts": lc, "paper": L.get("positions", []),
+        "paperclosed": L.get("closed", []),
         "paperscan": {k: SC.get(k) for k in ("as_of_utc", "symbols", "held", "signals_long",
                                              "new_entries", "exits", "no_signal", "errors",
                                              "last_closed_bar")},
@@ -202,6 +232,12 @@ def main():
   <p class="hint">Dropped for this build: <code>research/forensics.json</code> is missing, so no figure is printed rather than quoting a stale one. Run <code>python3 forensics.py</code> to regenerate it.</p>
 </div>
 """
+    gate_banner = (f"{npass} of {nfam} families clear all four promotion gates, but every "
+                   f"figure is still an in-sample backtest with no forward record, so nothing "
+                   f"here is a proven edge — treat the leaderboard as a list of hypotheses."
+                   if npass else
+                   "No family on this page clears all four promotion gates, so nothing here is "
+                   "a proven edge — treat the leaderboard as a list of hypotheses.")
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goldmine Lab — paper-money arena</title>
@@ -231,7 +267,7 @@ footer{{color:var(--mut);font-size:12px;text-align:center;margin-top:30px}}
 a{{color:#58a6ff}}
 </style></head><body><div class="wrap">
 <div class="honest" style="border:1px solid #7f1d1d;background:#1c0f0f;color:#fca5a5;padding:10px 14px;border-radius:10px;margin:0 0 16px;font-size:13px;line-height:1.45">
-<b>Read this before the numbers.</b> Every figure below is an <b>in-sample backtest</b> on daily bars with next-open fills and 5 bps per side. These are <b>not executed trades</b> and there is no forward record. No family on this page clears all four promotion gates, so nothing here is a proven edge — treat the leaderboard as a list of hypotheses.</div>
+<b>Read this before the numbers.</b> Every figure below is an <b>in-sample backtest</b> on daily bars with next-open fills and 5 bps per side. These are <b>not executed trades</b> and there is no forward record. {gate_banner}</div>
 <header>
   <div><h1>Goldmine <span>Lab</span></h1><div class="sub">Paper-money arena &middot; {counts['total']:,} portfolios &middot; {A['classes'][classes[0]]['start']} → {A['classes'][classes[0]]['end']} &middot;
   <a href="simple.html">the $500 book</a> &middot; <a href="validation.html">validation notes</a> &middot; <a href="repeat.html">repeat winners</a></div></div>
@@ -292,6 +328,7 @@ a{{color:#58a6ff}}
   <tbody>{paper_rows}</tbody></table>
   {ledger_line}
 </div>
+{closed_card}
 
 <footer>Goldmine Lab · built {built} UTC · arena generated {gen} · paper only, nothing here is investment advice</footer>
 <script>

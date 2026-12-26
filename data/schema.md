@@ -9,15 +9,15 @@ reader can tell whether a finding is a data artefact.
 One file per symbol, 25 in total, named after the Yahoo ticker with `=` replaced by `_`
 (`EURUSD_X.csv`, `GC_F.csv`, `BTC_USD.csv`).
 
-| Class | Symbols | Bars per file |
+| Class | Symbols | Bars per file (2026-12-23 21:25Z cache) |
 |---|---|---|
-| EQUITY | AAPL MSFT NVDA AMZN JPM XOM | 1,254 |
-| ETF | SPY QQQ IWM TLT GLD EEM | 1,254 |
+| EQUITY | AAPL MSFT NVDA AMZN JPM XOM | 1,253 |
+| ETF | SPY QQQ IWM TLT GLD EEM | 1,253 |
 | CRYPTO | BTC-USD ETH-USD SOL-USD ADA-USD | 1,825 |
-| FOREX | EURUSD=X GBPUSD=X USDJPY=X AUDUSD=X | 1,299 |
-| COMMODITY | GC=F CL=F NG=F ZC=F SI=F | 1,257 |
+| FOREX | EURUSD=X GBPUSD=X USDJPY=X AUDUSD=X | 1,298 |
+| COMMODITY | GC=F CL=F NG=F ZC=F SI=F | 1,255-1,257 |
 
-Range: 2021-12-13 to 2026-12-10 (crypto starts 2021-12-12).
+Range: 2021-12-27 to 2026-12-23 on the 2026-12-23 21:25Z cache (crypto starts 2021-12-25; FX rows are exchange-local dates, weekdays only). The arena drops the forming bar, so arena.json ends on the last closed bar of each class: EQUITY and ETF 2026-12-21, CRYPTO, FOREX and COMMODITY 2026-12-22.
 
 ## Columns
 

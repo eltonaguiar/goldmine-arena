@@ -2,6 +2,12 @@ import json, math
 d = json.load(open("simple.json"))
 L, B, M, N = d["live"], d["backtest"], d["market"], d["now_signal"]
 ch = d["chart"]
+try:
+    _counts = json.load(open("live.json")).get("counts", {})
+except (OSError, ValueError):
+    _counts = {}
+COUNTS = (f"{_counts['opened_total']} trades opened · {_counts['open']} open · {_counts['closed']} closed"
+          if {"opened_total", "open", "closed"} <= set(_counts) else "")
 
 # ---------- candlestick SVG ----------
 W, H, PADL, PADR, PADT, PADB = 980, 340, 64, 12, 14, 30
@@ -92,6 +98,7 @@ a{color:#7dd3fc}
  <div>
   <h1>Portfolio 001 <span class="tag live">paper</span></h1>
   <div class="sub">BTC-USD · opened 2026-12-10 · $500 pretend money · candlestick reversal rule</div>
+  <div class="sub">__COUNTS__</div>
  </div>
  <div style="text-align:right">
   <div class="tag __TAGCLS__">__TAG__</div>
@@ -175,6 +182,7 @@ from live_section import build_livebook
 livebook = build_livebook(d)
 html = (TPL.replace("__GEN__", d["generated_utc"])
           .replace("__NTRADES__", str(len(L["trades"])))
+          .replace("__COUNTS__", COUNTS)
           .replace("__CASH__", money(L["cash"]))
           .replace("__EQ__", money(L["equity"]))
           .replace("__REAL__", money(L["realized"], True))

@@ -15,6 +15,28 @@ UNIVERSE={
  "COMMODITY":["GC=F","CL=F","NG=F","ZC=F","SI=F"],
 }
 
+def bar_dates(ts, meta=None):
+    """Calendar date of each daily bar in the exchange's own timezone.
+
+    Yahoo returns daily bars stamped at the exchange-local midnight (expressed in UTC):
+    US equities 14:30Z, ^VIX 08:00Z, CME futures 05:00Z/14:00Z, and FX 00:00Z in winter
+    but 23:00Z of the PREVIOUS UTC day in British Summer Time (exchangeTimezoneName
+    Europe/London).  Taking the naive UTC date put every BST FX bar one day early, so
+    EURUSD/GBPUSD/USDJPY/AUDUSD showed Sunday rows and lost Fridays (measured 2026-12-23 on
+    the live 5y endpoint: 1,305 rows = 261 weeks; old labelling gave 152 Sunday rows and
+    109 Fridays, exchange-local dates give 261 of each weekday and 0 Sunday rows).
+    Convert the epoch to the exchange timezone first, then take the date.
+    """
+    ts = pd.to_datetime(ts, unit="s", utc=True)
+    tz = (meta or {}).get("exchangeTimezoneName")
+    if tz:
+        try:
+            ts = ts.tz_convert(tz)
+        except Exception:
+            pass
+    return ts.tz_localize(None).normalize()
+
+
 def yahoo(sym, rng="5y"):
     p=os.path.join(CACHE, sym.replace("=","_")+".csv")
     if os.path.exists(p) and time.time()-os.path.getmtime(p) < 6*3600:
@@ -24,7 +46,9 @@ def yahoo(sym, rng="5y"):
     r.raise_for_status()
     j=r.json()["chart"]["result"][0]
     ts=j["timestamp"]; q=j["indicators"]["quote"][0]
-    df=pd.DataFrame({"open":q["open"],"high":q["high"],"low":q["low"],"close":q["close"],"volume":q["volume"]}, index=pd.to_datetime(ts, unit="s").normalize())
+    idx=bar_dates(ts, j.get("meta"))
+    df=pd.DataFrame({"open":q["open"],"high":q["high"],"low":q["low"],"close":q["close"],"volume":q["volume"]}, index=idx)
+    df=df[~df.index.duplicated(keep="last")].sort_index()
     adj=j["indicators"].get("adjclose")
     # keep raw OHLC internally consistent: scale O/H/L by the same factor as C
     df["raw_close"]=df["close"]
