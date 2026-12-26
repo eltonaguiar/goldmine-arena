@@ -94,8 +94,16 @@ def main():
         cand_out.append(dict(id=r["id"], cls=r["cls"], family=r["family"], params=r["params"], is_sr=r["is_sr"], oos_sr=r["oos_sr"], fold_pos=r["fold_pos"], entries=r["entries"], be_bps=r["be_bps"], be_oos_bps=r["be_oos_bps"], sr=r["sr"]))
 
     max_chk = max((r["be_check_abs_mean"] for r in rows if np.isfinite(r["be_check_abs_mean"])), default=float("nan"))
-    out = dict(generated_utc=__import__("datetime").datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-               source="series_all.npz (arena.py 01:13Z build, 2,450 configs)", cost_bps=5.0,
+    # The build this reading came from is named from arena.json itself, not typed by
+    # hand: the old hardcoded "arena.py 01:13Z build" was stale by 2026-12-26 and made
+    # a fresh file look like it described an 11-day-old build.
+    arena_gen = "unknown"
+    try:
+        arena_gen = json.load(open("arena.json")).get("generated_utc", "unknown")
+    except (OSError, ValueError):
+        pass
+    out = dict(generated_utc=__import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               source=f"series_all.npz (arena.json build {arena_gen}, {n} configs)", arena_generated_utc=arena_gen, cost_bps=5.0,
                method="net r(c)=gross-c*turnover; zero-mean cost c*=mean(gross)/mean(turnover) in bps/side",
                max_be_selfcheck_abs_mean=max_chk,
                counts=dict(n=n, pos5=pos5, pos20=pos20, pos40=pos40, be_finite=len(fin),

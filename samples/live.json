@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25 14:03:00Z",
+ "generated_utc": "2026-12-26 14:01:31Z",
  "budget_per_book": 500.0,
  "cost_bps_per_side": 5.0,
  "counts": {
@@ -194,39 +194,39 @@
    "symbol": "BTCUSDT",
    "class": "CRYPTO",
    "rule": "mean-rev",
-   "px": 49747.58,
-   "chg": 2.559,
+   "px": 49475.39,
+   "chg": -0.526,
    "src": "Binance spot",
-   "why": "RSI(2) 80.7 \u2014 no oversold trigger (<10 needed)",
-   "last_bar": "2026-12-24",
-   "last_close": 49187.49609375,
-   "rsi": 80.73840273897396
+   "why": "RSI(2) 85.8 \u2014 no oversold trigger (<10 needed)",
+   "last_bar": "2026-12-25",
+   "last_close": 49856.12890625,
+   "rsi": 85.83415242358296
   },
   {
    "id": "L02",
    "symbol": "ETHUSDT",
    "class": "CRYPTO",
    "rule": "mean-rev",
-   "px": 1588.08,
-   "chg": 1.419,
+   "px": 1579.69,
+   "chg": -0.546,
    "src": "Binance spot",
-   "why": "RSI(2) 74.1 \u2014 no oversold trigger (<10 needed)",
-   "last_bar": "2026-12-24",
-   "last_close": 1559.9957275390625,
-   "rsi": 74.11841568528689
+   "why": "RSI(2) 85.3 \u2014 no oversold trigger (<10 needed)",
+   "last_bar": "2026-12-25",
+   "last_close": 1587.82470703125,
+   "rsi": 85.31727393792141
   },
   {
    "id": "L03",
    "symbol": "SOLUSDT",
    "class": "CRYPTO",
    "rule": "mean-rev",
-   "px": 61.61,
-   "chg": 1.818,
+   "px": 60.29,
+   "chg": -2.095,
    "src": "Binance spot",
-   "why": "RSI(2) 76.5 \u2014 no oversold trigger (<10 needed)",
-   "last_bar": "2026-12-24",
-   "last_close": 61.25762939453125,
-   "rsi": 76.52283891049152
+   "why": "RSI(2) 77.8 \u2014 no oversold trigger (<10 needed)",
+   "last_bar": "2026-12-25",
+   "last_close": 61.361270904541016,
+   "rsi": 77.76684786277865
   },
   {
    "id": "L05",
@@ -240,7 +240,7 @@
    "last_bar": "2026-12-24",
    "last_close": 680.8400268554688,
    "fast": 671.7640905761718,
-   "slow": 686.6288098144531
+   "slow": 686.628811340332
   },
   {
    "id": "L06",
@@ -273,7 +273,7 @@
    "symbol": "EURUSD=X",
    "class": "FOREX",
    "rule": "trend",
-   "px": 1.0716,
+   "px": 1.0704,
    "chg": null,
    "src": "Yahoo Finance",
    "why": "SMA50 1.10 < SMA200 1.14 \u2014 downtrend, no long",
@@ -307,7 +307,7 @@
    "last_bar": "2026-12-24",
    "last_close": 268.07000732421875,
    "fast": 271.4234829711914,
-   "slow": 278.60541473388673
+   "slow": 278.60541259765625
   },
   {
    "id": "L17",

@@ -1,161 +1,13 @@
 [
  {
-  "id": "ET-Mean-0742",
-  "class": "ETF",
-  "family": "MeanReversion",
-  "params": {
-   "rsi": 4,
-   "buy": 15,
-   "exit": 60,
-   "hold": 5
-  },
-  "trades": [
-   {
-    "symbol": "SPY",
-    "entry": "2026-12-17",
-    "exit": "2026-12-21",
-    "entry_px": 702.6192,
-    "exit_px": 731.34,
-    "ret": 4.09,
-    "days": 4
-   },
-   {
-    "symbol": "IWM",
-    "entry": "2026-12-16",
-    "exit": "2026-12-22",
-    "entry_px": 257.23,
-    "exit_px": 266.96,
-    "ret": 3.78,
-    "days": 6
-   },
-   {
-    "symbol": "QQQ",
-    "entry": "2026-11-24",
-    "exit": "2026-12-02",
-    "entry_px": 638.925,
-    "exit_px": 664.3007,
-    "ret": 3.97,
-    "days": 8
-   },
-   {
-    "symbol": "IWM",
-    "entry": "2026-11-24",
-    "exit": "2026-12-01",
-    "entry_px": 262.9535,
-    "exit_px": 273.0824,
-    "ret": 3.85,
-    "days": 7
-   },
-   {
-    "symbol": "EEM",
-    "entry": "2026-11-24",
-    "exit": "2026-12-02",
-    "entry_px": 56.388,
-    "exit_px": 58.9619,
-    "ret": 4.56,
-    "days": 8
-   },
-   {
-    "symbol": "SPY",
-    "entry": "2026-11-23",
-    "exit": "2026-12-01",
-    "entry_px": 721.9762,
-    "exit_px": 733.1298,
-    "ret": 1.54,
-    "days": 8
-   },
-   {
-    "symbol": "GLD",
-    "entry": "2026-11-20",
-    "exit": "2026-11-30",
-    "entry_px": 326.98,
-    "exit_px": 331.26,
-    "ret": 1.31,
-    "days": 10
-   },
-   {
-    "symbol": "TLT",
-    "entry": "2026-11-16",
-    "exit": "2026-11-23",
-    "entry_px": 78.8726,
-    "exit_px": 80.43,
-    "ret": 1.97,
-    "days": 7
-   },
-   {
-    "symbol": "QQQ",
-    "entry": "2026-11-09",
-    "exit": "2026-11-13",
-    "entry_px": 661.4856,
-    "exit_px": 687.3405,
-    "ret": 3.91,
-    "days": 4
-   },
-   {
-    "symbol": "EEM",
-    "entry": "2026-11-09",
-    "exit": "2026-11-13",
-    "entry_px": 59.2972,
-    "exit_px": 60.0565,
-    "ret": 1.28,
-    "days": 4
-   },
-   {
-    "symbol": "QQQ",
-    "entry": "2026-10-20",
-    "exit": "2026-10-27",
-    "entry_px": 714.004,
-    "exit_px": 713.8741,
-    "ret": -0.02,
-    "days": 7
-   },
-   {
-    "symbol": "EEM",
-    "entry": "2026-10-19",
-    "exit": "2026-10-26",
-    "entry_px": 62.9361,
-    "exit_px": 60.4411,
-    "ret": -3.96,
-    "days": 7
-   },
-   {
-    "symbol": "IWM",
-    "entry": "2026-10-16",
-    "exit": "2026-10-23",
-    "entry_px": 274.407,
-    "exit_px": 273.7398,
-    "ret": -0.24,
-    "days": 7
-   },
-   {
-    "symbol": "IWM",
-    "entry": "2026-10-02",
-    "exit": "2026-10-07",
-    "entry_px": 281.1895,
-    "exit_px": 277.126,
-    "ret": -1.45,
-    "days": 5
-   },
-   {
-    "symbol": "TLT",
-    "entry": "2026-09-30",
-    "exit": "2026-10-07",
-    "entry_px": 76.8988,
-    "exit_px": 75.5292,
-    "ret": -1.78,
-    "days": 7
-   }
-  ]
- },
- {
-  "id": "EQ-Mean-0156",
+  "id": "EQ-Mean-0154",
   "class": "EQUITY",
   "family": "MeanReversion",
   "params": {
    "rsi": 3,
    "buy": 5,
-   "exit": 60,
-   "hold": 5
+   "exit": 50,
+   "hold": 10
   },
   "trades": [
    {
@@ -242,47 +94,38 @@
    {
     "symbol": "AMZN",
     "entry": "2026-02-10",
-    "exit": "2026-02-18",
+    "exit": "2026-02-20",
     "entry_px": 208.8,
-    "exit_px": 202.07,
-    "ret": -3.22,
-    "days": 8
-   },
-   {
-    "symbol": "AAPL",
-    "entry": "2026-01-22",
-    "exit": "2026-01-28",
-    "entry_px": 248.3348,
-    "exit_px": 256.7555,
-    "ret": 3.39,
-    "days": 6
+    "exit_px": 204.76,
+    "ret": -1.93,
+    "days": 10
    },
    {
     "symbol": "AAPL",
     "entry": "2026-01-08",
-    "exit": "2026-01-15",
+    "exit": "2026-01-23",
     "entry_px": 256.1277,
-    "exit_px": 259.7451,
-    "ret": 1.41,
-    "days": 7
+    "exit_px": 246.4614,
+    "ret": -3.77,
+    "days": 15
    },
    {
     "symbol": "AMZN",
     "entry": "2025-11-20",
-    "exit": "2025-11-28",
+    "exit": "2025-11-26",
     "entry_px": 227.05,
-    "exit_px": 231.24,
-    "ret": 1.85,
-    "days": 8
+    "exit_px": 230.74,
+    "ret": 1.63,
+    "days": 6
    },
    {
     "symbol": "MSFT",
     "entry": "2025-11-11",
-    "exit": "2025-11-13",
+    "exit": "2025-11-12",
     "entry_px": 499.7152,
-    "exit_px": 505.1697,
-    "ret": 1.09,
-    "days": 2
+    "exit_px": 504.2293,
+    "ret": 0.9,
+    "days": 1
    },
    {
     "symbol": "AAPL",
@@ -292,6 +135,163 @@
     "exit_px": 219.601,
     "ret": 8.57,
     "days": 3
+   },
+   {
+    "symbol": "AAPL",
+    "entry": "2025-05-28",
+    "exit": "2025-06-03",
+    "entry_px": 199.4736,
+    "exit_px": 200.2294,
+    "ret": 0.38,
+    "days": 6
+   }
+  ]
+ },
+ {
+  "id": "ET-Mean-0743",
+  "class": "ETF",
+  "family": "MeanReversion",
+  "params": {
+   "rsi": 4,
+   "buy": 15,
+   "exit": 60,
+   "hold": 10
+  },
+  "trades": [
+   {
+    "symbol": "SPY",
+    "entry": "2026-12-17",
+    "exit": "2026-12-21",
+    "entry_px": 702.6192,
+    "exit_px": 731.34,
+    "ret": 4.09,
+    "days": 4
+   },
+   {
+    "symbol": "IWM",
+    "entry": "2026-12-16",
+    "exit": "2026-12-22",
+    "entry_px": 257.23,
+    "exit_px": 266.96,
+    "ret": 3.78,
+    "days": 6
+   },
+   {
+    "symbol": "QQQ",
+    "entry": "2026-11-24",
+    "exit": "2026-12-02",
+    "entry_px": 638.925,
+    "exit_px": 664.3007,
+    "ret": 3.97,
+    "days": 8
+   },
+   {
+    "symbol": "IWM",
+    "entry": "2026-11-24",
+    "exit": "2026-12-01",
+    "entry_px": 262.9535,
+    "exit_px": 273.0824,
+    "ret": 3.85,
+    "days": 7
+   },
+   {
+    "symbol": "EEM",
+    "entry": "2026-11-24",
+    "exit": "2026-12-02",
+    "entry_px": 56.388,
+    "exit_px": 58.9619,
+    "ret": 4.56,
+    "days": 8
+   },
+   {
+    "symbol": "SPY",
+    "entry": "2026-11-23",
+    "exit": "2026-12-02",
+    "entry_px": 721.9762,
+    "exit_px": 735.5519,
+    "ret": 1.88,
+    "days": 9
+   },
+   {
+    "symbol": "GLD",
+    "entry": "2026-11-20",
+    "exit": "2026-12-07",
+    "entry_px": 326.98,
+    "exit_px": 344.7,
+    "ret": 5.42,
+    "days": 17
+   },
+   {
+    "symbol": "TLT",
+    "entry": "2026-11-16",
+    "exit": "2026-11-24",
+    "entry_px": 78.8726,
+    "exit_px": 81.045,
+    "ret": 2.75,
+    "days": 8
+   },
+   {
+    "symbol": "QQQ",
+    "entry": "2026-11-09",
+    "exit": "2026-11-13",
+    "entry_px": 661.4856,
+    "exit_px": 687.3405,
+    "ret": 3.91,
+    "days": 4
+   },
+   {
+    "symbol": "EEM",
+    "entry": "2026-11-09",
+    "exit": "2026-11-13",
+    "entry_px": 59.2972,
+    "exit_px": 60.0565,
+    "ret": 1.28,
+    "days": 4
+   },
+   {
+    "symbol": "QQQ",
+    "entry": "2026-10-20",
+    "exit": "2026-10-30",
+    "entry_px": 714.004,
+    "exit_px": 695.9954,
+    "ret": -2.52,
+    "days": 10
+   },
+   {
+    "symbol": "EEM",
+    "entry": "2026-10-19",
+    "exit": "2026-10-30",
+    "entry_px": 62.9361,
+    "exit_px": 60.3918,
+    "ret": -4.04,
+    "days": 11
+   },
+   {
+    "symbol": "IWM",
+    "entry": "2026-10-16",
+    "exit": "2026-10-23",
+    "entry_px": 274.407,
+    "exit_px": 273.7398,
+    "ret": -0.24,
+    "days": 7
+   },
+   {
+    "symbol": "IWM",
+    "entry": "2026-10-02",
+    "exit": "2026-10-07",
+    "entry_px": 281.1895,
+    "exit_px": 277.126,
+    "ret": -1.45,
+    "days": 5
+   },
+   {
+    "symbol": "TLT",
+    "entry": "2026-09-30",
+    "exit": "2026-10-13",
+    "entry_px": 76.8988,
+    "exit_px": 77.6036,
+    "ret": 0.92,
+    "days": 13
    }
   ]
  },

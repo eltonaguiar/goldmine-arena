@@ -98,6 +98,9 @@ pipeline() {
   # PBO block-count sensitivity for every family (reads series_all.npz and gates.json;
   # checked by verify_numbers.py so a stale pbo-stability.json fails the audit).
   run_optional pbo_stability.py
+  # Break-even cost per side per config - the sharper form of gate 4. Also checked
+  # against gates.json by verify_numbers.py.
+  run_optional cost_margin.py
   # samples/arena_top20.json and samples/gates_summary.json are built from
   # arena.json + research/gates.json; refresh them after the gates are rewritten
   # so the published samples never lag the gate readings.

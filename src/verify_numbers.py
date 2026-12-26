@@ -545,6 +545,42 @@ if os.path.exists("research/gates.json") and os.path.exists("research/pbo-stabil
     ok("research/pbo-stability.json: lists every family clearing all four gates",
        not _missing_clear, f"missing {_missing_clear}")
 
+# ---------- 13. research/cost_margin.json must agree with research/gates.json ----------
+# cost_margin.py computes each config's break-even cost per side (the sharper form of
+# gate 4) and copies the gate panel's readings for the best-by-IS config of each family.
+# It was NOT run by refresh.sh, so the file sat at the 2026-12-15 build for 11 days while
+# gates.json moved on. refresh.sh now runs it right after pbo_stability.py; this check
+# fails the audit if its gate readings or roster counts disagree with gates.json.
+if os.path.exists("research/gates.json") and os.path.exists("research/cost_margin.json"):
+    _GC = json.load(open("research/gates.json"))
+    _CM = json.load(open("research/cost_margin.json"))
+    _ccv = {f["family"]: f for f in _GC["cv"]["families"]}
+    _cm_fams = {f["family"]: f for f in _CM.get("families", [])}
+    _bad13 = []
+    for fam, g in _ccv.items():
+        c = _cm_fams.get(fam)
+        if not c:
+            _bad13.append(f"{fam}: missing"); continue
+        if c.get("id") != g["best_by_is"]:
+            _bad13.append(f"{fam}: id {c.get('id')} vs {g['best_by_is']}")
+        for k_cm, k_g in (("fold_pos", "best_fold_pos"), ("pbo_mean", "pbo_mean"),
+                          ("dsr_prob_N", "dsr_prob_N"), ("sr20_ann", "best_sr20_ann")):
+            if abs(float(c.get(k_cm, float("nan"))) - float(g.get(k_g, float("nan")))) > 1e-6:
+                _bad13.append(f"{fam}: {k_cm} {c.get(k_cm)} vs {g.get(k_g)}")
+        if (bool(c.get("gate1")), bool(c.get("gate2")), bool(c.get("gate3")), bool(c.get("gate4"))) != (
+                bool(g["gate1_5of6"]), bool(g["gate2_pbo"]), bool(g["gate3_dsr"]), bool(g["gate4_cost20"])):
+            _bad13.append(f"{fam}: gate flags differ")
+    ok("research/cost_margin.json: per-family gate readings = research/gates.json",
+       not _bad13, "; ".join(_bad13[:5]))
+    ok("research/cost_margin.json: roster count = gates.json panel",
+       int((_CM.get("counts") or {}).get("n", -1)) == int(_GC["panel"]["n_configs"]),
+       f"{(_CM.get('counts') or {}).get('n')} vs {_GC['panel']['n_configs']}")
+    _cm_gen = str(_CM.get("source", ""))
+    if os.path.exists("arena.json"):
+        _arena_gen = str(json.load(open("arena.json")).get("generated_utc", ""))
+        ok("research/cost_margin.json: names the arena build it was computed from",
+           _arena_gen in _cm_gen, f"source {_cm_gen[:80]!r} vs arena {_arena_gen}")
+
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:
     if not good:
