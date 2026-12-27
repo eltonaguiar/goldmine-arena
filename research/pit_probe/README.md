@@ -39,3 +39,5 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 Narrative record: `research/pit-feasibility.md`. All paper research; no real-money orders.
 
 Standing survivorship haircut on single-name US-equity readings vs the survivor roster: **about +0.10 Sharpe** (20:20Z correction; the earlier +0.09..+0.20 range was withdrawn).
+
+Terminology note: the sealed `PRE_SPEC_h224_pit.md` and `PRE_SPEC_h203_pit.md` say `data_eq_wide/` is used with its stored open/close "as is" (written "raw open/close"). The files are dividend-adjusted (total-return) OHLC - the comparison is apples-to-apples because PIT prices are scaled to total return too (`open*adjclose/close`, `close=adjclose`). The specs are sealed and were not edited.
