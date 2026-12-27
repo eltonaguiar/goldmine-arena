@@ -1,0 +1,24 @@
+{
+ "kept": {
+  "pit": 0.6625,
+  "surv": 0.7526,
+  "gap": 0.0901
+ },
+ "dropped": {
+  "names": [
+   "HIG",
+   "HUBB",
+   "LUMN",
+   "LVS",
+   "MNST",
+   "MRNA",
+   "MS",
+   "NKTR",
+   "NVR",
+   "PARA"
+  ],
+  "pit": 0.6707,
+  "surv": 0.7526,
+  "gap": 0.0819
+ }
+}
