@@ -12,7 +12,10 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 | `roster_survivorship.json` | The 198-name roster is today's index list: 197 members on 2018-01-02, 187 on 2002-01-02 |
 | `pit_benchmark.json` | Strict close-to-close: survivor +0.7526 vs PIT +0.6625 -> gap **+0.0901** (2018-2026) |
 | `pit_benchmark_IS.json` | Same for 2007-2017: +0.6696 vs +0.6399 -> +0.0297 (only 62% of members covered there) |
-| `gap_lab_semantics.json` | The lab's own benchmark code path, reproduced exactly (+0.7939/+205.51%): PIT +0.5890 -> gap **+0.2049** |
+| `gap_lab_semantics.json` | The lab's own benchmark code path, reproduced exactly (+0.7939/+205.51%): PIT +0.5890 -> gap **+0.2049** - **SUPERSEDED 20:20Z**, PIT opens were split-only vs the survivor's dividend-adjusted prices |
+| `gap_lab_semantics_adj.json` | CORRECTED lab-semantics gap, PIT opens scaled by adjclose/close: PIT +0.6952/+174.21% -> gap **+0.0987** |
+| `h224_pit.json` | H224 residual momentum re-read (spec sealed, `PRE_SPEC_h224_pit.md`): survivor control reproduces H224 (+0.8972 vs +0.7939); PIT book +0.6868 vs PIT bench +0.6863 -> PIT-DEPENDENT, FAIL 1/4 |
+| `h224_pit_clean.json` | PIT minus 17 tickers with any >50% daily move: book +0.7138 vs bench +0.6997, FAIL 1/4 |
 | `gap_lab_semantics_validonly.json` | Same restricted to members trading that day - identical, so not a stale-price artifact |
 | `gap_sensitivity.json` | Erasing the gap needs the missing 101 names to beat the included ones by **7.1 bp/day** |
 | `dd_throttle_pit.json` | H296's drawdown throttle re-read: PIT **PIT-ROBUST** (hurts on both universes) |
@@ -26,6 +29,9 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 - `PRE_SPEC_trend10200_pit.md` `0c359264...`
 - `PRE_SPEC_h218_cost.md` `8c0ffb77...`
 - `PRE_SPEC_h218_cost_seed.md` `f6712c48...`
+- `PRE_SPEC_h224_pit.md` `98e468de...` (H224 residual-momentum re-read on the PIT universe)
 - `h218_originals.sha256` - the H218 originals, checked unchanged after every cost run.
 
 Narrative record: `research/pit-feasibility.md`. All paper research; no real-money orders.
+
+Standing survivorship haircut on single-name US-equity readings vs the survivor roster: **about +0.10 Sharpe** (20:20Z correction; the earlier +0.09..+0.20 range was withdrawn).
