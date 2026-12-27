@@ -45,3 +45,4 @@ Append-only with backups (`*.bak.20261227T1722Z` / `T1724Z`), JSON in `research/
 | data_eq_wide | 198 | 196 | 2026-12-24 | BF_B 404 (delisted), AES unchanged (Yahoo serves no newer bars for it either - same stub seen in the PIT fetch), BF_B stays 2026-12-21 |
 
 Integrity after: 0 files with unsorted/duplicate dates or empty closes.
+
