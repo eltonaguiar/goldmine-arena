@@ -1,0 +1,24 @@
+{
+ "window": [
+  "2018-01-02",
+  "2026-12-18"
+ ],
+ "master_bars": 6534,
+ "note": "PIT opens scaled to total-return by adjclose/close; survivor data_eq_wide is already total-return",
+ "survivor": {
+  "bars": 2254,
+  "sharpe": 0.7939,
+  "cum_pct": 205.51
+ },
+ "pit": {
+  "bars": 2254,
+  "sharpe": 0.6952,
+  "cum_pct": 174.21
+ },
+ "sharpe_gap": 0.0987,
+ "lab_stored_survivor": {
+  "sharpe": 0.7939,
+  "cum_pct": 205.51
+ },
+ "reproduces_lab": true
+}
