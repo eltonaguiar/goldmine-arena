@@ -1,0 +1,261 @@
+{
+ "surv_control": {
+  "symbols": 198,
+  "calendar": "2001-01-02..2026-12-21 (6531 bars)",
+  "oos_bars": 2254,
+  "oos_start": "2018-01-02",
+  "oos_end": "2026-12-18",
+  "is_bars": 4007,
+  "mean_eligible": 196.91304347826087,
+  "min_eligible": 194,
+  "max_eligible": 197,
+  "rebalances": 108,
+  "holding_periods": 107,
+  "book_net": {
+   "sr": 0.8971908279300101,
+   "cum": 3.301911050247168,
+   "mdd": -0.32434647149010554,
+   "vol_ann": 20.557780860530794,
+   "cost_pct": 2.8800000000000003
+  },
+  "book_gross": {
+   "sr": 0.9128372864588866,
+   "cum": 3.427507813919336
+  },
+  "in_sample": {
+   "sr": 0.5843461206842074,
+   "cum": 4.6196542058061905,
+   "bars": 4007
+  },
+  "bench": {
+   "sr": 0.7939387726511791,
+   "cum": 2.0551040914921117,
+   "entry_cost_bps": 5.0
+  },
+  "gate_a": {
+   "sr": 0.8971908279300101,
+   "ci90": [
+    0.3903971310858364,
+    1.417150624236198
+   ],
+   "p_sr_le_0": 0.0015,
+   "pass_": true
+  },
+  "gate_b": {
+   "sr_diff": 0.10325205527883108,
+   "ci90": [
+    -0.29326560476891106,
+    0.4672630595557987
+   ],
+   "p_le_0": 0.32375,
+   "book_sr": 0.8971908279300101,
+   "bench_sr": 0.7939387726511791,
+   "pass_": false
+  },
+  "gate_c": {
+   "mean_selected_minus_other": 0.004133172132387756,
+   "ci90": [
+    0.00039770312499638554,
+    0.00782560766425488
+   ],
+   "p_le_0": 0.03525,
+   "n_periods": 107,
+   "mean_selected": 0.015472074339988054,
+   "mean_other": 0.011338902207600298,
+   "pass_": true
+  },
+  "gate_d": {
+   "observed_sr": 0.8971908279300101,
+   "placebo_mean": 0.6941125762028078,
+   "placebo_median": 0.7025562183238795,
+   "placebo_p95": 0.8377357777016657,
+   "observed_pct": 99.2,
+   "p_one_sided": 0.00998003992015968,
+   "pass_": true
+  },
+  "no_lookahead": {
+   "rechecks": 200,
+   "mismatches": 0,
+   "pass_": true
+  },
+  "verdict": "FAIL",
+  "gates_passed": 3,
+  "bench_close_prices_ref_only": {
+   "sr": 0.7939387726511791,
+   "cum": 2.0551040914921117
+  }
+ },
+ "surv_common_bars": {
+  "symbols": 198,
+  "calendar": "2001-01-02..2026-12-18 (6530 bars)",
+  "oos_bars": 2253,
+  "oos_start": "2018-01-02",
+  "oos_end": "2026-12-17",
+  "is_bars": 4007,
+  "mean_eligible": 196.91304347826087,
+  "min_eligible": 194,
+  "max_eligible": 197,
+  "rebalances": 108,
+  "holding_periods": 107,
+  "book_net": {
+   "sr": 0.8873560623385179,
+   "cum": 3.220948903995904,
+   "mdd": -0.32434647149010554,
+   "vol_ann": 20.553077008924518,
+   "cost_pct": 2.8800000000000003
+  },
+  "book_gross": {
+   "sr": 0.9030126539732065,
+   "cum": 3.344181931312219
+  },
+  "in_sample": {
+   "sr": 0.5843461206842074,
+   "cum": 4.6196542058061905,
+   "bars": 4007
+  },
+  "bench": {
+   "sr": 0.788818318371562,
+   "cum": 2.0292582902916254,
+   "entry_cost_bps": 5.0
+  },
+  "gate_a": {
+   "sr": 0.8873560623385179,
+   "ci90": [
+    0.3855615325955907,
+    1.4018544354440485
+   ],
+   "p_sr_le_0": 0.00125,
+   "pass_": true
+  },
+  "gate_b": {
+   "sr_diff": 0.09853774396695592,
+   "ci90": [
+    -0.29797588215007964,
+    0.458946202087991
+   ],
+   "p_le_0": 0.33475,
+   "book_sr": 0.8873560623385179,
+   "bench_sr": 0.788818318371562,
+   "pass_": false
+  },
+  "gate_c": {
+   "mean_selected_minus_other": 0.004133172132387756,
+   "ci90": [
+    0.00040512749667059536,
+    0.007818164107372795
+   ],
+   "p_le_0": 0.0345,
+   "n_periods": 107,
+   "mean_selected": 0.015472074339988054,
+   "mean_other": 0.011338902207600298,
+   "pass_": true
+  },
+  "gate_d": {
+   "observed_sr": 0.8873560623385179,
+   "placebo_mean": 0.6892265666197962,
+   "placebo_median": 0.697775289416305,
+   "placebo_p95": 0.8314580939404026,
+   "observed_pct": 99.2,
+   "p_one_sided": 0.00998003992015968,
+   "pass_": true
+  },
+  "no_lookahead": {
+   "rechecks": 200,
+   "mismatches": 0,
+   "pass_": true
+  },
+  "verdict": "FAIL",
+  "gates_passed": 3,
+  "bench_close_prices_ref_only": {
+   "sr": 0.788818318371562,
+   "cum": 2.0292582902916254
+  }
+ },
+ "pit": {
+  "symbols": 591,
+  "calendar": "2015-01-02..2026-12-18 (3009 bars)",
+  "oos_bars": 2253,
+  "oos_start": "2018-01-02",
+  "oos_end": "2026-12-17",
+  "is_bars": 484,
+  "mean_eligible": 437.98473282442745,
+  "min_eligible": 353,
+  "max_eligible": 494,
+  "rebalances": 108,
+  "holding_periods": 107,
+  "book_net": {
+   "sr": 0.6867511381716248,
+   "cum": 3.2709702818326933,
+   "mdd": -0.4449206962513609,
+   "vol_ann": 30.41915608049836,
+   "cost_pct": 3.225
+  },
+  "book_gross": {
+   "sr": 0.6986277833826438,
+   "cum": 3.410996181587989
+  },
+  "in_sample": {
+   "sr": 1.0232628779630442,
+   "cum": 0.30466175645842064,
+   "bars": 484
+  },
+  "bench": {
+   "sr": 0.6862525550056635,
+   "cum": 1.6988886603285005,
+   "entry_cost_bps": 5.0
+  },
+  "gate_a": {
+   "sr": 0.6867511381716248,
+   "ci90": [
+    0.23617024286540614,
+    1.15542214401267
+   ],
+   "p_sr_le_0": 0.008,
+   "pass_": true
+  },
+  "gate_b": {
+   "sr_diff": 0.0004985831659612971,
+   "ci90": [
+    -0.4640903190140255,
+    0.43437019091219564
+   ],
+   "p_le_0": 0.4905,
+   "book_sr": 0.6867511381716248,
+   "bench_sr": 0.6862525550056635,
+   "pass_": false
+  },
+  "gate_c": {
+   "mean_selected_minus_other": 0.005754014684653201,
+   "ci90": [
+    -0.0005458958783693898,
+    0.01233052525843636
+   ],
+   "p_le_0": 0.0655,
+   "n_periods": 107,
+   "mean_selected": 0.016009934803581753,
+   "mean_other": 0.010255920118928553,
+   "pass_": false
+  },
+  "gate_d": {
+   "observed_sr": 0.6867511381716248,
+   "placebo_mean": 0.5931219866608949,
+   "placebo_median": 0.586987168615528,
+   "placebo_p95": 0.7607369464923518,
+   "observed_pct": 81.2,
+   "p_one_sided": 0.18962075848303392,
+   "pass_": false
+  },
+  "no_lookahead": {
+   "rechecks": 200,
+   "mismatches": 0,
+   "pass_": true
+  },
+  "verdict": "FAIL",
+  "gates_passed": 1,
+  "bench_close_prices_ref_only": {
+   "sr": 0.6862525550056635,
+   "cum": 1.6988886603285005
+  },
+  "universe": "S&P 500 members as of each date (sp500_ticker_start_end.csv) with a Yahoo file on disk"
+ }
+}
