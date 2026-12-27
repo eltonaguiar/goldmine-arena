@@ -1,0 +1,137 @@
+{
+ "2018": {
+  "pit": {
+   "bars": 250,
+   "sharpe": -0.436,
+   "mdd_pct": -19.59,
+   "ret_pct": -7.71
+  },
+  "surv": {
+   "bars": 250,
+   "sharpe": -0.364,
+   "mdd_pct": -18.35,
+   "ret_pct": -6.36
+  },
+  "mdd_gap_pp": 1.24
+ },
+ "2019": {
+  "pit": {
+   "bars": 252,
+   "sharpe": 2.207,
+   "mdd_pct": -6.93,
+   "ret_pct": 31.02
+  },
+  "surv": {
+   "bars": 252,
+   "sharpe": 2.331,
+   "mdd_pct": -6.39,
+   "ret_pct": 31.53
+  },
+  "mdd_gap_pp": 0.54
+ },
+ "2020": {
+  "pit": {
+   "bars": 253,
+   "sharpe": 0.537,
+   "mdd_pct": -40.05,
+   "ret_pct": 14.29
+  },
+  "surv": {
+   "bars": 253,
+   "sharpe": 0.5,
+   "mdd_pct": -38.96,
+   "ret_pct": 12.55
+  },
+  "mdd_gap_pp": 1.09
+ },
+ "2021": {
+  "pit": {
+   "bars": 252,
+   "sharpe": 2.014,
+   "mdd_pct": -6.24,
+   "ret_pct": 30.81
+  },
+  "surv": {
+   "bars": 252,
+   "sharpe": 2.139,
+   "mdd_pct": -5.29,
+   "ret_pct": 31.84
+  },
+  "mdd_gap_pp": 0.95
+ },
+ "2022": {
+  "pit": {
+   "bars": 251,
+   "sharpe": -0.368,
+   "mdd_pct": -20.85,
+   "ret_pct": -10.64
+  },
+  "surv": {
+   "bars": 251,
+   "sharpe": -0.04,
+   "mdd_pct": -17.08,
+   "ret_pct": -3.01
+  },
+  "mdd_gap_pp": 3.77
+ },
+ "2023": {
+  "pit": {
+   "bars": 250,
+   "sharpe": 1.114,
+   "mdd_pct": -13.0,
+   "ret_pct": 15.8
+  },
+  "surv": {
+   "bars": 250,
+   "sharpe": 0.989,
+   "mdd_pct": -11.29,
+   "ret_pct": 12.82
+  },
+  "mdd_gap_pp": 1.71
+ },
+ "2024": {
+  "pit": {
+   "bars": 252,
+   "sharpe": 1.118,
+   "mdd_pct": -7.19,
+   "ret_pct": 13.17
+  },
+  "surv": {
+   "bars": 252,
+   "sharpe": 1.296,
+   "mdd_pct": -7.77,
+   "ret_pct": 14.33
+  },
+  "mdd_gap_pp": -0.58
+ },
+ "2025": {
+  "pit": {
+   "bars": 250,
+   "sharpe": 0.745,
+   "mdd_pct": -16.04,
+   "ret_pct": 12.14
+  },
+  "surv": {
+   "bars": 250,
+   "sharpe": 0.959,
+   "mdd_pct": -14.29,
+   "ret_pct": 15.25
+  },
+  "mdd_gap_pp": 1.75
+ },
+ "2026": {
+  "pit": {
+   "bars": 243,
+   "sharpe": 1.073,
+   "mdd_pct": -7.75,
+   "ret_pct": 13.89
+  },
+  "surv": {
+   "bars": 243,
+   "sharpe": 1.224,
+   "mdd_pct": -8.19,
+   "ret_pct": 14.81
+  },
+  "mdd_gap_pp": -0.44
+ }
+}
