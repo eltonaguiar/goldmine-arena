@@ -67,7 +67,7 @@
   "gate_d": {
    "observed_sr": 0.5945383401416474,
    "placebo_mean": 0.6018859902776258,
-   "placebo_median": 0.6029704939710953,
+   "placebo_median": 0.6016944431246061,
    "placebo_p95": 0.7736990604189966,
    "observed_pct": 48.0,
    "p_one_sided": 0.5209580838323353,
