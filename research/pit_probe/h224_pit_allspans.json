@@ -1,0 +1,89 @@
+{
+ "pit": {
+  "symbols": 591,
+  "calendar": "2015-01-02..2026-12-18 (3009 bars)",
+  "oos_bars": 2253,
+  "oos_start": "2018-01-02",
+  "oos_end": "2026-12-17",
+  "is_bars": 484,
+  "mean_eligible": 439.68702290076334,
+  "min_eligible": 359,
+  "max_eligible": 494,
+  "rebalances": 108,
+  "holding_periods": 107,
+  "book_net": {
+   "sr": 0.6829066340077394,
+   "cum": 3.229408975510599,
+   "mdd": -0.44492069625136055,
+   "vol_ann": 30.43977827428738,
+   "cost_pct": 3.2350000000000003
+  },
+  "book_gross": {
+   "sr": 0.6948126656487216,
+   "cum": 3.3685135327979534
+  },
+  "in_sample": {
+   "sr": 1.0062120940796069,
+   "cum": 0.2988188276121062,
+   "bars": 484
+  },
+  "bench": {
+   "sr": 0.6844430783575055,
+   "cum": 1.6898649165388484,
+   "entry_cost_bps": 5.0
+  },
+  "gate_a": {
+   "sr": 0.6829066340077394,
+   "ci90": [
+    0.2316280400314166,
+    1.154329736251375
+   ],
+   "p_sr_le_0": 0.008,
+   "pass_": true
+  },
+  "gate_b": {
+   "sr_diff": -0.0015364443497660751,
+   "ci90": [
+    -0.46783690512697473,
+    0.4317948525999321
+   ],
+   "p_le_0": 0.49425,
+   "book_sr": 0.6829066340077394,
+   "bench_sr": 0.6844430783575055,
+   "pass_": false
+  },
+  "gate_c": {
+   "mean_selected_minus_other": 0.005681121718167153,
+   "ci90": [
+    -0.0006708337679896266,
+    0.012283811387151214
+   ],
+   "p_le_0": 0.069,
+   "n_periods": 107,
+   "mean_selected": 0.015922178817166482,
+   "mean_other": 0.010241057098999327,
+   "pass_": false
+  },
+  "gate_d": {
+   "observed_sr": 0.6829066340077394,
+   "placebo_mean": 0.5801994172424102,
+   "placebo_median": 0.5853731411331092,
+   "placebo_p95": 0.7450466152854871,
+   "observed_pct": 84.2,
+   "p_one_sided": 0.1596806387225549,
+   "pass_": false
+  },
+  "no_lookahead": {
+   "rechecks": 200,
+   "mismatches": 0,
+   "pass_": true
+  },
+  "verdict": "FAIL",
+  "gates_passed": 1,
+  "bench_close_prices_ref_only": {
+   "sr": 0.6844430783575055,
+   "cum": 1.6898649165388484
+  },
+  "universe": "S&P 500 members as of each date (sp500_ticker_start_end.csv) with a Yahoo file on disk"
+ }
+}

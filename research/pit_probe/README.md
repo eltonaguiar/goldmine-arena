@@ -24,6 +24,8 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 | `h226_pit_lastspan.json` | Same PIT universe with last membership span only: +0.6707 vs +0.6878, gate c PASS, FAIL 2/4 (unchanged) |
 | `h226_pit_clean.json` | PIT minus 17 tickers with any >50% daily move: +0.7599 vs +0.7013, gate c PASS, gate d PASS 96.2 (p 0.0399), gate b FAIL -> FAIL 3/4 (post-hoc exclusion, not a gate result) |
 | `h226_pit_surv_common.json` | Survivor roster on the PIT run's 2,253 bars: +0.6631 vs +0.7888, gates a,c PASS; b,d FAIL |
+| `h203_pit_allspans.json` | H203 re-run with ALL membership spans per ticker (52 tickers have >1 span; the original loaders kept only the last span): book +0.5814 vs PIT bench +0.6844, gates a PASS; b,c,d FAIL -> still PIT-DEPENDENT, FAIL 1/4 |
+| `h224_pit_allspans.json` | H224 re-run with ALL membership spans: book +0.6829 vs PIT bench +0.6844, gate a PASS; b,c,d FAIL -> still PIT-DEPENDENT, FAIL 1/4 |
 | `gap_sensitivity.json` | Erasing the gap needs the missing 101 names to beat the included ones by **7.1 bp/day** |
 | `dd_throttle_pit.json` | H296's drawdown throttle re-read: PIT **PIT-ROBUST** (hurts on both universes) |
 | `trend10200_pit.json` | Trend 10/200 re-read: PIT **PIT-ROBUST** (loses to holding on both) |
@@ -46,3 +48,5 @@ Narrative record: `research/pit-feasibility.md`. All paper research; no real-mon
 Standing survivorship haircut on single-name US-equity readings vs the survivor roster: **about +0.10 Sharpe** (20:20Z correction; the earlier +0.09..+0.20 range was withdrawn).
 
 Terminology note: the sealed `PRE_SPEC_h224_pit.md` and `PRE_SPEC_h203_pit.md` say `data_eq_wide/` is used with its stored open/close "as is" (written "raw open/close"). The files are dividend-adjusted (total-return) OHLC - the comparison is apples-to-apples because PIT prices are scaled to total return too (`open*adjclose/close`, `close=adjclose`). The specs are sealed and were not edited.
+
+Note on `*_allspans.py` (2026-12-27 23:52Z): the `h203_pit_allspans.py` and `h224_pit_allspans.py` copies are the sealed scripts changed only in three places - `load_members()` keeps every membership span per ticker instead of only the last, `in_universe()` checks any span, and the output path is `<name>_allspans.json` so the original results are never overwritten. They are a convention check, not new sealed specs; the original sealed scripts and JSONs are byte-identical to their `.bak.20261227T2350Z` backups.
