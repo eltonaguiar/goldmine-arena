@@ -1,0 +1,120 @@
+{
+ "source": "research/h*/h*_results.json",
+ "all_trials": {
+  "label": "all_trials",
+  "n_trials": 230,
+  "verdicts": {
+   "FAIL": 219,
+   "KILL": 3,
+   "INSUFFICIENT_N": 1,
+   "null": 6,
+   "PASS": 1
+  },
+  "gate_pass": {
+   "a": 122,
+   "b": 1,
+   "c": 30,
+   "d": 32
+  },
+  "fail_patterns": {
+   "none": 92,
+   "a": 86,
+   "ac": 15,
+   "ad": 12,
+   "d": 10,
+   "acd": 8,
+   "c": 5,
+   "cd": 1
+  },
+  "b_diff": {
+   "n": 196,
+   "positive": 54,
+   "median": -0.0876,
+   "min": -5.9542,
+   "max": 0.6204
+  },
+  "b_passed_but_overall_fail": 0,
+  "d_passed_but_overall_fail": 31,
+  "only_b_lost": 8
+ },
+ "family_first": {
+  "label": "family_first",
+  "n_trials": 90,
+  "verdicts": {
+   "null": 2,
+   "FAIL": 87,
+   "PASS": 1
+  },
+  "gate_pass": {
+   "a": 55,
+   "b": 1,
+   "c": 18,
+   "d": 21
+  },
+  "fail_patterns": {
+   "a": 32,
+   "none": 25,
+   "ad": 9,
+   "ac": 8,
+   "d": 6,
+   "acd": 5,
+   "c": 4
+  },
+  "b_diff": {
+   "n": 87,
+   "positive": 27,
+   "median": -0.0722,
+   "min": -5.9542,
+   "max": 0.6204
+  },
+  "b_passed_but_overall_fail": 0,
+  "d_passed_but_overall_fail": 20,
+  "only_b_lost": 5
+ },
+ "by_asset_class": {
+  "CROSS": {
+   "n": 41,
+   "b_median": -0.112,
+   "b_positive": 7,
+   "b_n": 41
+  },
+  "CRYPTO": {
+   "n": 21,
+   "b_median": 0.0142,
+   "b_positive": 10,
+   "b_n": 19
+  },
+  "EQUITY": {
+   "n": 11,
+   "b_median": -0.0212,
+   "b_positive": 4,
+   "b_n": 11
+  },
+  "ETF": {
+   "n": 3,
+   "b_median": 0.0172,
+   "b_positive": 2,
+   "b_n": 3
+  },
+  "OTHER": {
+   "n": 154,
+   "b_median": -0.0961,
+   "b_positive": 31,
+   "b_n": 122
+  }
+ },
+ "b_ci_lower": {
+  "n": 196,
+  "above_0": 1,
+  "in_pit_window_-0.20_to_0": 45,
+  "below_-0.20": 150,
+  "in_window_by_class": {
+   "CROSS": 7,
+   "CRYPTO": 9,
+   "EQUITY": 3,
+   "ETF": 1,
+   "OTHER": 2,
+   "unlabelled-early": 23
+  }
+ }
+}
