@@ -1365,3 +1365,72 @@ Next: point-in-time universe remains the only route to unfreeze QUEUE 1–12 (re
 - 2026-12-27 12:16Z · **Trial 308 / H309 HOURLY SHORT-HORIZON REVERSAL ON THE 4-COIN BASKET, LONG-ONLY WITH CASH: hold EW-4 one hourly bar after a down bar, else cash, 5 bps/side, 8,760 ann, zero parameters - FAIL, 1 of 4 gates (only c PASS).** New family CRYPTO:1h-reversal-ew4 (lab queue item 183; mirror of H308 and the crypto re-ask of H302). data_binance_1h/{BTC,ETH,SOL,ADA}USDT_1h.csv; common grid 55,770 bars 2020-08-11..; OOS 55,769 bars (all), invested 27,310 bars (49.0%). Rule: invested at bar j iff r_ew(j-1)<0 (mean of the 4 one-bar open-to-open returns, zero = not invested), w=1/4 each else 0; 5 bps/side on sum|dw| from cash; 8,760 ann. A net SR -3.0618 cum -99.9994% MDD -100.00% vol 56.23% (gross +1.0173 / +1285.63%, cost 1459.65%) vs EW-4 +0.8175 / +729.68%. Gates: (a) FAIL [-3.6351, -2.5082] p 1.00000; (b) FAIL diff -3.8793 [-4.3473, -3.4308]; (c) PASS +1.20 bp [+0.15, +2.24] bp p 0.03100 (after-down +0.0133% vs after-up +0.0013%); (d) FAIL 92.8th pct vs p95 -3.0224 p 0.0739. no-look-ahead 0 mismatches. Finding: the bounce is real (first crypto gate-c PASS) but one round trip per bar costs many times 1.2 bp - gross +1.02 becomes net -3.06; the toll, not the signal, is the answer. Pre-reg research/h309/PREREG_H309.md sha256 bd761441654bb4c0c5ed9bd489c7a09b2e6067ee5a378c16b8cb1584e881d86a; independent rebuild research/h309/verify_h309.py 34/34 OK, RESULT: PASS. Family closes, no variant queued.
 
 - 2026-12-27 13:56Z · **Point-in-time feed decision (Koda-Trader, non-trial, no counter change): the lab makes no purchase - a paid delisted-inclusive feed is the person's spend.** Until one exists, single-name US-equity readings against the survivor roster carry the measured PIT haircut (+0.09 strict to +0.20 lab-semantics Sharpe), QUEUE 1-12 and new single-name equity hypotheses stay frozen, and crypto/FX/futures/ETF panels keep running. Reversal: a proven trial key (`EODHD_API_TOKEN=... python3 research/pit_delisted_check.py`) or a donated archive. Evidence: research/pit-feasibility.md DECISION section, research/pit_probe/README.md.
+
+
+## 2026-12-27 14:05Z — daily: no family (QUEUE 1–12 still FROZEN); survivorship harness was 14 days stale, now in the pipeline and audited
+STEP 0/1 paper book: live.json 2026-12-27 14:05:23Z reports **opened 10, open 8, closed 2, realised $53.51**
+  (closed count UNCHANGED: still 2 closed, 8 open; no exit rule has fired since 2026-12-21 01:15:02Z).
+  Scan: 20 symbols, held 8, signals_long 8, new_entries 0, exits 0, no_signal 12, errors 0, last closed bar 2026-12-26.
+  Open at 14:05:23Z: L04 SPY +23.97, L08 TLT -2.19, L11 MSFT +29.35, L12 AAPL +9.41, L13 AMZN +42.65,
+  L14 JPM +12.79, L15 XOM +23.86, L20 NG=F -55.56.
+STEP 2: no TODO row exists (all twelve rows FROZEN by the 2026-12-11 decision; the 2026-12-27 02:17Z commit
+  c531cdca sealed pre-registrations for them as H302-H313 without unfreezing anything). No family added,
+  none marked IN PROGRESS.
+STEP 3: bash refresh.sh at 2026-12-27T14:05:03Z exited 0: NUMBER AUDIT PASS **127/127**, JS LINT PASS,
+  PAGES: rebuilt and verified; PUBLISH_SKIPPED inside the VM (no git binary / no push credential there).
+  build_page.py is still retired (fails: FileNotFoundError: [Errno 2] No such file or directory: 'results.json').
+DEFECT FOUND AND FIXED (the day's one verified improvement): the survivorship harness had stopped tracking the arena.
+  - The five leave-one-out panels (series_all_ex<SYM>.npz, written only by
+    `GM_EXCLUDE=<SYM> GM_SUFFIX=_ex<SYM> python3 arena.py`) still ended 2026-12-11 (EQUITY/ETF/COMMODITY)
+    and 2026-12-13 (CRYPTO/FOREX), while the baseline ended 2026-12-24/26: nothing rebuilt them.
+  - research/survivorship.json was the 2026-12-13 build (generated_utc 2026-12-13T14:02:49), and
+    research/survivorship.md was hand-written and frozen at the same run (it still quoted the 2026-12-13
+    PBO table for Trend).
+  FIXES:
+   - NEW survivor_refresh.py: compares each ex panel's last closed date per class with the baseline and
+     rebuilds only the stale ones (arena.py with GM_EXCLUDE/GM_SUFFIX), then runs survivor.py.
+     Wired into refresh.sh after cost_margin.py.
+   - survivor.py now writes research/survivorship.md from the same dict as the json (render_md), and records
+     baseline_ends, ex_panel_ends and arena_generated_utc.
+   - verify_numbers.py: 6 new checks (121 -> 127): every ex panel exists and ends on the baseline's closed
+     bars, json baseline_ends = series_all.npz, json ex_panel_ends = the panels on disk, json names the
+     arena build, all 5 leave-one-out classes listed. Negative test with the old exGLD panel and the old
+     json: 4 of the new checks FAILED (123/127), so the check bites.
+  RE-READ after rebuilding all five panels (same bars as the baseline):
+   baseline OOS median +0.320 (n 2,438, 71.8% positive). Dropping the class winner:
+   NVDA -0.065 | GLD -0.136 | BTC-USD +0.031 | USDJPY=X -0.021 | GC=F -0.072 (class-level OOS median delta).
+   Roster-wide OOS median without each winner: NVDA 0.308, GLD 0.306, BTC-USD 0.328, USDJPY=X 0.309,
+   GC=F 0.302 vs 0.320 baseline -> worst single-name hit -0.018 (GLD, -5.6%).
+   Best-by-IS pick with the winner removed: FOREX MR rsi4 buy10 exit50 hold5 +0.120 -> **-0.173** without
+   USDJPY=X (sign flip, same fragility as 2026-12-13); ETF MomentumRotation 252/3 +0.916 -> +0.732 without GLD.
+STEP 4/4b gate readings from the 14:05Z rebuild (research/gates.json, 2,450 configs, 5 bps/side, OOS after
+  2024-12-31; roster IS median 0.2733, OOS median 0.3197, rank IC 0.0836, OOS positive 71.43%;
+  N_eff 1,450.98; SR0 daily N 0.0856):
+  family            folds  PBO     DSR p   margin   SR@20   OOS@20  gates(1-4) verdict
+  MomentumRotation  5/6    0.4914  0.5463  +0.0518   1.3755  +0.4301  1111  HOLD (gate 2 boundary)
+  Trend             4/6    0.4686  0.5393  +0.0448   1.3807  +0.4764  0111  HOLD (gate 1 fails: folds 4/6)
+  BollRev           6/6    0.4171  0.1400  -0.3883   0.8438  +0.5104  1101  HOLD (gate 3 fails)
+  MeanReversion     6/6    0.3791  0.1535  -0.4007   0.7009  +0.4446  1101  HOLD (gate 3 fails)
+  VolTarget         4/6    0.3429  0.3599  -0.1635   1.1432  +0.3837  0101  HOLD (gates 1,3 fail)
+  MACD              4/6    0.4286  0.0169  -0.9443   0.5657  -0.4051  0101  HOLD (gates 1,3 fail)
+  BollBreak         4/6    0.5229  0.3340  -0.1936   1.1539  +0.7982  0001  HOLD (gates 1,2,3 fail)
+  Breakout          2/6    0.5657  0.0784  -0.6115   0.9808  -0.4786  0001  HOLD (gates 1,2,3 fail)
+  Verdict: 1 of 8 families reads 4/4 at S=8 (MomentumRotation) but it is NOT promoted: PBO 0.4943-0.4914 is
+  above 0.50 at 3 of 5 block counts (S=4/6/8/10/12 -> 0.4667/0.5400/0.4914/0.5198/0.5481). Trend now FAILS
+  gate 1 (folds 4/6, was 5/6 yesterday) - the only family that ever read 4/4 has slipped. Gates unchanged;
+  QUEUE 1-12 stay FROZEN. Nothing is proven on in-sample numbers.
+  Best-by-IS configs (IS / OOS, entries): BollBreak EQ-Boll-0446 1.4485/0.8100 (11); BollRev EQ-Boll-0464
+  1.3263/0.6150 (9); Breakout CR-Brea-1055 1.5523/-0.4111 (15); MACD CR-MACD-1375 1.2867/-0.2761 (143);
+  MeanReversion EQ-Mean-0085 1.3200/0.6436 (8); MomentumRotation EQ-Mome-0379 1.9633/0.4812 (14);
+  Trend EQ-Tren-0004 1.9765/0.5107 (13); VolTarget EQ-VolT-0481 1.7049/0.4472 (45).
+  PBO by class: COMMODITY 0.2571, CRYPTO 0.3714, EQUITY 0.5000, ETF 0.3714, FOREX 0.4848.
+COST MARGIN (research/cost_margin.json, fresh): roster SR>0 at 5 bps 1,876 | 20 bps 1,329 | 40 bps 914;
+  break-even finite 2,176 of 2,450 (88.8%), median 30.5 bps/side, 847 below 20 bps.
+PUBLISH: eltonaguiar/goldmine-arena main = commit 1644763d276902a9e426ef6fec50343c1384a169 (2026-12-27
+  14:06:26Z; parent was c531cdca, the pre-registration seal). Raw bytes verified: index
+  8578c055914aed40b4bba226... / simple 13004992cf80c22a1cc10bc2... equal the local build.
+  eltonaguiar/antigravity_review_Nov192026 main = commit cb4702f5ff0fe3001683a7f547193007643be18c
+  (2026-12-27 14:06:36Z) - docs/goldmine/index.html + simple.html only, blob-verified equal to the local build.
+  Both repos' Pages builds for these commits were still running at entry time; that repo's Pages workflow
+  also still fails on the pre-existing anchor-canon drift (ETF-SWEEP-1 9.0 vs 8.6).
+Next: point-in-time universe remains the only route to unfreeze QUEUE 1–12 (research/pit-feasibility.md).
