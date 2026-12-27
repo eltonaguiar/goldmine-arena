@@ -1,0 +1,19 @@
+# PRE-SPEC (sealed before any statistic was computed): H203 12-1 momentum re-read on the point-in-time universe
+
+Non-trial re-read, 2026-12-27. Question: does H203's result - 12-1 skip-month momentum, top 20 of the wide US equity roster, monthly: book net SR +0.8249 / +322.90% / MDD -32.65% vs EW roster +0.7939 / +205.51%, gates (a) and (c) PASS, (b) and (d) FAIL (diff +0.0310 CI [-0.3597, +0.3689], (c) +41.74 bp CI [+8.15, +77.20], (d) 90.6 pct) - change when the roster is the point-in-time S&P 500 membership instead of today's survivor list?
+
+This is the follow-up to the H224 PIT re-read (`PRE_SPEC_h224_pit.md`, PIT-DEPENDENT: survivor +0.1033 SR edge -> PIT +0.0005). H203 is the lab's strongest equity selection signal (the only one that passed gate (c) repeatedly) and was the parent of H224; if its gate (c) survives the point-in-time universe it would be the first PIT-surviving equity signal.
+
+## Spec (fixed before running; the H203 rule is copied verbatim, nothing tuned)
+
+- **Universe PIT:** S&P 500 members as of each date (`data_pit/sp500_ticker_start_end.csv`) that have a Yahoo price on disk (`data_pit/yahoo/`), 593 of 694 tickers that ever overlap 2018+, so a lower bound on the true PIT universe (101 delisted/renamed names missing). Prices are total-return: adjusted open = open * adjclose / close, adjusted close = adjclose (Yahoo OHLC is split-adjusted; `data_pit/yahoo` bars already match the survivor roster's dividend-adjusted prices on overlapping dates, e.g. AAPL 2020-03-02 close 72.0169 both).
+- **Universe SURV:** the 198-name wide roster (`data_eq_wide/`), stored prices as is (they are dividend-adjusted) - the universe H203 used.
+- **Window:** OOS >= 2018-01-01, data through 2026-12-18 (the shared PIT cutoff). PIT master calendar = union of PIT dates 2015-01-01..2026-12-18 so the first decision has 252 bars before it.
+- **Rule (H203, unchanged):** monthly decisions at i = the last master-calendar date of each month with i >= 252 and cal[i+1] in another month. Eligible E(i) = symbols with vcum[s][i] >= 252 (valid bars up to i), valid close at i-21 and i-252, close_s(i) > 0. mom_s(i) = close_s(i-21)/close_s(i-252) - 1; rank DESCENDING (ties by ticker); top 20 at 1/20 each, long-only, always invested, gross 1.0; execute at the open of D[i+1]; hold to the next month's first execution date; r_s(j) = open_s(D[j+1])/open_s(D[j]) - 1; cost(j) = 0.0005 * sum_s |w_s(j) - w_s(j-1)|; net = gross - cost; 252 ann.
+- **Benchmark:** equal weight across E(j) = symbols with vcum[s][j] >= 252 and open_s(j) > 0, daily rebalanced, one 5 bps entry at the first OOS bar, same OOS bars.
+- **Gates (identical definitions to H203, seed 20261225, B = 4,000, block 20, 500 placebos):** (a) book net SR 90% CI lower > 0; (b) book minus benchmark SR diff CI lower > 0; (c) selected-20 mean minus other eligible mean over OOS holding periods; (d) placebo p95 (500 random 20-of-E books, same dates).
+- **Control (must reproduce H203 before the PIT run is trusted):** the same code on the survivor roster (through 2026-12-18 data end = 2026-12-21 available) must return book net SR +0.8249, bench +0.7939, gate (b) diff +0.0310 CI [-0.3597, +0.3689], gate (c) +41.74 bp, gate (d) 90.6 pct.
+- **Reported:** book net SR/cum/MDD/vol, PIT benchmark SR/cum, the four gates vs the PIT benchmark, eligible counts, no-look-ahead re-check (200 sampled decisions), and a sensitivity run dropping tickers with any >50% daily close move in 2018+ (ticker reuse hazard).
+- **Verdict rule (fixed):** the H203 finding is called PIT-ROBUST if on the PIT universe gate (c) still passes (forecast content positive with CI lower > 0) and the gate (a)/(b)/(d) pass pattern is unchanged; otherwise PIT-DEPENDENT. Either way H203 remains FAIL (it did not pass gates b and d). No promotion, no counter, no family.
+
+Paper research only.

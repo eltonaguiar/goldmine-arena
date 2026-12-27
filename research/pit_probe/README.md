@@ -16,6 +16,9 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 | `gap_lab_semantics_adj.json` | CORRECTED lab-semantics gap, PIT opens scaled by adjclose/close: PIT +0.6952/+174.21% -> gap **+0.0987** |
 | `h224_pit.json` | H224 residual momentum re-read (spec sealed, `PRE_SPEC_h224_pit.md`): survivor control reproduces H224 (+0.8972 vs +0.7939); PIT book +0.6868 vs PIT bench +0.6863 -> PIT-DEPENDENT, FAIL 1/4 |
 | `h224_pit_clean.json` | PIT minus 17 tickers with any >50% daily move: book +0.7138 vs bench +0.6997, FAIL 1/4 |
+| `h203_pit.json` | H203 12-1 momentum re-read (spec sealed, `PRE_SPEC_h203_pit.md`): survivor control reproduces H203 (+0.8249 vs +0.7939, gate c +41.74 bp PASS); PIT book +0.5814 vs PIT bench +0.6863 -> gate c FAIL +34.99 bp [-34.30,+107.88], gate d FAIL 46.6 -> PIT-DEPENDENT, FAIL 1/4 |
+| `h203_pit_clean.json` | PIT minus 17 tickers with any >50% daily move: book +0.5945 vs bench +0.6997, FAIL 1/4 |
+| `h203_pit_surv.json`, `h203_pit_surv_common.json` | Survivor control on H203's exact calendar, and the same survivor roster on the PIT run's 2,253 bars (+0.8150 vs +0.7888, gate c +41.74 bp PASS) |
 | `gap_lab_semantics_validonly.json` | Same restricted to members trading that day - identical, so not a stale-price artifact |
 | `gap_sensitivity.json` | Erasing the gap needs the missing 101 names to beat the included ones by **7.1 bp/day** |
 | `dd_throttle_pit.json` | H296's drawdown throttle re-read: PIT **PIT-ROBUST** (hurts on both universes) |
@@ -30,6 +33,7 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 - `PRE_SPEC_h218_cost.md` `8c0ffb77...`
 - `PRE_SPEC_h218_cost_seed.md` `f6712c48...`
 - `PRE_SPEC_h224_pit.md` `98e468de...` (H224 residual-momentum re-read on the PIT universe)
+- `PRE_SPEC_h203_pit.md` `1dad2346...` (H203 12-1 momentum re-read on the PIT universe)
 - `h218_originals.sha256` - the H218 originals, checked unchanged after every cost run.
 
 Narrative record: `research/pit-feasibility.md`. All paper research; no real-money orders.
