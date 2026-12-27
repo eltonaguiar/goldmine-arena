@@ -1,0 +1,150 @@
+{
+ "files": 593,
+ "empty": [],
+ "short_lt250": [
+  [
+   "AES",
+   1
+  ],
+  [
+   "ANSS",
+   23
+  ],
+  [
+   "APC",
+   219
+  ],
+  [
+   "AVB",
+   1
+  ],
+  [
+   "CSRA",
+   95
+  ],
+  [
+   "EA",
+   1
+  ],
+  [
+   "EQR",
+   1
+  ],
+  [
+   "FDXF",
+   148
+  ],
+  [
+   "HONA",
+   135
+  ],
+  [
+   "KVUE",
+   1
+  ],
+  [
+   "LEG",
+   1
+  ],
+  [
+   "MKTX",
+   4
+  ],
+  [
+   "NFX",
+   121
+  ],
+  [
+   "OGN",
+   1
+  ],
+  [
+   "PSKY",
+   1
+  ],
+  [
+   "QRVO",
+   1
+  ],
+  [
+   "SATS",
+   47
+  ],
+  [
+   "TECH",
+   1
+  ],
+  [
+   "WBD",
+   1
+  ]
+ ],
+ "n_short": 19,
+ "zero_or_negative": [],
+ "jumps_gt80pct": [
+  [
+   "HIG",
+   "2008-12-05",
+   102.4
+  ],
+  [
+   "HUBB",
+   "1994-10-31",
+   885.9
+  ],
+  [
+   "LUMN",
+   "2024-08-06",
+   93.1
+  ],
+  [
+   "LVS",
+   "2008-10-29",
+   80.0
+  ],
+  [
+   "MNST",
+   "1990-03-06",
+   83.3
+  ],
+  [
+   "MRNA",
+   "2026-08-19",
+   177.0
+  ],
+  [
+   "MS",
+   "2008-10-13",
+   87.0
+  ],
+  [
+   "NKTR",
+   "2023-08-07",
+   92.5
+  ],
+  [
+   "NVR",
+   "1993-10-01",
+   2633.3
+  ],
+  [
+   "PARA",
+   "2024-09-20",
+   97.6
+  ]
+ ],
+ "n_jumps": 14,
+ "duplicate_dates": [],
+ "unparseable": [
+  [
+   "MKTX",
+   "2026-12-23",
+   "unparseable"
+  ]
+ ],
+ "refetch_2026-12-27_11_20z": {
+  "short_after_refetch": 19,
+  "note": "deleted and refetched all <250-bar files; Yahoo returned identical stubs, so these are not transient truncations - likely delisted/renamed tickers"
+ },
+ "note_2026-12-27_11_30z": "Re-ran pit_benchmark.py after the DQ pass: PIT +0.6625/+170.39%, survivor +0.7526/+202.58%, gap +0.0901 - identical to before, so the 19 short files change no reported number."
+}

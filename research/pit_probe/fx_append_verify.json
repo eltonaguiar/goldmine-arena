@@ -1,0 +1,30 @@
+{
+ "checked_utc": "2026-12-27T15:32Z",
+ "note": "appended FX rows verified: file convention is adjusted OHLC (close==adjclose for FX), seam and block moves are ordinary",
+ "result": {
+  "EURUSD_X": {
+   "close_eq_adjclose": "5976/5976",
+   "seam_date": "2026-12-14",
+   "seam_pct": 0.21,
+   "max_move_in_block_pct": 0.82
+  },
+  "GBPUSD_X": {
+   "close_eq_adjclose": "5988/5988",
+   "seam_date": "2026-12-12",
+   "seam_pct": 0.08,
+   "max_move_in_block_pct": 0.62
+  },
+  "USDJPY_X": {
+   "close_eq_adjclose": "6490/6490",
+   "seam_date": "2026-12-14",
+   "seam_pct": -0.09,
+   "max_move_in_block_pct": 0.4
+  },
+  "AUDUSD_X": {
+   "close_eq_adjclose": "5352/5352",
+   "seam_date": "2026-12-13",
+   "seam_pct": 0.51,
+   "max_move_in_block_pct": 1.07
+  }
+ }
+}
