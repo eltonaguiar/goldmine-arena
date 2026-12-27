@@ -1,0 +1,43 @@
+{
+ "pit": {
+  "trend": {
+   "bars": 2253,
+   "sharpe": 0.6142,
+   "cum_pct": 125.39,
+   "mdd_pct": -34.99,
+   "vol_ann_pct": 17.23
+  },
+  "buy_hold": {
+   "bars": 2253,
+   "sharpe": 0.6622,
+   "cum_pct": 170.25,
+   "mdd_pct": -40.05,
+   "vol_ann_pct": 19.76
+  },
+  "total_cost_pct": 4.46,
+  "mean_frac_held": 0.554,
+  "sharpe_diff": -0.048
+ },
+ "surv": {
+  "trend": {
+   "bars": 2253,
+   "sharpe": 0.6638,
+   "cum_pct": 136.43,
+   "mdd_pct": -32.7,
+   "vol_ann_pct": 16.58
+  },
+  "buy_hold": {
+   "bars": 2253,
+   "sharpe": 0.7523,
+   "cum_pct": 202.43,
+   "mdd_pct": -38.96,
+   "vol_ann_pct": 18.82
+  },
+  "total_cost_pct": 4.6,
+  "mean_frac_held": 0.637,
+  "sharpe_diff": -0.0885
+ },
+ "spec_sha256": "0c3592644517a3a1f2ddb7ca188d700d405cbd565e033c7f3ac6976ee2bc782e",
+ "robust": true,
+ "verdict": "PIT-ROBUST"
+}
