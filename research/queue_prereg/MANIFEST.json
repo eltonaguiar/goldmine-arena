@@ -1,0 +1,126 @@
+{
+ "generated_utc": "2026-12-27T02:16Z",
+ "counter_at_seal": 300,
+ "items": [
+  {
+   "queue_item": 1,
+   "family": "AbsMom",
+   "trial": 301,
+   "hid": "H302",
+   "prereg": "research/queue_prereg/PREREG_H302_absmom.md",
+   "sha256": "81d232c3cc51858ae39c2c65483d0ed516b95af87629ae2c301b002796ed1d31",
+   "bytes": 9731,
+   "grid_configs": 300
+  },
+  {
+   "queue_item": 2,
+   "family": "High52",
+   "trial": 302,
+   "hid": "H303",
+   "prereg": "research/queue_prereg/PREREG_H303_high52.md",
+   "sha256": "4ee96201394e2bfd41fdd034d0753ba190e31c65471adcb12752c4a6df894e4f",
+   "bytes": 9379,
+   "grid_configs": 360
+  },
+  {
+   "queue_item": 3,
+   "family": "Keltner",
+   "trial": 303,
+   "hid": "H304",
+   "prereg": "research/queue_prereg/PREREG_H304_keltner.md",
+   "sha256": "f6b385a50f64d7f1642430d6bb44a60f72397767d371f74cd4f2c3816c2921e5",
+   "bytes": 9346,
+   "grid_configs": 450
+  },
+  {
+   "queue_item": 4,
+   "family": "IBS",
+   "trial": 304,
+   "hid": "H305",
+   "prereg": "research/queue_prereg/PREREG_H305_ibs.md",
+   "sha256": "08952664a7a9f073ad8d615f7938ea3c3cba4664cbf56f176ff09c61490cd323",
+   "bytes": 9122,
+   "grid_configs": 240
+  },
+  {
+   "queue_item": 5,
+   "family": "TSMOM",
+   "trial": 305,
+   "hid": "H306",
+   "prereg": "research/queue_prereg/PREREG_H306_tsmom.md",
+   "sha256": "90f9c5ced025d3ff468e39eb75b69998df41d7e96220f6f3545f7669bccfaec8",
+   "bytes": 9503,
+   "grid_configs": 360
+  },
+  {
+   "queue_item": 6,
+   "family": "Pullback",
+   "trial": 306,
+   "hid": "H307",
+   "prereg": "research/queue_prereg/PREREG_H307_pullback.md",
+   "sha256": "7bf604ba2672b58e8f31c938d1acedeccc35f6920af646c71b81d13050712077",
+   "bytes": 9303,
+   "grid_configs": 810
+  },
+  {
+   "queue_item": 7,
+   "family": "GapFade",
+   "trial": 307,
+   "hid": "H308",
+   "prereg": "research/queue_prereg/PREREG_H308_gapfade.md",
+   "sha256": "6cc54607c3962cecaf6a242fed49a1140aa17089715a9cae35e2f7223b8c0231",
+   "bytes": 8876,
+   "grid_configs": 60
+  },
+  {
+   "queue_item": 8,
+   "family": "Chandelier",
+   "trial": 308,
+   "hid": "H309",
+   "prereg": "research/queue_prereg/PREREG_H309_chandelier.md",
+   "sha256": "59efa5a3d56bd8327f53b07135851589a88eb8112dd6294acf094b262a0d3398",
+   "bytes": 9126,
+   "grid_configs": 135
+  },
+  {
+   "queue_item": 9,
+   "family": "StochRev",
+   "trial": 309,
+   "hid": "H310",
+   "prereg": "research/queue_prereg/PREREG_H310_stochrev.md",
+   "sha256": "3a1186a9cc0d351d3d64084d3fbbb98b3bfc43a637fbc66345abc2c4c6f8ca14",
+   "bytes": 9057,
+   "grid_configs": 240
+  },
+  {
+   "queue_item": 10,
+   "family": "PairsZ",
+   "trial": 310,
+   "hid": "H311",
+   "prereg": "research/queue_prereg/PREREG_H311_pairsz.md",
+   "sha256": "af7c8f37f225e8170c58a4fb0d73a9eb6fa705068be3334e94636bc081828005",
+   "bytes": 9291,
+   "grid_configs": 270
+  },
+  {
+   "queue_item": 11,
+   "family": "VolRegime",
+   "trial": 311,
+   "hid": "H312",
+   "prereg": "research/queue_prereg/PREREG_H312_volregime.md",
+   "sha256": "688aca3e7a00c0d3c201ad5527a09de3381e93d18c451e71e066b7e03d82f287",
+   "bytes": 9287,
+   "grid_configs": 135
+  },
+  {
+   "queue_item": 12,
+   "family": "InvVol",
+   "trial": 312,
+   "hid": "H313",
+   "prereg": "research/queue_prereg/PREREG_H313_invvol.md",
+   "sha256": "4427cb6973b48e7fa46f6e9f5a33b373c17bf6a64bfe741d499f564a45291663",
+   "bytes": 9356,
+   "grid_configs": 180
+  }
+ ]
+}
