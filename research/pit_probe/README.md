@@ -18,6 +18,8 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 | `dd_throttle_pit.json` | H296's drawdown throttle re-read: PIT **PIT-ROBUST** (hurts on both universes) |
 | `trend10200_pit.json` | Trend 10/200 re-read: PIT **PIT-ROBUST** (loses to holding on both) |
 | `h218_cost_10/20_results.json`, `h218_cost_seed_summary.json`, `h218_cost75_seed_summary.json` | H218 cost work: 11/11 seeds at 5 and 7.5 bps, 4/11 at 10 bps, gate (b) FAIL at 20 bps |
+| `gap_drop_jump_names.json` | Dropping the 10 jump-prone PIT tickers moves the strict gap +0.0901 -> +0.0819 (ticker reuse is not driving it) |
+| `gate_binding_scan.json` | All 230 stored trials scored per gate: gate (b) passed 1 of 196, median book-minus-benchmark SR -0.0876, 8 trials lost only (b) |
 
 ## Sealed specs (sha256 in the matching `.sha256` file, `.sealed` copy identical)
 - `PRE_SPEC_dd_throttle_pit.md` `9e61cbf6...`
