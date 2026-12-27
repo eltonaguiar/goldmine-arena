@@ -499,7 +499,7 @@ _PIPELINE = [
     "arena.py", "gates.py", "dsr.py", "engine.py", "live_book.py", "live_section.py",
     "ledger.py", "build_index.py", "build_page.py", "build_validation.py",
     "build_detail_data.py", "build_repeat.py", "forensics.py", "verify_numbers.py",
-    "validate.py", "cv_validate.py", "survivor.py", "pbo_stability.py",
+    "validate.py", "cv_validate.py", "survivor.py", "survivor_refresh.py", "pbo_stability.py",
     "cost_margin.py", "sync_queue_book.py", "simple.py", "mk_simple_page.py",
     "samples_live.py", "samples_top20.py", "refresh.sh",
 ]
@@ -580,6 +580,43 @@ if os.path.exists("research/gates.json") and os.path.exists("research/cost_margi
         _arena_gen = str(json.load(open("arena.json")).get("generated_utc", ""))
         ok("research/cost_margin.json: names the arena build it was computed from",
            _arena_gen in _cm_gen, f"source {_cm_gen[:80]!r} vs arena {_arena_gen}")
+
+# ---------- 14. research/survivorship.json must match the current baseline and ex panels ----------
+# survivor.py compares series_all.npz with five leave-one-out series_all_ex<SYM>.npz panels. Those
+# panels were NOT rebuilt by refresh.sh, so on 2026-12-27 they still ended 2026-12-11/13 while the
+# baseline ended 2026-12-24/26, and survivorship.json (and the hand-written .md) sat at the 2026-12-13
+# build for 14 days. survivor_refresh.py rebuilds any stale ex panel and rewrites json + md; these
+# checks fail the audit if the json disagrees with the baseline, or if any ex panel is behind.
+if os.path.exists("series_all.npz") and os.path.exists("research/survivorship.json"):
+    import numpy as _np14
+    _z14 = _np14.load("series_all.npz")
+    _bends = {k.split("__")[0]: str(_z14[k][-1]) for k in _z14.files if k.endswith("__dates")}
+    _SV = json.load(open("research/survivorship.json"))
+    _DROPS14 = {"NVDA": "EQUITY", "GLD": "ETF", "BTC-USD": "CRYPTO", "USDJPY=X": "FOREX", "GC=F": "COMMODITY"}
+    _ex_ends = {}
+    _ex_missing = []
+    for _sym in _DROPS14:
+        _p = "series_all_ex%s.npz" % _sym.replace("-", "").replace("=", "").replace(".", "")
+        if not os.path.exists(_p):
+            _ex_missing.append(_sym); continue
+        _z = _np14.load(_p)
+        _ex_ends[_sym] = {k.split("__")[0]: str(_z[k][-1]) for k in _z.files if k.endswith("__dates")}
+    ok("survivorship: every leave-one-out panel exists", not _ex_missing, f"missing {_ex_missing}")
+    _behind = [s for s, e in _ex_ends.items() if e != _bends]
+    ok("survivorship: every leave-one-out panel ends on the same closed bars as the baseline",
+       not _behind, f"{_behind} behind; baseline {_bends}")
+    ok("survivorship: json baseline_ends = series_all.npz", _SV.get("baseline_ends") == _bends,
+       f"{_SV.get('baseline_ends')} vs {_bends}")
+    ok("survivorship: json ex_panel_ends = the ex panels on disk", _SV.get("ex_panel_ends") == _ex_ends,
+       "mismatch")
+    ok("survivorship: json lists all 5 leave-one-out classes",
+       len(_SV.get("classes", [])) == len(_DROPS14),
+       f"{len(_SV.get('classes', []))} vs {len(_DROPS14)}")
+    if os.path.exists("arena.json"):
+        _agen = str(json.load(open("arena.json")).get("generated_utc", ""))
+        ok("survivorship: json names the arena build it was computed from",
+           _SV.get("arena_generated_utc") == _agen,
+           f"{_SV.get('arena_generated_utc')} vs {_agen}")
 
 print(f"{'PASS' if not FAILS else 'FAIL'}  {len(CHECKS)-len(FAILS)}/{len(CHECKS)} checks")
 for n, good, detail in CHECKS:

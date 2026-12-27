@@ -101,6 +101,9 @@ pipeline() {
   # Break-even cost per side per config - the sharper form of gate 4. Also checked
   # against gates.json by verify_numbers.py.
   run_optional cost_margin.py
+  # Survivorship sensitivity: rebuild any leave-one-out panel that is behind the
+  # baseline, then regenerate research/survivorship.json + .md. Audited below.
+  run_optional survivor_refresh.py
   # samples/arena_top20.json and samples/gates_summary.json are built from
   # arena.json + research/gates.json; refresh them after the gates are rewritten
   # so the published samples never lag the gate readings.

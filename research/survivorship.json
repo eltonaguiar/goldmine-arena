@@ -1,24 +1,69 @@
 {
- "generated_utc": "2026-12-13T14:02:49+00:00",
+ "generated_utc": "2026-12-27T14:05:40+00:00",
+ "arena_generated_utc": "2026-12-27T14:05:08+00:00",
+ "baseline_ends": {
+  "COMMODITY": "2026-12-24",
+  "CRYPTO": "2026-12-26",
+  "EQUITY": "2026-12-24",
+  "ETF": "2026-12-24",
+  "FOREX": "2026-12-24"
+ },
+ "ex_panel_ends": {
+  "NVDA": {
+   "COMMODITY": "2026-12-24",
+   "CRYPTO": "2026-12-26",
+   "EQUITY": "2026-12-24",
+   "ETF": "2026-12-24",
+   "FOREX": "2026-12-24"
+  },
+  "GLD": {
+   "COMMODITY": "2026-12-24",
+   "CRYPTO": "2026-12-26",
+   "EQUITY": "2026-12-24",
+   "ETF": "2026-12-24",
+   "FOREX": "2026-12-24"
+  },
+  "BTC-USD": {
+   "COMMODITY": "2026-12-24",
+   "CRYPTO": "2026-12-26",
+   "EQUITY": "2026-12-24",
+   "ETF": "2026-12-24",
+   "FOREX": "2026-12-24"
+  },
+  "USDJPY=X": {
+   "COMMODITY": "2026-12-24",
+   "CRYPTO": "2026-12-26",
+   "EQUITY": "2026-12-24",
+   "ETF": "2026-12-24",
+   "FOREX": "2026-12-24"
+  },
+  "GC=F": {
+   "COMMODITY": "2026-12-24",
+   "CRYPTO": "2026-12-26",
+   "EQUITY": "2026-12-24",
+   "ETF": "2026-12-24",
+   "FOREX": "2026-12-24"
+  }
+ },
  "is_end": "2024-12-31",
  "cost_bps_per_side": 5.0,
  "note": "net of 5 bps/side, per-class annualisation, Sharpe on bars after IS_END",
  "baseline": {
   "n": 2438,
-  "median_oos": 0.332,
-  "pos_frac": 0.715
+  "median_oos": 0.32,
+  "pos_frac": 0.718
  },
  "best_by_is": {
   "COMMODITY": {
    "family": "MeanReversion",
    "params": {
     "buy": 10,
-    "exit": 60,
+    "exit": 70,
     "hold": 10,
     "rsi": 4
    },
-   "is": 1.075,
-   "oos": 0.991
+   "is": 1.313,
+   "oos": 0.731
   },
   "CRYPTO": {
    "family": "Breakout",
@@ -26,8 +71,8 @@
     "entry": 80,
     "exit": 5
    },
-   "is": 1.542,
-   "oos": -0.415
+   "is": 1.552,
+   "oos": -0.411
   },
   "EQUITY": {
    "family": "Trend",
@@ -35,19 +80,17 @@
     "fast": 10,
     "slow": 200
    },
-   "is": 2.027,
-   "oos": 0.468
+   "is": 1.976,
+   "oos": 0.511
   },
   "ETF": {
-   "family": "MeanReversion",
+   "family": "MomentumRotation",
    "params": {
-    "buy": 20,
-    "exit": 50,
-    "hold": 10,
-    "rsi": 5
+    "lookback": 252,
+    "top": 3
    },
-   "is": 1.349,
-   "oos": 1.032
+   "is": 1.207,
+   "oos": 0.916
   },
   "FOREX": {
    "family": "MeanReversion",
@@ -57,8 +100,8 @@
     "hold": 5,
     "rsi": 4
    },
-   "is": 0.999,
-   "oos": 0.121
+   "is": 1.006,
+   "oos": 0.12
   }
  },
  "classes": [
@@ -66,60 +109,60 @@
    "dropped": "NVDA",
    "class": "EQUITY",
    "n": 482,
-   "base_median_oos": 0.467,
-   "drop_median_oos": 0.393,
-   "delta": -0.073,
-   "pos_to_neg": 33,
-   "neg_to_pos": 47,
+   "base_median_oos": 0.521,
+   "drop_median_oos": 0.456,
+   "delta": -0.065,
+   "pos_to_neg": 28,
+   "neg_to_pos": 38,
    "compared": 482,
    "families": {
     "BollBreak": {
      "n": 16,
-     "base": 0.382,
-     "drop": 0.416,
-     "delta": 0.033
+     "base": 0.424,
+     "drop": 0.491,
+     "delta": 0.067
     },
     "BollRev": {
      "n": 27,
-     "base": 0.576,
-     "drop": 0.425,
-     "delta": -0.152
+     "base": 0.589,
+     "drop": 0.51,
+     "delta": -0.08
     },
     "Breakout": {
      "n": 35,
-     "base": 0.333,
-     "drop": 0.427,
-     "delta": 0.094
+     "base": 0.291,
+     "drop": 0.422,
+     "delta": 0.132
     },
     "MACD": {
      "n": 48,
-     "base": -0.162,
-     "drop": 0.127,
-     "delta": 0.289
+     "base": -0.103,
+     "drop": 0.203,
+     "delta": 0.307
     },
     "MeanReversion": {
      "n": 280,
-     "base": 0.579,
-     "drop": 0.519,
-     "delta": -0.06
+     "base": 0.652,
+     "drop": 0.566,
+     "delta": -0.087
     },
     "MomentumRotation": {
      "n": 15,
-     "base": 0.408,
-     "drop": 0.42,
-     "delta": 0.012
+     "base": 0.512,
+     "drop": 0.498,
+     "delta": -0.014
     },
     "Trend": {
      "n": 45,
-     "base": 0.207,
-     "drop": 0.282,
-     "delta": 0.075
+     "base": 0.303,
+     "drop": 0.404,
+     "delta": 0.101
     },
     "VolTarget": {
      "n": 16,
-     "base": 0.335,
-     "drop": 0.37,
-     "delta": 0.036
+     "base": 0.432,
+     "drop": 0.486,
+     "delta": 0.055
     }
    }
   },
@@ -127,60 +170,60 @@
    "dropped": "GLD",
    "class": "ETF",
    "n": 490,
-   "base_median_oos": 0.765,
-   "drop_median_oos": 0.669,
-   "delta": -0.096,
-   "pos_to_neg": 27,
+   "base_median_oos": 0.793,
+   "drop_median_oos": 0.657,
+   "delta": -0.136,
+   "pos_to_neg": 29,
    "neg_to_pos": 0,
    "compared": 490,
    "families": {
     "BollBreak": {
      "n": 16,
-     "base": 0.843,
-     "drop": 0.311,
-     "delta": -0.532
+     "base": 0.792,
+     "drop": 0.279,
+     "delta": -0.513
     },
     "BollRev": {
      "n": 27,
-     "base": 0.598,
-     "drop": 0.57,
-     "delta": -0.028
+     "base": 0.633,
+     "drop": 0.58,
+     "delta": -0.052
     },
     "Breakout": {
      "n": 35,
-     "base": 0.647,
-     "drop": 0.311,
-     "delta": -0.336
+     "base": 0.641,
+     "drop": 0.306,
+     "delta": -0.335
     },
     "MACD": {
      "n": 48,
-     "base": 0.236,
-     "drop": 0.035,
-     "delta": -0.201
+     "base": 0.209,
+     "drop": 0.033,
+     "delta": -0.176
     },
     "MeanReversion": {
      "n": 288,
-     "base": 0.853,
-     "drop": 0.831,
-     "delta": -0.022
+     "base": 0.869,
+     "drop": 0.868,
+     "delta": -0.001
     },
     "MomentumRotation": {
      "n": 15,
-     "base": 0.812,
-     "drop": 0.567,
-     "delta": -0.246
+     "base": 0.775,
+     "drop": 0.605,
+     "delta": -0.17
     },
     "Trend": {
      "n": 45,
-     "base": 0.858,
-     "drop": 0.543,
-     "delta": -0.315
+     "base": 0.844,
+     "drop": 0.55,
+     "delta": -0.295
     },
     "VolTarget": {
      "n": 16,
-     "base": 0.908,
-     "drop": 0.523,
-     "delta": -0.385
+     "base": 0.893,
+     "drop": 0.515,
+     "delta": -0.378
     }
    }
   },
@@ -188,59 +231,59 @@
    "dropped": "BTC-USD",
    "class": "CRYPTO",
    "n": 490,
-   "base_median_oos": -0.251,
-   "drop_median_oos": -0.201,
-   "delta": 0.049,
-   "pos_to_neg": 8,
-   "neg_to_pos": 34,
+   "base_median_oos": -0.204,
+   "drop_median_oos": -0.173,
+   "delta": 0.031,
+   "pos_to_neg": 6,
+   "neg_to_pos": 28,
    "compared": 490,
    "families": {
     "BollBreak": {
      "n": 16,
-     "base": -0.447,
-     "drop": -0.477,
+     "base": -0.443,
+     "drop": -0.473,
      "delta": -0.03
     },
     "BollRev": {
      "n": 27,
-     "base": -0.187,
-     "drop": -0.129,
-     "delta": 0.057
+     "base": -0.189,
+     "drop": -0.137,
+     "delta": 0.052
     },
     "Breakout": {
      "n": 35,
-     "base": -0.506,
-     "drop": -0.533,
-     "delta": -0.027
+     "base": -0.501,
+     "drop": -0.536,
+     "delta": -0.035
     },
     "MACD": {
      "n": 48,
-     "base": -0.521,
-     "drop": -0.645,
-     "delta": -0.124
+     "base": -0.429,
+     "drop": -0.562,
+     "delta": -0.133
     },
     "MeanReversion": {
      "n": 288,
-     "base": -0.048,
+     "base": -0.016,
      "drop": 0.023,
-     "delta": 0.071
+     "delta": 0.039
     },
     "MomentumRotation": {
      "n": 15,
-     "base": -0.464,
-     "drop": -0.476,
-     "delta": -0.012
+     "base": -0.414,
+     "drop": -0.433,
+     "delta": -0.019
     },
     "Trend": {
      "n": 45,
-     "base": -0.528,
-     "drop": -0.448,
-     "delta": 0.08
+     "base": -0.523,
+     "drop": -0.444,
+     "delta": 0.079
     },
     "VolTarget": {
      "n": 16,
-     "base": -0.696,
-     "drop": -0.681,
+     "base": -0.69,
+     "drop": -0.675,
      "delta": 0.015
     }
    }
@@ -249,60 +292,60 @@
    "dropped": "USDJPY=X",
    "class": "FOREX",
    "n": 490,
-   "base_median_oos": 0.09,
-   "drop_median_oos": 0.061,
-   "delta": -0.029,
+   "base_median_oos": 0.056,
+   "drop_median_oos": 0.035,
+   "delta": -0.021,
    "pos_to_neg": 38,
    "neg_to_pos": 42,
    "compared": 490,
    "families": {
     "BollBreak": {
      "n": 16,
-     "base": -0.245,
-     "drop": -0.169,
-     "delta": 0.076
+     "base": -0.236,
+     "drop": -0.181,
+     "delta": 0.056
     },
     "BollRev": {
      "n": 27,
-     "base": 0.283,
-     "drop": 0.406,
-     "delta": 0.123
+     "base": 0.238,
+     "drop": 0.361,
+     "delta": 0.124
     },
     "Breakout": {
      "n": 35,
-     "base": -0.198,
-     "drop": -0.144,
-     "delta": 0.054
+     "base": -0.191,
+     "drop": -0.143,
+     "delta": 0.049
     },
     "MACD": {
      "n": 48,
-     "base": -0.32,
-     "drop": 0.023,
-     "delta": 0.343
+     "base": -0.312,
+     "drop": 0.018,
+     "delta": 0.33
     },
     "MeanReversion": {
      "n": 288,
-     "base": 0.143,
-     "drop": -0.001,
-     "delta": -0.144
+     "base": 0.118,
+     "drop": -0.035,
+     "delta": -0.153
     },
     "MomentumRotation": {
      "n": 15,
-     "base": 0.254,
-     "drop": 0.316,
-     "delta": 0.062
+     "base": 0.157,
+     "drop": 0.252,
+     "delta": 0.096
     },
     "Trend": {
      "n": 45,
-     "base": 0.156,
-     "drop": 0.142,
-     "delta": -0.014
+     "base": 0.159,
+     "drop": 0.141,
+     "delta": -0.018
     },
     "VolTarget": {
      "n": 16,
-     "base": 0.2,
-     "drop": 0.227,
-     "delta": 0.027
+     "base": 0.202,
+     "drop": 0.225,
+     "delta": 0.023
     }
    }
   },
@@ -310,60 +353,60 @@
    "dropped": "GC=F",
    "class": "COMMODITY",
    "n": 478,
-   "base_median_oos": 0.425,
-   "drop_median_oos": 0.365,
-   "delta": -0.06,
-   "pos_to_neg": 15,
-   "neg_to_pos": 0,
+   "base_median_oos": 0.384,
+   "drop_median_oos": 0.311,
+   "delta": -0.072,
+   "pos_to_neg": 32,
+   "neg_to_pos": 4,
    "compared": 478,
    "families": {
     "BollBreak": {
      "n": 16,
-     "base": 0.593,
-     "drop": 0.376,
-     "delta": -0.217
+     "base": 0.481,
+     "drop": 0.278,
+     "delta": -0.203
     },
     "BollRev": {
      "n": 27,
-     "base": 0.159,
-     "drop": 0.296,
-     "delta": 0.137
+     "base": 0.247,
+     "drop": 0.393,
+     "delta": 0.146
     },
     "Breakout": {
      "n": 35,
-     "base": 0.406,
-     "drop": 0.216,
-     "delta": -0.19
+     "base": 0.274,
+     "drop": 0.074,
+     "delta": -0.2
     },
     "MACD": {
      "n": 48,
-     "base": 0.429,
-     "drop": 0.397,
-     "delta": -0.032
+     "base": 0.324,
+     "drop": 0.298,
+     "delta": -0.026
     },
     "MeanReversion": {
      "n": 276,
-     "base": 0.335,
-     "drop": 0.277,
-     "delta": -0.058
+     "base": 0.309,
+     "drop": 0.272,
+     "delta": -0.037
     },
     "MomentumRotation": {
      "n": 15,
-     "base": 0.876,
-     "drop": 0.752,
-     "delta": -0.124
+     "base": 0.76,
+     "drop": 0.678,
+     "delta": -0.082
     },
     "Trend": {
      "n": 45,
-     "base": 0.704,
-     "drop": 0.502,
-     "delta": -0.202
+     "base": 0.582,
+     "drop": 0.395,
+     "delta": -0.186
     },
     "VolTarget": {
      "n": 16,
-     "base": 1.085,
-     "drop": 0.677,
-     "delta": -0.408
+     "base": 0.998,
+     "drop": 0.562,
+     "delta": -0.437
     }
    }
   }
@@ -372,89 +415,87 @@
   {
    "dropped": "NVDA",
    "n": 2430,
-   "median_oos": 0.324,
-   "pos_frac": 0.72
+   "median_oos": 0.308,
+   "pos_frac": 0.721
   },
   {
    "dropped": "GLD",
    "n": 2438,
-   "median_oos": 0.316,
-   "pos_frac": 0.704
+   "median_oos": 0.306,
+   "pos_frac": 0.706
   },
   {
    "dropped": "BTC-USD",
    "n": 2438,
-   "median_oos": 0.344,
-   "pos_frac": 0.726
+   "median_oos": 0.328,
+   "pos_frac": 0.727
   },
   {
    "dropped": "USDJPY=X",
    "n": 2438,
-   "median_oos": 0.322,
-   "pos_frac": 0.717
+   "median_oos": 0.309,
+   "pos_frac": 0.719
   },
   {
    "dropped": "GC=F",
    "n": 2438,
-   "median_oos": 0.315,
-   "pos_frac": 0.709
+   "median_oos": 0.302,
+   "pos_frac": 0.706
   }
  ],
  "detail": {
   "NVDA": {
    "n": 482,
-   "median": 0.393,
-   "pos_frac": 0.909,
+   "median": 0.456,
+   "pos_frac": 0.915,
    "pick": {
     "family": "Trend",
     "params": {
      "fast": 10,
      "slow": 200
     },
-    "is": 2.027,
-    "oos_base": 0.468,
-    "oos_without": 0.504,
-    "delta": 0.036
+    "is": 1.976,
+    "oos_base": 0.511,
+    "oos_without": 0.557,
+    "delta": 0.046
    }
   },
   "GLD": {
    "n": 490,
-   "median": 0.669,
-   "pos_frac": 0.939,
+   "median": 0.657,
+   "pos_frac": 0.937,
    "pick": {
-    "family": "MeanReversion",
+    "family": "MomentumRotation",
     "params": {
-     "buy": 20,
-     "exit": 50,
-     "hold": 10,
-     "rsi": 5
+     "lookback": 252,
+     "top": 3
     },
-    "is": 1.349,
-    "oos_base": 1.032,
-    "oos_without": 1.019,
-    "delta": -0.013
+    "is": 1.207,
+    "oos_base": 0.916,
+    "oos_without": 0.732,
+    "delta": -0.184
    }
   },
   "BTC-USD": {
    "n": 490,
-   "median": -0.201,
-   "pos_frac": 0.343,
+   "median": -0.173,
+   "pos_frac": 0.353,
    "pick": {
     "family": "Breakout",
     "params": {
      "entry": 80,
      "exit": 5
     },
-    "is": 1.542,
-    "oos_base": -0.415,
-    "oos_without": -0.298,
-    "delta": 0.117
+    "is": 1.552,
+    "oos_base": -0.411,
+    "oos_without": -0.295,
+    "delta": 0.116
    }
   },
   "USDJPY=X": {
    "n": 490,
-   "median": 0.061,
-   "pos_frac": 0.571,
+   "median": 0.035,
+   "pos_frac": 0.549,
    "pick": {
     "family": "MeanReversion",
     "params": {
@@ -463,28 +504,28 @@
      "hold": 5,
      "rsi": 4
     },
-    "is": 0.999,
-    "oos_base": 0.121,
-    "oos_without": -0.174,
-    "delta": -0.295
+    "is": 1.006,
+    "oos_base": 0.12,
+    "oos_without": -0.173,
+    "delta": -0.293
    }
   },
   "GC=F": {
    "n": 478,
-   "median": 0.365,
-   "pos_frac": 0.818,
+   "median": 0.311,
+   "pos_frac": 0.793,
    "pick": {
     "family": "MeanReversion",
     "params": {
      "buy": 10,
-     "exit": 60,
+     "exit": 70,
      "hold": 10,
      "rsi": 4
     },
-    "is": 1.075,
-    "oos_base": 0.991,
-    "oos_without": 1.041,
-    "delta": 0.05
+    "is": 1.313,
+    "oos_base": 0.731,
+    "oos_without": 0.838,
+    "delta": 0.107
    }
   }
  }
