@@ -1,0 +1,103 @@
+{
+ "pit_clean": {
+  "symbols": 574,
+  "calendar": "2015-01-02..2026-12-18 (3009 bars)",
+  "oos_bars": 2253,
+  "oos_start": "2018-01-02",
+  "oos_end": "2026-12-17",
+  "is_bars": 484,
+  "mean_eligible": 431.7022900763359,
+  "min_eligible": 348,
+  "max_eligible": 485,
+  "rebalances": 108,
+  "holding_periods": 107,
+  "book_net": {
+   "sr": 0.5945383401416474,
+   "cum": 2.478120696545423,
+   "mdd": -0.47833173429836084,
+   "vol_ann": 32.21057286356419,
+   "cost_pct": 3.3649999999999998
+  },
+  "book_gross": {
+   "sr": 0.6062643648522537,
+   "cum": 2.5973389659248998
+  },
+  "in_sample": {
+   "sr": 1.0950777307116097,
+   "cum": 0.3547412659433504,
+   "bars": 484
+  },
+  "bench": {
+   "sr": 0.6996781765044969,
+   "cum": 1.7508768678538549,
+   "entry_cost_bps": 5.0
+  },
+  "gate_a": {
+   "sr": 0.5945383401416474,
+   "ci90": [
+    0.14788212918108556,
+    1.0596286672467359
+   ],
+   "p_sr_le_0": 0.01625,
+   "pass_": true
+  },
+  "gate_b": {
+   "sr_diff": -0.10513983636284951,
+   "ci90": [
+    -0.5790365542473452,
+    0.3175278476840626
+   ],
+   "p_le_0": 0.66075,
+   "book_sr": 0.5945383401416474,
+   "bench_sr": 0.6996781765044969,
+   "pass_": false
+  },
+  "gate_c": {
+   "mean_selected_minus_other": 0.0037368161640798088,
+   "ci90": [
+    -0.0034452274692312497,
+    0.011481642264653206
+   ],
+   "p_le_0": 0.2005,
+   "n_periods": 107,
+   "mean_selected": 0.014233087700803705,
+   "mean_other": 0.010496271536723898,
+   "pass_": false
+  },
+  "gate_d": {
+   "observed_sr": 0.5945383401416474,
+   "placebo_mean": 0.6018859902776258,
+   "placebo_median": 0.6029704939710953,
+   "placebo_p95": 0.7736990604189966,
+   "observed_pct": 48.0,
+   "p_one_sided": 0.5209580838323353,
+   "pass_": false
+  },
+  "no_lookahead": {
+   "rechecks": 200,
+   "mismatches": 0,
+   "pass_": true
+  },
+  "verdict": "FAIL",
+  "gates_passed": 1,
+  "excluded": [
+   "AAP",
+   "APA",
+   "CPRI",
+   "CVNA",
+   "ECHO",
+   "FLR",
+   "GL",
+   "HOOD",
+   "LUMN",
+   "MRNA",
+   "NKTR",
+   "OXY",
+   "PARA",
+   "PCG",
+   "SBNY",
+   "STI",
+   "TRGP"
+  ]
+ }
+}
