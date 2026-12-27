@@ -1,6 +1,7 @@
 # pit-feasibility.md addendum (2026-12-27 15:43-17:25Z)
 
 This is the tail of the Local VM copy of `research/pit-feasibility.md` (sha256 7cad2ec7d7238ee5ec7f207ac4fcee24aeace01942a83c2ed53d1137340d2cb5, 24,840 bytes) that was added to the VM copy after the repository copy was last updated. The repository copy ends with the `## DECISION 2026-12-27 13:56Z` section; the text below follows it verbatim.
+> **CORRECTED later on 2026-12-27 - see `PIT_FEASIBILITY_ADDENDUM_2.md` and `CORRECTIONS_2026-12-27.md`.** Two statements below were wrong: (1) `data_eq_wide` and `data_deep` store DIVIDEND-ADJUSTED (total-return) OHLC, not raw - the appended raw rows were rescaled into each file's basis at 20:32Z; (2) the lab-semantics survivorship gap is +0.0987, not +0.2049 (dividend correction, 20:20Z) - the standing PIT haircut is about +0.10 Sharpe. Also: `data_proof` files store RAW OHLC with a separate `adjclose` column.
 
 ### Data staleness sweep, every local cache (2026-12-27 15:43Z)
 
