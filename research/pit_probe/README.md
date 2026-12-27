@@ -1,0 +1,29 @@
+# PIT probe folder - index (2026-12-27)
+
+Everything here supports the survivorship audit: how much the lab's survivor-only equity roster inflates results, measured against a Yahoo-only point-in-time S&P 500 series.
+
+## Data
+- `pit_fetch_yahoo.py` -> `data_pit/yahoo/<TICKER>.csv` (593 of 694 membership tickers overlapping 2018+; 101 are delisted/renamed names Yahoo no longer serves), status `yahoo_fetch_status.json`, quality `yahoo_dq.json` (19 tickers under 250 bars, refetch-verified unavailable).
+- `stooq_probe.py` / `stooq_probe.json` - the free alternative, blocked by a JavaScript proof-of-work gate (not bypassed).
+
+## Measurements
+| File | What it shows |
+|---|---|
+| `roster_survivorship.json` | The 198-name roster is today's index list: 197 members on 2018-01-02, 187 on 2002-01-02 |
+| `pit_benchmark.json` | Strict close-to-close: survivor +0.7526 vs PIT +0.6625 -> gap **+0.0901** (2018-2026) |
+| `pit_benchmark_IS.json` | Same for 2007-2017: +0.6696 vs +0.6399 -> +0.0297 (only 62% of members covered there) |
+| `gap_lab_semantics.json` | The lab's own benchmark code path, reproduced exactly (+0.7939/+205.51%): PIT +0.5890 -> gap **+0.2049** |
+| `gap_lab_semantics_validonly.json` | Same restricted to members trading that day - identical, so not a stale-price artifact |
+| `gap_sensitivity.json` | Erasing the gap needs the missing 101 names to beat the included ones by **7.1 bp/day** |
+| `dd_throttle_pit.json` | H296's drawdown throttle re-read: PIT **PIT-ROBUST** (hurts on both universes) |
+| `trend10200_pit.json` | Trend 10/200 re-read: PIT **PIT-ROBUST** (loses to holding on both) |
+| `h218_cost_10/20_results.json`, `h218_cost_seed_summary.json`, `h218_cost75_seed_summary.json` | H218 cost work: 11/11 seeds at 5 and 7.5 bps, 4/11 at 10 bps, gate (b) FAIL at 20 bps |
+
+## Sealed specs (sha256 in the matching `.sha256` file, `.sealed` copy identical)
+- `PRE_SPEC_dd_throttle_pit.md` `9e61cbf6...`
+- `PRE_SPEC_trend10200_pit.md` `0c359264...`
+- `PRE_SPEC_h218_cost.md` `8c0ffb77...`
+- `PRE_SPEC_h218_cost_seed.md` `f6712c48...`
+- `h218_originals.sha256` - the H218 originals, checked unchanged after every cost run.
+
+Narrative record: `research/pit-feasibility.md`. All paper research; no real-money orders.

@@ -1,0 +1,23 @@
+{
+ "window": [
+  "2018-01-02",
+  "2026-12-18"
+ ],
+ "master_bars": 6531,
+ "survivor": {
+  "bars": 2254,
+  "sharpe": 0.7939,
+  "cum_pct": 205.51
+ },
+ "pit": {
+  "bars": 2254,
+  "sharpe": 0.589,
+  "cum_pct": 129.47
+ },
+ "sharpe_gap": 0.2049,
+ "lab_stored_survivor": {
+  "sharpe": 0.7939,
+  "cum_pct": 205.51
+ },
+ "reproduces_lab": true
+}

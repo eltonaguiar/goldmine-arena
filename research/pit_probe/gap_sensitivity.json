@@ -1,0 +1,9 @@
+{
+ "sd_daily_pit": 0.01245,
+ "mean_daily_pit_bp": 5.19,
+ "sd_daily_surv": 0.01186,
+ "mean_daily_surv_bp": 5.62,
+ "missing_fraction": 0.1,
+ "dsharpe_per_bp_per_day": 0.0127,
+ "bp_per_day_to_erase_gap": 7.1
+}

@@ -1,0 +1,31 @@
+{
+ "roster": 198,
+ "membership_tickers": 1209,
+ "by_date": {
+  "2002-01-02": {
+   "members_then": 187,
+   "joined_after": 10,
+   "not_in_membership": 1
+  },
+  "2010-01-04": {
+   "members_then": 197,
+   "joined_after": 0,
+   "not_in_membership": 1
+  },
+  "2018-01-02": {
+   "members_then": 197,
+   "joined_after": 0,
+   "not_in_membership": 1
+  },
+  "2021-01-04": {
+   "members_then": 197,
+   "joined_after": 0,
+   "not_in_membership": 1
+  },
+  "2024-01-02": {
+   "members_then": 197,
+   "joined_after": 0,
+   "not_in_membership": 1
+  }
+ }
+}
