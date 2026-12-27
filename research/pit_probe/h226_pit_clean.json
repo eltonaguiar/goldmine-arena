@@ -1,0 +1,106 @@
+{
+ "pit_clean": {
+  "symbols": 574,
+  "calendar": "2015-01-02..2026-12-18 (3009 bars)",
+  "oos_bars": 2253,
+  "oos_start": "2018-01-02",
+  "oos_end": "2026-12-17",
+  "is_bars": 694,
+  "powered": true,
+  "rebalances": 108,
+  "mean_eligible": 428.39716312056737,
+  "min_eligible": 344,
+  "max_eligible": 487,
+  "guard_months": 0,
+  "cap_binding_months": 114,
+  "book_net": {
+   "sr": 0.7599490526701359,
+   "cum": 1.228883525535986,
+   "mdd": -0.2391516043623635,
+   "vol_ann": 0.1290014848316584,
+   "cost_pct": 0.05154034131580721
+  },
+  "book_gross": {
+   "sr": 0.804812595117199,
+   "cum": 1.346807789604544
+  },
+  "in_sample": {
+   "sr": 1.2060909711569896,
+   "cum": 0.35832713894474155,
+   "bars": 694
+  },
+  "bench": {
+   "sr": 0.7012688469639866,
+   "cum": 1.758820499918492,
+   "vol_ann": 0.1868647109384105,
+   "entry_cost_bps": 5.0
+  },
+  "gate_a": {
+   "sr": 0.7599490526701359,
+   "ci90": [
+    0.25782521425003324,
+    1.3133879380293827
+   ],
+   "p_sr_le_0": 0.005,
+   "pass_": true
+  },
+  "gate_b": {
+   "sr_diff": 0.05868020570614929,
+   "ci90": [
+    -0.25431698803677383,
+    0.3591974738716883
+   ],
+   "p_le_0": 0.3595,
+   "book_sr": 0.7599490526701359,
+   "bench_sr": 0.7012688469639866,
+   "pass_": false
+  },
+  "gate_c": {
+   "vol_bench": 0.1868647109384105,
+   "vol_book": 0.1290014848316584,
+   "vol_diff": 0.0578632261067521,
+   "ci90": [
+    0.0469537821831562,
+    0.06982919346311156
+   ],
+   "p_le_0": 0.0,
+   "pass_": true
+  },
+  "gate_d": {
+   "observed_sr": 0.7599490526701359,
+   "placebo_mean": 0.6191855954494564,
+   "placebo_median": 0.6211038167090926,
+   "placebo_p95": 0.7450252165353825,
+   "observed_pct": 96.2,
+   "p_one_sided": 0.03992015968063872,
+   "n": 500,
+   "pass_": true
+  },
+  "no_lookahead": {
+   "rechecks": 200,
+   "mismatches": 0,
+   "pass_": true
+  },
+  "verdict": "FAIL",
+  "gates_passed": 3,
+  "excluded": [
+   "AAP",
+   "APA",
+   "CPRI",
+   "CVNA",
+   "ECHO",
+   "FLR",
+   "GL",
+   "HOOD",
+   "LUMN",
+   "MRNA",
+   "NKTR",
+   "OXY",
+   "PARA",
+   "PCG",
+   "SBNY",
+   "STI",
+   "TRGP"
+  ]
+ }
+}

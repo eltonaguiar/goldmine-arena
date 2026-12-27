@@ -20,6 +20,10 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 | `h203_pit_clean.json` | PIT minus 17 tickers with any >50% daily move: book +0.5945 vs bench +0.6997, FAIL 1/4 |
 | `h203_pit_surv.json`, `h203_pit_surv_common.json` | Survivor control on H203's exact calendar, and the same survivor roster on the PIT run's 2,253 bars (+0.8150 vs +0.7888, gate c +41.74 bp PASS) |
 | `gap_lab_semantics_validonly.json` | Same restricted to members trading that day - identical, so not a stale-price artifact |
+| `h226_pit.json` | H226 wide-roster minimum-variance re-read (spec sealed, `PRE_SPEC_h226_pit.md`): survivor control reproduces H226 (+0.6692 vs +0.7939, gates a,c PASS; b,d FAIL); PIT book +0.6818 vs PIT bench +0.6860, gate c vol diff +0.0590 [+0.0474,+0.0713] PASS, gate d 83.8 pct FAIL -> **PIT-ROBUST**, FAIL 2/4 |
+| `h226_pit_lastspan.json` | Same PIT universe with last membership span only: +0.6707 vs +0.6878, gate c PASS, FAIL 2/4 (unchanged) |
+| `h226_pit_clean.json` | PIT minus 17 tickers with any >50% daily move: +0.7599 vs +0.7013, gate c PASS, gate d PASS 96.2 (p 0.0399), gate b FAIL -> FAIL 3/4 (post-hoc exclusion, not a gate result) |
+| `h226_pit_surv_common.json` | Survivor roster on the PIT run's 2,253 bars: +0.6631 vs +0.7888, gates a,c PASS; b,d FAIL |
 | `gap_sensitivity.json` | Erasing the gap needs the missing 101 names to beat the included ones by **7.1 bp/day** |
 | `dd_throttle_pit.json` | H296's drawdown throttle re-read: PIT **PIT-ROBUST** (hurts on both universes) |
 | `trend10200_pit.json` | Trend 10/200 re-read: PIT **PIT-ROBUST** (loses to holding on both) |
@@ -34,6 +38,7 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 - `PRE_SPEC_h218_cost_seed.md` `f6712c48...`
 - `PRE_SPEC_h224_pit.md` `98e468de...` (H224 residual-momentum re-read on the PIT universe)
 - `PRE_SPEC_h203_pit.md` `1dad2346...` (H203 12-1 momentum re-read on the PIT universe)
+- `PRE_SPEC_h226_pit.md` `3ae6bf25...` (H226 wide-roster min-variance book re-read on the PIT universe)
 - `h218_originals.sha256` - the H218 originals, checked unchanged after every cost run.
 
 Narrative record: `research/pit-feasibility.md`. All paper research; no real-money orders.

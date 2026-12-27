@@ -1,0 +1,88 @@
+{
+ "pit": {
+  "symbols": 591,
+  "calendar": "2015-01-02..2026-12-18 (3009 bars)",
+  "oos_bars": 2253,
+  "oos_start": "2018-01-02",
+  "oos_end": "2026-12-17",
+  "is_bars": 694,
+  "powered": true,
+  "rebalances": 108,
+  "mean_eligible": 434.8156028368794,
+  "min_eligible": 348,
+  "max_eligible": 496,
+  "guard_months": 0,
+  "cap_binding_months": 116,
+  "book_net": {
+   "sr": 0.681787772403263,
+   "cum": 1.032600416326737,
+   "mdd": -0.24205185868391688,
+   "vol_ann": 0.1285856016716662,
+   "cost_pct": 0.05125547004981102
+  },
+  "book_gross": {
+   "sr": 0.7265138642404945,
+   "cum": 1.1395270239165902
+  },
+  "in_sample": {
+   "sr": 1.1794115487726053,
+   "cum": 0.34942607258646086,
+   "bars": 694
+  },
+  "bench": {
+   "sr": 0.6860361039565304,
+   "cum": 1.6979659087830474,
+   "vol_ann": 0.1875709698023814,
+   "entry_cost_bps": 5.0
+  },
+  "gate_a": {
+   "sr": 0.681787772403263,
+   "ci90": [
+    0.18699979741004488,
+    1.21619243912343
+   ],
+   "p_sr_le_0": 0.01175,
+   "pass_": true
+  },
+  "gate_b": {
+   "sr_diff": -0.004248331553267315,
+   "ci90": [
+    -0.32562881686170386,
+    0.31214748741896703
+   ],
+   "p_le_0": 0.488,
+   "book_sr": 0.681787772403263,
+   "bench_sr": 0.6860361039565304,
+   "pass_": false
+  },
+  "gate_c": {
+   "vol_bench": 0.1875709698023814,
+   "vol_book": 0.1285856016716662,
+   "vol_diff": 0.0589853681307152,
+   "ci90": [
+    0.04735798125222146,
+    0.07129559695151427
+   ],
+   "p_le_0": 0.0,
+   "pass_": true
+  },
+  "gate_d": {
+   "observed_sr": 0.681787772403263,
+   "placebo_mean": 0.6084634685490817,
+   "placebo_median": 0.6115084631434173,
+   "placebo_p95": 0.7238764384693475,
+   "observed_pct": 83.8,
+   "p_one_sided": 0.16367265469061876,
+   "n": 500,
+   "pass_": false
+  },
+  "no_lookahead": {
+   "rechecks": 200,
+   "mismatches": 0,
+   "pass_": true
+  },
+  "verdict": "FAIL",
+  "gates_passed": 2,
+  "universe": "S&P 500 members as of each date (sp500_ticker_start_end.csv, all membership spans) with a Yahoo file on disk"
+ }
+}
