@@ -2,29 +2,29 @@
  "note": "non-trial audit over current results JSONs",
  "multiplicity": {
   "gate_c": {
-   "families": 198,
-   "q_below_05": 50,
-   "expected_below_05": 9.9,
+   "families": 200,
+   "q_below_05": 51,
+   "expected_below_05": 10.0,
    "q_below_01": 30,
-   "expected_below_01": 1.98,
-   "positive_direction": 30,
+   "expected_below_01": 2.0,
+   "positive_direction": 31,
    "negative_direction": 20,
    "min_q": 0.0,
-   "bonferroni_threshold": 0.0002525252525252525,
+   "bonferroni_threshold": 0.00025,
    "min_q_survives_bonferroni": true,
    "min_q_family": "CROSS:vol-managed-60-40",
    "min_q_family_p": 0.0
   },
   "gate_b": {
-   "families": 199,
-   "q_below_05": 29,
-   "expected_below_05": 9.95,
+   "families": 201,
+   "q_below_05": 30,
+   "expected_below_05": 10.05,
    "q_below_01": 17,
-   "expected_below_01": 1.99,
-   "positive_direction": 1,
+   "expected_below_01": 2.01,
+   "positive_direction": 2,
    "negative_direction": 28,
    "min_q": 0.0,
-   "bonferroni_threshold": 0.0002512562814070352,
+   "bonferroni_threshold": 0.0002487562189054727,
    "min_q_survives_bonferroni": true,
    "min_q_family": "CRYPTO:open-interest-positioning",
    "min_q_family_p": 1.0
@@ -32,9 +32,9 @@
   "bh_gate_c": {
    "fdr_05": {
     "alpha": 0.05,
-    "m": 198,
+    "m": 200,
     "survivors": 7,
-    "q_at_cut": 0.03535714285714286,
+    "q_at_cut": 0.03571428571428571,
     "positive": 7,
     "negative": 0,
     "survivors_named": [
@@ -49,9 +49,9 @@
    },
    "fdr_10": {
     "alpha": 0.1,
-    "m": 198,
+    "m": 200,
     "survivors": 15,
-    "q_at_cut": 0.0726,
+    "q_at_cut": 0.07333333333333332,
     "positive": 15,
     "negative": 0,
     "survivors_named": [
@@ -76,7 +76,7 @@
   "bh_gate_b": {
    "fdr_05": {
     "alpha": 0.05,
-    "m": 199,
+    "m": 201,
     "survivors": 0,
     "q_at_cut": null,
     "positive": 0,
@@ -85,7 +85,7 @@
    },
    "fdr_10": {
     "alpha": 0.1,
-    "m": 199,
+    "m": 201,
     "survivors": 0,
     "q_at_cut": null,
     "positive": 0,
@@ -96,9 +96,9 @@
   "bh_two_sided_gate_c": {
    "fdr_05": {
     "alpha": 0.05,
-    "m": 198,
+    "m": 200,
     "survivors": 26,
-    "q_at_cut": 0.04188461538461538,
+    "q_at_cut": 0.0423076923076923,
     "positive": 15,
     "negative": 11,
     "survivors_named": [
@@ -132,10 +132,10 @@
    },
    "fdr_10": {
     "alpha": 0.1,
-    "m": 198,
-    "survivors": 36,
-    "q_at_cut": 0.09624999999999978,
-    "positive": 20,
+    "m": 200,
+    "survivors": 37,
+    "q_at_cut": 0.09459459459459438,
+    "positive": 21,
     "negative": 16,
     "survivors_named": [
      "CROSS:6040-band-rebalance",
@@ -164,6 +164,7 @@
      "CRYPTO:dd-control-8",
      "CRYPTO:futures-account-ls-ratio",
      "CRYPTO:vol-target-ew4",
+     "CRYPTO:xs-amihud-mom-combo-8",
      "CRYPTO:xs-lowcorr-tilt-8",
      "EQUITY:energy-utilities-rotation-xle-xlu",
      "EQUITY:sector-max-effect-9etf",
@@ -180,9 +181,9 @@
   "bh_two_sided_gate_b": {
    "fdr_05": {
     "alpha": 0.05,
-    "m": 199,
+    "m": 201,
     "survivors": 13,
-    "q_at_cut": 0.011480769230769666,
+    "q_at_cut": 0.011596153846154285,
     "positive": 0,
     "negative": 13,
     "survivors_named": [
@@ -203,9 +204,9 @@
    },
    "fdr_10": {
     "alpha": 0.1,
-    "m": 199,
+    "m": 201,
     "survivors": 16,
-    "q_at_cut": 0.09639062500000042,
+    "q_at_cut": 0.09735937500000044,
     "positive": 0,
     "negative": 16,
     "survivors_named": [
@@ -230,7 +231,7 @@
   }
  },
  "json_convention": {
-  "trials": 245,
+  "trials": 247,
   "families": 97,
   "single_trial_families": 95,
   "multi_trial_families": 1,
@@ -239,18 +240,18 @@
   "multi_trial_b_conflict": 0,
   "families_with_significant_c": 0,
   "families_with_any_4of4": 1,
-  "unassigned": 148
+  "unassigned": 150
  },
  "map_convention": {
-  "trials": 245,
-  "families": 204,
-  "single_trial_families": 201,
+  "trials": 247,
+  "families": 206,
+  "single_trial_families": 203,
   "multi_trial_families": 2,
   "relabelled_reruns": 1,
   "multi_trial_c_conflict": 0,
   "multi_trial_b_conflict": 0,
   "families_with_significant_c": 1,
-  "families_with_any_4of4": 1,
+  "families_with_any_4of4": 2,
   "unassigned": 40
  },
  "json_families": [

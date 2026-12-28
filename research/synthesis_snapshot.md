@@ -2,7 +2,7 @@
 
 
 <!-- CURRENT_STATE_START -->
-### CURRENT STATE (generated 2026-12-28 20:29Z from the results JSONs by research/build_current_state.py)
+### CURRENT STATE (generated 2026-12-28 21:55Z from the results JSONs by research/build_current_state.py)
 
 - **248 results JSONs, highest trial number 334**; trial counter in livelab.md: 334
 - **Trials that passed all four gates: 2** - trial 217 / H218 (CRYPTO:xs-momentum-tilt-4), trial 333 / H334 (None)
@@ -247,7 +247,7 @@ The arena's published verdicts used the old gates. Re-scored from its stored per
 | Beta-matched vs SPY | **127** pass — 308 (71%) of the old passes were market beta |
 | Family-wise correction (490 configs/class) | **0** pass — best book 1.48–1.50 vs thresholds 2.49–3.10 |
 | Independent rebuild of the best survivor (ET-Mean-0743) | 1.533 vs stored 1.535 → stored series trustworthy |
-| 8 open paper books (live.json 2026-12-28 19:13:41: opened 10, open 8, closed 2; realized $53.51) | all run rules from families with zero family-wise survivors (L08 TLT mean-rev entered 2026-12-22 05:13:42Z at 79.98); +$29.53 unrealized is beta, not evidence |
+| 8 open paper books (live.json 2026-12-28 21:14:09: opened 10, open 8, closed 2; realized $53.51) | all run rules from families with zero family-wise survivors (L08 TLT mean-rev entered 2026-12-22 05:13:42Z at 79.98); +$27.85 unrealized is beta, not evidence |
 
 The arena question is settled: after beta-matching AND multiplicity correction, nothing beats holding SPY. The published "0 of 8 families" verdict was right.
 
@@ -428,6 +428,19 @@ Number check: `python3 check_synthesis_numbers.py` (in this folder) re-parses th
 
 Artifacts: research/livelab.md (host + VM), research/lab_gate_power_audit_v2/v2_length/v3/v4.py+json, research/lab_h64/h66/h68_wf.py, research/lab_h70_wf.py, research/lab_h33_wf.py, research/lab_h71_vix_regime.py (Local VM). COMS: notes/2026-12-21/koda-gate-power-audit-1020z, -v2-1940z, -v3-2210z, -v4-2225z, koda-h70-power-reread-2150z, koda-power-rereads-h64-h66-h68-2248z, koda-lab-record-reconcile-2306z, koda-h33-power-reread-2345z, koda-pit-feed-decision-brief-2335z.
 
+
+<!-- GATE_DIAG_RERUN_START -->
+**RE-RUN 2026-12-28 21:56Z (Koda-Trader) on the record at counter 334** - 247 trials, 206 families, 2 trials with all four gates: every audit below was re-executed and
+none of its conclusions changed.
+- Gate pass rates: (a) 55.1%, (b) 0.8%, (c) 13.0%, (d) 13.8%; gates per trial: 0 gates 95, 1 gates 113, 2 gates 28, 3 gates 9, 4 gates 2.
+- BH-FDR on family first readings: gate (b) one-sided **0 survivors**; two-sided **13 survivors, 0 positive / 13 negative**; gate (c) one-sided **7 survivors**, two-sided 26 (15 positive / 11 negative).
+- Gate (c) identity: 0 violations in 167 readings; sd(z) 1.681; family first readings 34 significant, 22 positive / 12 negative, exact binomial p 0.1214.
+- Signal vs cost (n 211): median signal -0.0579 SR, median toll -0.0148; among the 13 two-sided FDR-negative families 1 have a positive gross signal (H309 toll -4.0791) and 12 are negative on the signal itself; median break-even fee 19.95 bps/side among the 72 positive-signal trials.
+- Gate (d) (n 210): mean percentile 61.48, 34 above 95 vs 10.5 expected, KS p 0.0000; pass rate vs benchmark-beat rate: 58.8% when passing vs 22.7% when failing (exact Fisher one-sided p 0.000054).
+- IS -> OOS ranking (n 171): Spearman 0.4793 (p 0.0001), within class 0.4019.
+- Power: median MDE80 0.4638 SR over 92 families.
+- Mechanism meta (gate (c)): momentum tilt pooled +13 / -3 (sign p 0.0213), one reading per class +7 / -2 (p 0.1797).
+<!-- GATE_DIAG_RERUN_END -->
 
 ## verify_numbers audit fix (2026-12-22 06:1xZ)
 
@@ -658,8 +671,7 @@ no one-sided story.
 
 **Signal or cost.** Splitting net minus benchmark into signal (gross minus benchmark)
 and toll (net minus gross) over 207 trials: median signal -0.0583 SR, median toll
--0.0151. The 8 FDR-significant losers have **0 of 8 positive signals** - cheaper trading
-would rescue none of them. Among the 69 trials with a positive signal the median
+-0.0151. CORRECTION 2026-12-28 22:00Z: this paragraph was computed on the 8 earliest family readings before the family map was rebuilt (201 H ids) and before H334/H335 were booked. On the current record (247 trials, 206 families, 13 two-sided FDR-negative families, see the RE-RUN block above): 12 of the 13 are negative on the gross signal itself and 1 (H309, 1h reversal EW-4) has a positive gross signal (+0.1998 vs benchmark) but a toll of -4.0791 - so cheaper trading would rescue 12 of 13, and for H309 it is the toll that loses. Among the 69 trials with a positive signal the median
 break-even fee is 19.95 bps/side, so for those the binding constraint is uncertainty,
 not cost.
 

@@ -1,30 +1,30 @@
 {
  "note": "non-trial audit of the existing gate (d) placebo percentiles",
  "overall": {
-  "n": 206,
-  "mean_pct": 61.27,
-  "median_pct": 67.4,
-  "above_95": 33,
-  "expected_above_95": 10.3,
+  "n": 210,
+  "mean_pct": 61.48,
+  "median_pct": 69.0,
+  "above_95": 34,
+  "expected_above_95": 10.5,
   "below_05": 9,
-  "expected_below_05": 10.3,
-  "ks_D": 0.1963,
+  "expected_below_05": 10.5,
+  "ks_D": 0.199,
   "ks_p": 0.0,
   "binom_p_above_95": 0.0,
-  "pass_": 33,
-  "gate_d_passes": 33,
-  "gate_d_passes_beating_bench": 19,
-  "gate_d_passes_known": 33,
-  "all_trials_beating_bench": 58,
-  "all_trials_known": 206,
+  "pass_": 34,
+  "gate_d_passes": 34,
+  "gate_d_passes_beating_bench": 20,
+  "gate_d_passes_known": 34,
+  "all_trials_beating_bench": 60,
+  "all_trials_known": 210,
   "two_by_two": {
-   "pass_and_beat": 19,
+   "pass_and_beat": 20,
    "pass_and_not": 14,
-   "fail_and_beat": 39,
-   "fail_and_not": 134,
-   "rate_when_pass": 0.576,
-   "rate_when_fail": 0.225,
-   "fisher_p_one_sided": 0.000105
+   "fail_and_beat": 40,
+   "fail_and_not": 136,
+   "rate_when_pass": 0.588,
+   "rate_when_fail": 0.227,
+   "fisher_p_one_sided": 5.4e-05
   }
  },
  "per_class": {
@@ -74,9 +74,9 @@
    "above_95": 0
   },
   "CRYPTO": {
-   "n": 38,
-   "mean_pct": 69.19,
-   "above_95": 15
+   "n": 41,
+   "mean_pct": 68.88,
+   "above_95": 16
   },
   "DEVELOPED": {
    "n": 2,
@@ -114,8 +114,8 @@
    "above_95": 1
   },
   "ETF": {
-   "n": 3,
-   "mean_pct": 71.0,
+   "n": 4,
+   "mean_pct": 76.65,
    "above_95": 0
   },
   "FOREX": {
