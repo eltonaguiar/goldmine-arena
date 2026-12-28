@@ -2,7 +2,7 @@
 
 
 <!-- CURRENT_STATE_START -->
-### CURRENT STATE (generated 2026-12-28 16:44Z from the results JSONs by research/build_current_state.py)
+### CURRENT STATE (generated 2026-12-28 16:55Z from the results JSONs by research/build_current_state.py)
 
 - **245 results JSONs, highest trial number 331**; trial counter in livelab.md: 331
 - **Trials that passed all four gates: 1** - trial 217 / H218 (CRYPTO:xs-momentum-tilt-4)
