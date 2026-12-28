@@ -1,0 +1,37 @@
+{
+ "h334": {
+  "trial": 333,
+  "h": "H334",
+  "gate_c": {
+   "mean_hi_minus_lo": 0.016038558959191516,
+   "ci90": [
+    0.0030284135778392567,
+    0.03159349154577768
+   ],
+   "p_le_0": 0.0125
+  },
+  "gate_b": {
+   "sr_diff": 0.1375041095416153,
+   "ci90": [
+    0.01006620209796616,
+    0.25960483963574044
+   ],
+   "p_le_0": 0.04
+  }
+ },
+ "mirror_prediction": {
+  "mean_hi_minus_lo": -0.016038558959191516,
+  "ci90": [
+   -0.03159349154577768,
+   -0.0030284135778392567
+  ],
+  "p_le_0": 0.9875,
+  "note": "algebraic prediction for queue item 199 on the same grid and dates"
+ },
+ "why": "the mirror holds exactly the weights H334 avoids, on the same dates, so its gate (c) series is the negation of H334's; the bootstrap distribution is the mirror image too",
+ "what_would_be_independent": [
+  "a different asset panel (H335 already ran the combo on 27 ETFs: FAIL 1 of 4, gate (c) +7.14 bp CI [-15.85, +30.98] bp, p 0.31075, gate (b) -0.0106)",
+  "future weeks (forward paper book) rather than the cached 2020-2026 grid",
+  "more OOS bars: MDE80 for this family is 0.1886 SR, above the observed d 0.1375"
+ ]
+}
