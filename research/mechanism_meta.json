@@ -1,0 +1,311 @@
+{
+ "note": "cross-class mechanism sign test over gate (c) leg spreads; magnitudes not pooled",
+ "mechanisms": {
+  "momentum tilt (short lookback)": {
+   "n_readings": 16,
+   "n_families": 15,
+   "classes": [
+    "COMMODITY",
+    "CROSS",
+    "CRYPTO",
+    "EQUITY",
+    "EQUITY6",
+    "ETF",
+    "FOREX",
+    "FUND",
+    "INTRADAY"
+   ],
+   "positive": 13,
+   "negative": 3,
+   "sign_test_p": 0.0213,
+   "class_positive": 7,
+   "class_negative": 2,
+   "class_sign_test_p": 0.1797,
+   "readings": [
+    {
+     "family": "COMMODITY:xs-momentum-12-neutral",
+     "trial": 216,
+     "h": "H216",
+     "x": 0.0012069782998828694,
+     "unit": "frac",
+     "p": 0.39575
+    },
+    {
+     "family": "COMMODITY:xs-momentum-tilt-12",
+     "trial": 222,
+     "h": "H223",
+     "x": 0.0012069782998828694,
+     "unit": "frac",
+     "p": 0.39575
+    },
+    {
+     "family": "CROSS:xs-momentum-8-neutral",
+     "trial": 234,
+     "h": "H235",
+     "x": 0.0009461628405198061,
+     "unit": "frac",
+     "p": 0.3835
+    },
+    {
+     "family": "CROSS:xs-obv-momentum-tilt-8",
+     "trial": 321,
+     "h": "H322",
+     "x": -0.0071564773953194695,
+     "unit": "frac",
+     "p": 0.94175
+    },
+    {
+     "family": "CRYPTO:xs-momentum-4-neutral",
+     "trial": 215,
+     "h": "H215",
+     "x": 0.013606258900576467,
+     "unit": "frac",
+     "p": 0.0225
+    },
+    {
+     "family": "CRYPTO:xs-momentum-tilt-4",
+     "trial": 217,
+     "h": "H218",
+     "x": 0.013606258900576467,
+     "unit": "frac",
+     "p": 0.0225
+    },
+    {
+     "family": "CRYPTO:xs-momentum-tilt-8",
+     "trial": 219,
+     "h": "H220",
+     "x": 0.010086185758989386,
+     "unit": "frac",
+     "p": 0.07475
+    },
+    {
+     "family": "CRYPTO:xs-momentum-tilt-8",
+     "trial": 243,
+     "h": "H244",
+     "x": 0.004788578786441258,
+     "unit": "frac",
+     "p": 0.13125
+    },
+    {
+     "family": "CRYPTO:xs-mom28-dd-8",
+     "trial": 285,
+     "h": "H286",
+     "x": 0.00030036286124760165,
+     "unit": "frac",
+     "p": 0.47425
+    },
+    {
+     "family": "CRYPTO:1h-momentum-tilt-4",
+     "trial": 307,
+     "h": "H308",
+     "x": 0.0014001785504457913,
+     "unit": "frac",
+     "p": 0.05275
+    },
+    {
+     "family": "EQUITY:xs-momentum-neutral-wide",
+     "trial": 227,
+     "h": "H228",
+     "x": 0.0015904682602755182,
+     "unit": "frac",
+     "p": 0.37575
+    },
+    {
+     "family": "EQUITY6:xs-momentum-tilt-6",
+     "trial": 218,
+     "h": "H219",
+     "x": 0.01783553704332007,
+     "unit": "frac",
+     "p": 0.064
+    },
+    {
+     "family": "ETF:xs-momentum-tilt-27",
+     "trial": 220,
+     "h": "H221",
+     "x": 0.001167475780150022,
+     "unit": "frac",
+     "p": 0.436
+    },
+    {
+     "family": "FOREX:xs-momentum-4",
+     "trial": 214,
+     "h": "H214",
+     "x": -0.006224081187300069,
+     "unit": "frac",
+     "p": 0.945
+    },
+    {
+     "family": "FUND:xs-momentum-tilt-20",
+     "trial": 221,
+     "h": "H222",
+     "x": 0.002698214005456821,
+     "unit": "frac",
+     "p": 0.302
+    },
+    {
+     "family": "INTRADAY:1h-xs-momentum-tilt-8",
+     "trial": 306,
+     "h": "H307",
+     "x": -0.0005754734869488604,
+     "unit": "frac",
+     "p": 0.94375
+    }
+   ]
+  },
+  "12-1 momentum": {
+   "n_readings": 12,
+   "n_families": 12,
+   "classes": [
+    "COMMODITY",
+    "CROSS",
+    "CRYPTO",
+    "EQUITY",
+    "FOREX"
+   ],
+   "positive": 9,
+   "negative": 3,
+   "sign_test_p": 0.146,
+   "class_positive": 3,
+   "class_negative": 2,
+   "class_sign_test_p": 1.0,
+   "readings": [
+    {
+     "family": "COMMODITY:xs-12-1-momentum-12",
+     "trial": 212,
+     "h": "H212",
+     "x": -0.004679395643353763,
+     "unit": "frac",
+     "p": 0.79075
+    },
+    {
+     "family": "COMMODITY:xs-12-1-dd-12",
+     "trial": 291,
+     "h": "H292",
+     "x": -0.005997463620194888,
+     "unit": "frac",
+     "p": 0.79725
+    },
+    {
+     "family": "CROSS:xs-12-1-with-trend-gate-8",
+     "trial": 256,
+     "h": "H257",
+     "x": 0.0073166800909433664,
+     "unit": "frac",
+     "p": 0.0055
+    },
+    {
+     "family": "CROSS:xs-12-1-with-spy-gate-8",
+     "trial": 257,
+     "h": "H258",
+     "x": 0.007381929923518424,
+     "unit": "frac",
+     "p": 0.0095
+    },
+    {
+     "family": "CROSS:xs-12-1-neutral-8",
+     "trial": 258,
+     "h": "H259",
+     "x": 0.005163260816552629,
+     "unit": "frac",
+     "p": 0.0245
+    },
+    {
+     "family": "CROSS:xs-12-1-with-goldencross-gate-8",
+     "trial": 272,
+     "h": "H273",
+     "x": 0.007580927686262525,
+     "unit": "frac",
+     "p": 0.0055
+    },
+    {
+     "family": "CROSS:xs-12-1-dd-8",
+     "trial": 283,
+     "h": "H284",
+     "x": 0.005163260816552629,
+     "unit": "frac",
+     "p": 0.0245
+    },
+    {
+     "family": "CROSS:xs-12-1-dd-27etf",
+     "trial": 290,
+     "h": "H291",
+     "x": 0.0045506889410893425,
+     "unit": "frac",
+     "p": 0.1985
+    },
+    {
+     "family": "CROSS:xs-12-1-top2-8",
+     "trial": 294,
+     "h": "H295",
+     "x": 0.005163260816552629,
+     "unit": "frac",
+     "p": 0.0245
+    },
+    {
+     "family": "CRYPTO:xs-momentum-12-1-tilt-8",
+     "trial": 288,
+     "h": "H289",
+     "x": 2.0116410974151556e-05,
+     "unit": "frac",
+     "p": 0.502
+    },
+    {
+     "family": "EQUITY:xs-12-1-dd-wide",
+     "trial": 296,
+     "h": "H297",
+     "x": 0.0017112367283228097,
+     "unit": "frac",
+     "p": 0.33225
+    },
+    {
+     "family": "FOREX:xs-12-1-tilt-4",
+     "trial": 293,
+     "h": "H294",
+     "x": -0.0005303145100063098,
+     "unit": "frac",
+     "p": 0.61175
+    }
+   ]
+  },
+  "correlation tilt": {
+   "n_readings": 3,
+   "n_families": 3,
+   "classes": [
+    "CROSS",
+    "CRYPTO"
+   ],
+   "positive": 2,
+   "negative": 1,
+   "sign_test_p": 1.0,
+   "class_positive": 1,
+   "class_negative": 1,
+   "class_sign_test_p": 1.0,
+   "readings": [
+    {
+     "family": "CROSS:corr-regime-gate-8",
+     "trial": 248,
+     "h": "H249",
+     "x": -3.6310947918964686e-05,
+     "unit": "frac",
+     "p": 0.5445
+    },
+    {
+     "family": "CRYPTO:xs-lowcorr-tilt-8",
+     "trial": 246,
+     "h": "H247",
+     "x": 0.01564895566170117,
+     "unit": "frac",
+     "p": 0.0085
+    },
+    {
+     "family": "CRYPTO:xs-volretcorr-tilt-8",
+     "trial": 318,
+     "h": "H319",
+     "x": 0.013077543283881282,
+     "unit": "frac",
+     "p": 0.06
+    }
+   ]
+  }
+ }
+}
