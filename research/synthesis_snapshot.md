@@ -2,7 +2,7 @@
 
 
 <!-- CURRENT_STATE_START -->
-### CURRENT STATE (generated 2026-12-28 17:07Z from the results JSONs by research/build_current_state.py)
+### CURRENT STATE (generated 2026-12-28 17:28Z from the results JSONs by research/build_current_state.py)
 
 - **245 results JSONs, highest trial number 331**; trial counter in livelab.md: 331
 - **Trials that passed all four gates: 1** - trial 217 / H218 (CRYPTO:xs-momentum-tilt-4)
@@ -678,6 +678,15 @@ one reading per class is used (+7 / -2, p 0.1797), because the same 8-proxy and 
 panels are reused under different family names. Gate (c) significance concentrates on
 those two panels: CROSS 15 of 43 readings (expected 2.15; 12 positive / 3 negative),
 CRYPTO 7 of 21 (expected 1.05; 6 / 1), EQUITY 2 of 10 (expected 0.50; 1 / 1).
+
+**The sharpest one-line reading of gate (b).** If the rules had no effect and the
+benchmark were fair, a one-sided 5% gate would flag 12.15 of 243 trials as beating their
+benchmark. **1 did** (H218) and **29 are flagged as WORSE**, so the count of positive
+readings is at the 0.01% tail of the null (P(X <= 1) = 0.0001 for X ~ Binomial(243, 0.05))
+while the negative count is 2.4x the nominal expectation. Consequence for H218: gate (b)
+is the binding gate, and H218 is simply the one trial that passed it - with a single
+b-pass in the whole record, its 4-of-4 is not independent evidence that the family
+stands out from the others; under the nominal level 12 such trials would have passed.
 
 **What this adds up to.** The four gates are not equally informative: (b) is the sieve
 and almost nothing passes it; (a) and (d) pass far more often than their nominal level
