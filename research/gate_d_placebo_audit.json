@@ -16,7 +16,16 @@
   "gate_d_passes_beating_bench": 19,
   "gate_d_passes_known": 33,
   "all_trials_beating_bench": 58,
-  "all_trials_known": 206
+  "all_trials_known": 206,
+  "two_by_two": {
+   "pass_and_beat": 19,
+   "pass_and_not": 14,
+   "fail_and_beat": 39,
+   "fail_and_not": 134,
+   "rate_when_pass": 0.576,
+   "rate_when_fail": 0.225,
+   "fisher_p_one_sided": 0.000105
+  }
  },
  "per_class": {
   "52WK": {

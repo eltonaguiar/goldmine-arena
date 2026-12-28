@@ -74,6 +74,26 @@ def main():
     over['gate_d_passes_known'] = sum(1 for r in dp if r['beats_bench'] is not None)
     over['all_trials_beating_bench'] = sum(1 for r in rows if r['beats_bench'])
     over['all_trials_known'] = sum(1 for r in rows if r['beats_bench'] is not None)
+    # 2x2: gate (d) pass vs actually beating the benchmark (exact Fisher one-sided)
+    tab = {(1, 1): 0, (1, 0): 0, (0, 1): 0, (0, 0): 0}
+    for r in rows:
+        if r['beats_bench'] is not None:
+            tab[(1 if r['pass_'] else 0, 1 if r['beats_bench'] else 0)] += 1
+
+    def fisher(a, b, c, d):
+        # one-sided p for the table [[a, b], [c, d]] (a = pass and beat)
+        n = a + b + c + d
+        row1, col1 = a + b, a + c
+        def hyp(x):
+            return math.comb(row1, x) * math.comb(n - row1, col1 - x) / math.comb(n, col1)
+        obs = hyp(a)
+        return sum(hyp(x) for x in range(max(0, col1 - (n - row1)), min(row1, col1) + 1) if hyp(x) <= obs + 1e-12)
+
+    a, b, c, d = tab[(1, 1)], tab[(1, 0)], tab[(0, 1)], tab[(0, 0)]
+    over['two_by_two'] = dict(pass_and_beat=a, pass_and_not=b, fail_and_beat=c, fail_and_not=d,
+                              rate_when_pass=round(a / (a + b), 3) if a + b else None,
+                              rate_when_fail=round(c / (c + d), 3) if c + d else None,
+                              fisher_p_one_sided=round(fisher(a, b, c, d), 6))
     per_class = {}
     for c in sorted({r['cls'] for r in rows}):
         sub = [r['pct'] for r in rows if r['cls'] == c]
