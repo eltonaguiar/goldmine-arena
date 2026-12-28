@@ -1,0 +1,100 @@
+{
+ "note": "non-trial: OOS length and MDE80 by class, earliest trial per family",
+ "classes": {
+  "CROSS": {
+   "families": 44,
+   "median_oos_bars": 2248,
+   "max_oos_bars": 2249,
+   "median_mde80": 0.466,
+   "best_mde80": 0.0581,
+   "best_family": "H255",
+   "best_family_d": 0.0303,
+   "median_abs_d_over_mde": 0.358,
+   "detectable_own_edge": 1,
+   "degenerate_tiny_both": [],
+   "bars_per_year": 252
+  },
+  "CRYPTO": {
+   "families": 20,
+   "median_oos_bars": 2407,
+   "max_oos_bars": 55769,
+   "median_mde80": 0.2682,
+   "best_mde80": 0.1389,
+   "best_family": "H218",
+   "best_family_d": 0.0988,
+   "median_abs_d_over_mde": 0.514,
+   "detectable_own_edge": 4,
+   "degenerate_tiny_both": [],
+   "bars_per_year": 252
+  },
+  "EQUITY": {
+   "families": 10,
+   "median_oos_bars": 2254,
+   "max_oos_bars": 2254,
+   "median_mde80": 0.5471,
+   "best_mde80": 0.0258,
+   "best_family": "H298",
+   "best_family_d": -0.0096,
+   "median_abs_d_over_mde": 0.448,
+   "detectable_own_edge": 1,
+   "degenerate_tiny_both": [
+    "H298"
+   ],
+   "bars_per_year": 252
+  },
+  "COMMODITY": {
+   "families": 6,
+   "median_oos_bars": 2251,
+   "max_oos_bars": 2251,
+   "median_mde80": 0.6329,
+   "best_mde80": 0.4625,
+   "best_family": "H223",
+   "best_family_d": -0.1146,
+   "median_abs_d_over_mde": 0.343,
+   "detectable_own_edge": 0,
+   "degenerate_tiny_both": [],
+   "bars_per_year": 252
+  },
+  "FOREX": {
+   "families": 4,
+   "median_oos_bars": 2328,
+   "max_oos_bars": 2328,
+   "median_mde80": 0.7414,
+   "best_mde80": 0.0023,
+   "best_family": "H293",
+   "best_family_d": 0.001,
+   "median_abs_d_over_mde": 0.436,
+   "detectable_own_edge": 0,
+   "degenerate_tiny_both": [
+    "H293"
+   ],
+   "bars_per_year": 252
+  },
+  "ETF": {
+   "families": 3,
+   "median_oos_bars": 2249,
+   "max_oos_bars": 2257,
+   "median_mde80": 0.2832,
+   "best_mde80": 0.1888,
+   "best_family": "H221",
+   "best_family_d": 0.0172,
+   "median_abs_d_over_mde": 0.082,
+   "detectable_own_edge": 0,
+   "degenerate_tiny_both": [],
+   "bars_per_year": 252
+  },
+  "INTRADAY": {
+   "families": 3,
+   "median_oos_bars": 5068,
+   "max_oos_bars": 5068,
+   "median_mde80": 1.2667,
+   "best_mde80": 0.6037,
+   "best_family": "H307",
+   "best_family_d": -0.8825,
+   "median_abs_d_over_mde": 3.618,
+   "detectable_own_edge": 3,
+   "degenerate_tiny_both": [],
+   "bars_per_year": 252
+  }
+ }
+}
