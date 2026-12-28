@@ -150,7 +150,7 @@ def main():
             if f == 'UNASSIGNED' or f in first:
                 continue
             r = trials[t]
-            if r[key_p] is not None and r[key_x] is not None:
+            if r[key_p] is not None:
                 first[f] = (t, r[key_p], r[key_x])
         n = len(first)
         # two-sided-style q: the gate is one-sided, and a big p means the effect is strong
@@ -168,7 +168,47 @@ def main():
                     min_q_survives_bonferroni=(qs[0] < thr) if qs else None, min_q_family=best_f,
                     min_q_family_p=first[best_f][1] if best_f else None)
 
-    mult = {'gate_c': multiplicity(fam_map, 'gc_p', 'gc'), 'gate_b': multiplicity(fam_map, 'gb_p', 'gb')}
+    def bh(pvals, alpha):
+        # Benjamini-Hochberg: largest k with p(k) <= k/m*alpha; report the q-values and the
+        # set that survives. One-sided p, so the direction of each survivor is reported too.
+        ps = sorted(pvals)
+        m = len(ps)
+        cut, qs = 0, [1.0] * m
+        for i in range(m - 1, -1, -1):
+            q = min(qs[i + 1] if i + 1 < m else 1.0, ps[i] * m / (i + 1))
+            qs[i] = q
+            if cut == 0 and ps[i] <= (i + 1) / m * alpha:
+                cut = i + 1
+        return dict(alpha=alpha, m=m, survivors=cut, q_at_cut=qs[cut - 1] if cut else None, sorted_p=ps)
+
+    def fdr(fam_of, key_p, two_sided=False):
+        # two_sided=False: BH on the gate's own one-sided p (it can only certify the
+        # intended direction). two_sided=True: BH on q = min(p, 1-p), an exploratory
+        # reading that can also certify the MIRROR direction (the book is worse).
+        first = {}
+        for t in sorted(trials):
+            f = fam_of(t)
+            r = trials[t]
+            if f == 'UNASSIGNED' or f in first or r[key_p] is None:
+                continue
+            p = r[key_p]
+            first[f] = (min(p, 1 - p) if two_sided else p, p)
+        ps = [v[0] for v in first.values()]
+        out = {}
+        for alpha in (0.05, 0.10):
+            r = bh(ps, alpha)
+            cut = r['sorted_p'][r['survivors'] - 1] if r['survivors'] else None
+            surv = [f for f, v in first.items() if cut is not None and v[0] <= cut]
+            r.pop('sorted_p')
+            r['positive'] = sum(1 for f in surv if first[f][1] < 0.5)
+            r['negative'] = sum(1 for f in surv if first[f][1] > 0.5)
+            r['survivors_named'] = sorted(surv)
+            out['fdr_%02d' % round(alpha * 100)] = r
+        return out
+
+    mult = {'gate_c': multiplicity(fam_map, 'gc_p', 'gc'), 'gate_b': multiplicity(fam_map, 'gb_p', 'gb'),
+            'bh_gate_c': fdr(fam_map, 'gc_p'), 'bh_gate_b': fdr(fam_map, 'gb_p'),
+            'bh_two_sided_gate_c': fdr(fam_map, 'gc_p', True), 'bh_two_sided_gate_b': fdr(fam_map, 'gb_p', True)}
     print('== multiplicity over family first readings (map convention)')
     print(json.dumps(mult, indent=1))
     json.dump(dict(note='non-trial audit over current results JSONs', multiplicity=mult, json_convention=s_json, map_convention=s_map,
