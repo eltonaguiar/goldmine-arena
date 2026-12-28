@@ -1,0 +1,12 @@
+{
+ "note": "EXPLORATORY companion to the sealed pooled spec - family assigned via family_map.json when the field is null; not the sealed reading",
+ "families": 191,
+ "mean_d": -0.2904439617097448,
+ "median_d": -0.09022123567789242,
+ "positive": 53,
+ "negative": 138,
+ "mc_flips": 200000,
+ "seed": 20261227,
+ "p_one_sided": 1.0,
+ "excluded": 43
+}
