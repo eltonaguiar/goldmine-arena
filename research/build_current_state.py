@@ -74,6 +74,21 @@ best_h = best.get('h')
 best_trial = best['trial']
 best_sr = best['book_net']['sr']
 best_cum = best['book_net'].get('cum')
+# the highest net SR is NOT the best rule: show what it was compared with, so the
+# line cannot be read as a ranking (H219's EW-6 benchmark also rose a lot)
+best_bench = None
+for _k in ('bench_ew_basket', 'bench_ew_buyhold', 'bench_spy_buyhold'):
+    _d = best.get(_k)
+    if isinstance(_d, dict) and isinstance(_d.get('sr'), (int, float)):
+        best_bench = _d['sr']
+        break
+_gb = best.get('gate_b') or {}
+if _gb.get('pass_'):
+    best_gb = 'gate (b) PASS'
+elif isinstance(_gb.get('p_le_0'), (int, float)):
+    best_gb = 'gate (b) NOT passed, p %.5f' % _gb['p_le_0']
+else:
+    best_gb = 'no gate (b) reading'
 pooled = None
 pp = 'research/pooled/pooled_evidence_results.json'
 if os.path.exists(pp):
@@ -111,7 +126,8 @@ L.append('- **Trials that passed all four gates: %d** - %s' % (len(full), ', '.j
 L.append('- **Promoted: %d** %s' % (len(promoted), ', '.join('trial %d / %s' % x for x in promoted) if promoted else '(none)'))
 L.append('- **Trials whose gate (b) CI is entirely BELOW zero (significantly worse than their benchmark): %d** across %d named families' % (len(neg_b), len(neg_fams)))
 L.append('- **Trials whose gate (b) CI is entirely ABOVE zero (significantly better): %d** - %s' % (len(pos_b), ', '.join('trial %d / %s' % (x[0], x[1]) for x in pos_b) or 'none'))
-L.append('- Highest book net Sharpe of any trial: **%s trial %d SR %.4f** (cum %+.2f%%)' % (best_h, best_trial, best_sr, 100 * (best_cum or 0)))
+L.append('- Highest book net Sharpe of any trial: **%s trial %d SR %.4f** (cum %+.2f%%; benchmark SR %s - %s, so this is a Sharpe high, not the best rule)'
+         % (best_h, best_trial, best_sr, 100 * (best_cum or 0), 'n/a' if best_bench is None else '%.4f' % best_bench, best_gb))
 if pooled:
     L.append('- Pooled evidence (sealed spec): %d families, mean book-minus-benchmark SR **%+.4f**, %d up / %d down, one-sided sign-flip p **%.5f** -> NO collective evidence' % (pooled['families'], pooled['mean_d'], pooled['pos'], pooled['neg'], pooled['p']))
 if power:

@@ -2,14 +2,14 @@
 
 
 <!-- CURRENT_STATE_START -->
-### CURRENT STATE (generated 2026-12-28 18:35Z from the results JSONs by research/build_current_state.py)
+### CURRENT STATE (generated 2026-12-28 19:54Z from the results JSONs by research/build_current_state.py)
 
 - **246 results JSONs, highest trial number 332**; trial counter in livelab.md: 332
 - **Trials that passed all four gates: 1** - trial 217 / H218 (CRYPTO:xs-momentum-tilt-4)
 - **Promoted: 0** (none)
 - **Trials whose gate (b) CI is entirely BELOW zero (significantly worse than their benchmark): 29** across 17 named families
 - **Trials whose gate (b) CI is entirely ABOVE zero (significantly better): 1** - trial 217 / H218
-- Highest book net Sharpe of any trial: **H219 trial 218 SR 1.1683** (cum +1022.55%)
+- Highest book net Sharpe of any trial: **H219 trial 218 SR 1.1683** (cum +1022.55%; benchmark SR 1.0800 - gate (b) NOT passed, p 0.17500, so this is a Sharpe high, not the best rule)
 - Pooled evidence (sealed spec): 92 families, mean book-minus-benchmark SR **-0.3894**, 29 up / 63 down, one-sided sign-flip p **1.00000** -> NO collective evidence
 - Family power (sealed spec): median MDE80 **0.4634 SR** over 92 families; 9 of 92 families could have detected their own observed edge; significant positive **1** / negative **16**
 - Mechanism catalog (gate c, forecast-content tests only): 208 trials - 30 CI above 0, 20 CI below 0 (significantly wrong-signed), 157 spanning; 42 distinct CI intervals among the significant ones
@@ -247,7 +247,7 @@ The arena's published verdicts used the old gates. Re-scored from its stored per
 | Beta-matched vs SPY | **127** pass — 308 (71%) of the old passes were market beta |
 | Family-wise correction (490 configs/class) | **0** pass — best book 1.48–1.50 vs thresholds 2.49–3.10 |
 | Independent rebuild of the best survivor (ET-Mean-0743) | 1.533 vs stored 1.535 → stored series trustworthy |
-| 8 open paper books (live.json 2026-12-28 17:13:40: opened 10, open 8, closed 2; realized $53.51) | all run rules from families with zero family-wise survivors (L08 TLT mean-rev entered 2026-12-22 05:13:42Z at 79.98); +$25.16 unrealized is beta, not evidence |
+| 8 open paper books (live.json 2026-12-28 19:13:41: opened 10, open 8, closed 2; realized $53.51) | all run rules from families with zero family-wise survivors (L08 TLT mean-rev entered 2026-12-22 05:13:42Z at 79.98); +$29.53 unrealized is beta, not evidence |
 
 The arena question is settled: after beta-matching AND multiplicity correction, nothing beats holding SPY. The published "0 of 8 families" verdict was right.
 
