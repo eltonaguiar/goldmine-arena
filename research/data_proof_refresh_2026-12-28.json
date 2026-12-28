@@ -1,0 +1,566 @@
+{
+ "backup": "data_proof_bak/20261228T2251Z",
+ "generated_by": "proof refresh verification, non-trial",
+ "files": {
+  "AAPL": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6299,
+   "new_bars": 6299,
+   "common": 6299,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "ADA-USD": {
+   "old_end": "2026-12-27",
+   "new_end": "2026-12-27",
+   "old_bars": 3336,
+   "new_bars": 3336,
+   "common": 3336,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "AMZN": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6299,
+   "new_bars": 6299,
+   "common": 6299,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "AUDUSD_X": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 5362,
+   "new_bars": 5362,
+   "common": 5362,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "BCH-USD": {
+   "old_end": "2026-12-27",
+   "new_end": "2026-12-27",
+   "old_bars": 3335,
+   "new_bars": 3335,
+   "common": 3335,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "BTC-USD": {
+   "old_end": "2026-12-27",
+   "new_end": "2026-12-27",
+   "old_bars": 4485,
+   "new_bars": 4485,
+   "common": 4485,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "CL_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6289,
+   "new_bars": 6289,
+   "common": 6289,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "DBC": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 5255,
+   "new_bars": 5255,
+   "common": 5255,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "DOGE-USD": {
+   "old_end": "2026-12-27",
+   "new_end": "2026-12-27",
+   "old_bars": 3335,
+   "new_bars": 3335,
+   "common": 3335,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "EEM": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 5955,
+   "new_bars": 5965,
+   "common": 5955,
+   "ratio_min": 0.9861487686356167,
+   "ratio_max": 0.9861502884646507,
+   "n_level_changes": 0
+  },
+  "EFA": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9938369468971667,
+   "ratio_max": 0.9938386081512085,
+   "n_level_changes": 0
+  },
+  "ETH-USD": {
+   "old_end": "2026-12-27",
+   "new_end": "2026-12-27",
+   "old_bars": 3336,
+   "new_bars": 3336,
+   "common": 3336,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "EURUSD_X": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 5985,
+   "new_bars": 5985,
+   "common": 5985,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "EWJ": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9959581275348065,
+   "ratio_max": 0.9959594566808447,
+   "n_level_changes": 0
+  },
+  "GBPUSD_X": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 5998,
+   "new_bars": 5998,
+   "common": 5998,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "GC_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6286,
+   "new_bars": 6286,
+   "common": 6286,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "GLD": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 5560,
+   "new_bars": 5560,
+   "common": 5560,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "HG_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6289,
+   "new_bars": 6289,
+   "common": 6289,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "HO_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6290,
+   "new_bars": 6290,
+   "common": 6290,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "HYG": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 4951,
+   "new_bars": 4961,
+   "common": 4951,
+   "ratio_min": 0.9944777179202946,
+   "ratio_max": 0.9944809092823446,
+   "n_level_changes": 0
+  },
+  "IEF": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6133,
+   "new_bars": 6143,
+   "common": 6133,
+   "ratio_min": 0.9963346737879106,
+   "ratio_max": 0.9963387292746161,
+   "n_level_changes": 0
+  },
+  "IWM": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9959591810563346,
+   "ratio_max": 0.9959616413747875,
+   "n_level_changes": 0
+  },
+  "JPM": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6299,
+   "new_bars": 6299,
+   "common": 6299,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "LE_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6272,
+   "new_bars": 6272,
+   "common": 6272,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "LQD": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6133,
+   "new_bars": 6143,
+   "common": 6133,
+   "ratio_min": 0.9955418439010211,
+   "ratio_max": 0.9955455868620853,
+   "n_level_changes": 0
+  },
+  "LTC-USD": {
+   "old_end": "2026-12-27",
+   "new_end": "2026-12-27",
+   "old_bars": 4484,
+   "new_bars": 4484,
+   "common": 4484,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "MSFT": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6299,
+   "new_bars": 6299,
+   "common": 6299,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "NG_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6291,
+   "new_bars": 6291,
+   "common": 6291,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "NVDA": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6299,
+   "new_bars": 6299,
+   "common": 6299,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "PL_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 5603,
+   "new_bars": 5603,
+   "common": 5603,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "QQQ": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9982565328884911,
+   "ratio_max": 0.9982591624459621,
+   "n_level_changes": 0
+  },
+  "RB_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6292,
+   "new_bars": 6292,
+   "common": 6292,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "SHY": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6133,
+   "new_bars": 6143,
+   "common": 6133,
+   "ratio_min": 0.9967287929239114,
+   "ratio_max": 0.9967325957143628,
+   "n_level_changes": 0
+  },
+  "SI_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6286,
+   "new_bars": 6286,
+   "common": 6286,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "SLV": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 5198,
+   "new_bars": 5198,
+   "common": 5198,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "SOL-USD": {
+   "old_end": "2026-12-27",
+   "new_end": "2026-12-27",
+   "old_bars": 2453,
+   "new_bars": 2453,
+   "common": 2453,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "SPY": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.996749264424089,
+   "ratio_max": 0.996751429500667,
+   "n_level_changes": 0
+  },
+  "TIP": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 5800,
+   "new_bars": 5800,
+   "common": 5800,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "TLT": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6133,
+   "new_bars": 6143,
+   "common": 6133,
+   "ratio_min": 0.9959522050433156,
+   "ratio_max": 0.9959568245848099,
+   "n_level_changes": 0
+  },
+  "USDJPY_X": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6499,
+   "new_bars": 6499,
+   "common": 6499,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "USO": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 5211,
+   "new_bars": 5211,
+   "common": 5211,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "VNQ": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 5587,
+   "new_bars": 5597,
+   "common": 5587,
+   "ratio_min": 0.991714243921341,
+   "ratio_max": 0.9917164390658755,
+   "n_level_changes": 0
+  },
+  "XLB": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.99180863543529,
+   "ratio_max": 0.9918107983463634,
+   "n_level_changes": 0
+  },
+  "XLE": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.993370993222727,
+   "ratio_max": 0.9933732431119896,
+   "n_level_changes": 0
+  },
+  "XLF": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9961196984461117,
+   "ratio_max": 0.9961219956787154,
+   "n_level_changes": 0
+  },
+  "XLI": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9967154140000586,
+   "ratio_max": 0.9967176188495086,
+   "n_level_changes": 0
+  },
+  "XLK": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9984774637010962,
+   "ratio_max": 0.9984797241606006,
+   "n_level_changes": 0
+  },
+  "XLP": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9900033603009122,
+   "ratio_max": 0.9900055868198169,
+   "n_level_changes": 0
+  },
+  "XLU": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9918537267448749,
+   "ratio_max": 0.9918558786846433,
+   "n_level_changes": 0
+  },
+  "XLV": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9959886142628415,
+   "ratio_max": 0.9959907517224613,
+   "n_level_changes": 0
+  },
+  "XLY": {
+   "old_end": "2026-12-11",
+   "new_end": "2026-12-28",
+   "old_bars": 6290,
+   "new_bars": 6288,
+   "common": 6278,
+   "ratio_min": 0.9976873113960002,
+   "ratio_max": 0.9976895706913931,
+   "n_level_changes": 0
+  },
+  "XOM": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6299,
+   "new_bars": 6299,
+   "common": 6299,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "XRP-USD": {
+   "old_end": "2026-12-27",
+   "new_end": "2026-12-27",
+   "old_bars": 3335,
+   "new_bars": 3335,
+   "common": 3335,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "ZC_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6297,
+   "new_bars": 6297,
+   "common": 6297,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "ZS_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6299,
+   "new_bars": 6299,
+   "common": 6299,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  },
+  "ZW_F": {
+   "old_end": "2026-12-24",
+   "new_end": "2026-12-24",
+   "old_bars": 6297,
+   "new_bars": 6297,
+   "common": 6297,
+   "ratio_min": 1.0,
+   "ratio_max": 1.0,
+   "n_level_changes": 0
+  }
+ }
+}
