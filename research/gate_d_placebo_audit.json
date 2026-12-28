@@ -1,0 +1,350 @@
+{
+ "note": "non-trial audit of the existing gate (d) placebo percentiles",
+ "overall": {
+  "n": 206,
+  "mean_pct": 61.27,
+  "median_pct": 67.4,
+  "above_95": 33,
+  "expected_above_95": 10.3,
+  "below_05": 9,
+  "expected_below_05": 10.3,
+  "ks_D": 0.1963,
+  "ks_p": 0.0,
+  "binom_p_above_95": 0.0,
+  "pass_": 33,
+  "gate_d_passes": 33,
+  "gate_d_passes_beating_bench": 19,
+  "gate_d_passes_known": 33,
+  "all_trials_beating_bench": 58,
+  "all_trials_known": 206
+ },
+ "per_class": {
+  "52WK": {
+   "n": 1,
+   "mean_pct": 97.2,
+   "above_95": 1
+  },
+  "BOND": {
+   "n": 1,
+   "mean_pct": 47.0,
+   "above_95": 0
+  },
+  "BREADTH": {
+   "n": 1,
+   "mean_pct": 62.6,
+   "above_95": 0
+  },
+  "BREAKEVEN": {
+   "n": 1,
+   "mean_pct": 92.0,
+   "above_95": 0
+  },
+  "COMMODITIES": {
+   "n": 1,
+   "mean_pct": 45.4,
+   "above_95": 0
+  },
+  "COMMODITY": {
+   "n": 6,
+   "mean_pct": 50.33,
+   "above_95": 0
+  },
+  "CREDIT": {
+   "n": 1,
+   "mean_pct": 78.2,
+   "above_95": 0
+  },
+  "CROSS": {
+   "n": 62,
+   "mean_pct": 61.69,
+   "above_95": 8
+  },
+  "CRUDE": {
+   "n": 1,
+   "mean_pct": 57.2,
+   "above_95": 0
+  },
+  "CRYPTO": {
+   "n": 38,
+   "mean_pct": 69.19,
+   "above_95": 15
+  },
+  "DEVELOPED": {
+   "n": 2,
+   "mean_pct": 54.7,
+   "above_95": 0
+  },
+  "DUAL": {
+   "n": 1,
+   "mean_pct": 75.2,
+   "above_95": 0
+  },
+  "DURATION": {
+   "n": 1,
+   "mean_pct": 52.4,
+   "above_95": 0
+  },
+  "EM": {
+   "n": 1,
+   "mean_pct": 78.2,
+   "above_95": 0
+  },
+  "ENERGY": {
+   "n": 1,
+   "mean_pct": 30.6,
+   "above_95": 0
+  },
+  "EQUITY": {
+   "n": 23,
+   "mean_pct": 54.19,
+   "above_95": 4
+  },
+  "EQUITY6": {
+   "n": 6,
+   "mean_pct": 80.53,
+   "above_95": 1
+  },
+  "ETF": {
+   "n": 3,
+   "mean_pct": 71.0,
+   "above_95": 0
+  },
+  "FOREX": {
+   "n": 4,
+   "mean_pct": 37.65,
+   "above_95": 0
+  },
+  "FUND": {
+   "n": 1,
+   "mean_pct": 96.2,
+   "above_95": 1
+  },
+  "GOLD": {
+   "n": 6,
+   "mean_pct": 57.03,
+   "above_95": 1
+  },
+  "HEALTHCARE": {
+   "n": 1,
+   "mean_pct": 82.4,
+   "above_95": 0
+  },
+  "HYCREDIT": {
+   "n": 1,
+   "mean_pct": 51.2,
+   "above_95": 0
+  },
+  "IGCREDIT": {
+   "n": 1,
+   "mean_pct": 84.0,
+   "above_95": 0
+  },
+  "INTRADAY": {
+   "n": 3,
+   "mean_pct": 46.27,
+   "above_95": 0
+  },
+  "JAPAN": {
+   "n": 1,
+   "mean_pct": 38.4,
+   "above_95": 0
+  },
+  "LOWCORR": {
+   "n": 1,
+   "mean_pct": 30.4,
+   "above_95": 0
+  },
+  "MATERIALS": {
+   "n": 1,
+   "mean_pct": 20.0,
+   "above_95": 0
+  },
+  "MIDTREASURY": {
+   "n": 1,
+   "mean_pct": 85.2,
+   "above_95": 0
+  },
+  "NASDAQ": {
+   "n": 1,
+   "mean_pct": 80.8,
+   "above_95": 0
+  },
+  "REIT": {
+   "n": 2,
+   "mean_pct": 52.0,
+   "above_95": 0
+  },
+  "SECTOR": {
+   "n": 1,
+   "mean_pct": 52.2,
+   "above_95": 0
+  },
+  "SHORTTREASURY": {
+   "n": 1,
+   "mean_pct": 71.4,
+   "above_95": 0
+  },
+  "SILVER": {
+   "n": 1,
+   "mean_pct": 67.4,
+   "above_95": 0
+  },
+  "SMALL": {
+   "n": 1,
+   "mean_pct": 70.6,
+   "above_95": 0
+  },
+  "SPY": {
+   "n": 6,
+   "mean_pct": 59.27,
+   "above_95": 1
+  },
+  "TECH": {
+   "n": 1,
+   "mean_pct": 58.0,
+   "above_95": 0
+  },
+  "TIPS": {
+   "n": 1,
+   "mean_pct": 62.6,
+   "above_95": 0
+  },
+  "TREASURY": {
+   "n": 1,
+   "mean_pct": 95.2,
+   "above_95": 1
+  },
+  "UTILITIES": {
+   "n": 1,
+   "mean_pct": 7.4,
+   "above_95": 0
+  },
+  "VIX": {
+   "n": 1,
+   "mean_pct": 91.8,
+   "above_95": 0
+  },
+  "VOL": {
+   "n": 2,
+   "mean_pct": 56.1,
+   "above_95": 0
+  },
+  "XLB": {
+   "n": 1,
+   "mean_pct": 57.0,
+   "above_95": 0
+  },
+  "XLE": {
+   "n": 2,
+   "mean_pct": 51.0,
+   "above_95": 0
+  },
+  "XLF": {
+   "n": 2,
+   "mean_pct": 76.8,
+   "above_95": 0
+  },
+  "XLI": {
+   "n": 1,
+   "mean_pct": 62.6,
+   "above_95": 0
+  },
+  "XLK": {
+   "n": 2,
+   "mean_pct": 47.5,
+   "above_95": 0
+  },
+  "XLP": {
+   "n": 2,
+   "mean_pct": 36.4,
+   "above_95": 0
+  },
+  "XLU": {
+   "n": 1,
+   "mean_pct": 16.0,
+   "above_95": 0
+  },
+  "XLV": {
+   "n": 2,
+   "mean_pct": 49.8,
+   "above_95": 0
+  },
+  "XLY": {
+   "n": 1,
+   "mean_pct": 91.2,
+   "above_95": 0
+  }
+ },
+ "top": [
+  {
+   "trial": 127,
+   "h": "H127",
+   "cls": "CRYPTO",
+   "pct": 100.0,
+   "pass_": true
+  },
+  {
+   "trial": 314,
+   "h": "H315",
+   "cls": "CRYPTO",
+   "pct": 100.0,
+   "pass_": true
+  },
+  {
+   "trial": 121,
+   "h": "H121",
+   "cls": "CRYPTO",
+   "pct": 100.0,
+   "pass_": true
+  },
+  {
+   "trial": 128,
+   "h": "H128",
+   "cls": "CRYPTO",
+   "pct": 100.0,
+   "pass_": true
+  },
+  {
+   "trial": 249,
+   "h": "H250",
+   "cls": "CROSS",
+   "pct": 100.0,
+   "pass_": true
+  },
+  {
+   "trial": 126,
+   "h": "H126",
+   "cls": "CRYPTO",
+   "pct": 100.0,
+   "pass_": true
+  },
+  {
+   "trial": 309,
+   "h": "H310",
+   "cls": "CRYPTO",
+   "pct": 100.0,
+   "pass_": true
+  },
+  {
+   "trial": 310,
+   "h": "H311",
+   "cls": "CRYPTO",
+   "pct": 100.0,
+   "pass_": true
+  },
+  {
+   "trial": 239,
+   "h": "H240",
+   "cls": "CROSS",
+   "pct": 100.0,
+   "pass_": true
+  },
+  {
+   "trial": 124,
+   "h": "H124",
+   "cls": "CRYPTO",
+   "pct": 100.0,
+   "pass_": true
+  }
+ ]
+}
