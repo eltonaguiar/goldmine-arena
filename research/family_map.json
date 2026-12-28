@@ -1,0 +1,2232 @@
+{
+ "generated_utc": "2026-12-28T14:54:42Z",
+ "families": {
+  "H124": {
+   "family": "CRYPTO:open-interest-positioning",
+   "source": "livelab heading",
+   "trial": 124
+  },
+  "H125": {
+   "family": "CRYPTO:futures-taker-imbalance",
+   "source": "livelab heading",
+   "trial": 125
+  },
+  "H126": {
+   "family": "CRYPTO:futures-account-ls-ratio",
+   "source": "livelab heading",
+   "trial": 126
+  },
+  "H127": {
+   "family": "CRYPTO:futures-top-trader-positioning",
+   "source": "livelab heading",
+   "trial": 127
+  },
+  "H128": {
+   "family": "CRYPTO:volume-surge-1h",
+   "source": "livelab heading",
+   "trial": 128
+  },
+  "H129": {
+   "family": "BOND:curve-steepener-rotation",
+   "source": "livelab heading",
+   "trial": 129
+  },
+  "H130": {
+   "family": "CROSS:risk-parity-invvol",
+   "source": "livelab heading",
+   "trial": 130
+  },
+  "H131": {
+   "family": "CROSS:tactical-asset-allocation-sma",
+   "source": "livelab heading",
+   "trial": 131
+  },
+  "H132": {
+   "family": "CROSS:xs-momentum-4asset",
+   "source": "livelab heading",
+   "trial": 132
+  },
+  "H133": {
+   "family": "EQUITY:sector-12-1-momentum-longonly",
+   "source": "livelab heading",
+   "trial": 133
+  },
+  "H134": {
+   "family": "CROSS:credit-rotation-hyg-lqd",
+   "source": "livelab heading",
+   "trial": 134
+  },
+  "H135": {
+   "family": "CROSS:gold-bond-rotation-gld-tlt",
+   "source": "livelab heading",
+   "trial": 135
+  },
+  "H136": {
+   "family": "CROSS:gold-oil-rotation-gld-uso",
+   "source": "livelab heading",
+   "trial": 136
+  },
+  "H137": {
+   "family": "CROSS:top1-momentum-spy-gld-tlt",
+   "source": "livelab heading",
+   "trial": 137
+  },
+  "H138": {
+   "family": "CROSS:vol-managed-60-40",
+   "source": "livelab heading",
+   "trial": 138
+  },
+  "H139": {
+   "family": "CROSS:invvol-6etf",
+   "source": "livelab heading",
+   "trial": 139
+  },
+  "H140": {
+   "family": "CROSS:gold-silver-rotation-gld-slv",
+   "source": "livelab heading",
+   "trial": 140
+  },
+  "H141": {
+   "family": "CROSS:reit-bond-rotation-vnq-ief",
+   "source": "livelab heading",
+   "trial": 141
+  },
+  "H142": {
+   "family": "CROSS:duration-credit-rotation-tlt-hyg",
+   "source": "livelab heading",
+   "trial": 142
+  },
+  "H143": {
+   "family": "CROSS:breakeven-rotation-tip-ief",
+   "source": "livelab heading",
+   "trial": 143
+  },
+  "H144": {
+   "family": "CROSS:tsmom-12m-4asset",
+   "source": "livelab heading",
+   "trial": 144
+  },
+  "H145": {
+   "family": "CROSS:52wk-high-proximity-spy",
+   "source": "livelab heading",
+   "trial": 145
+  },
+  "H146": {
+   "family": "CROSS:dual-momentum-spy-ief",
+   "source": "livelab heading",
+   "trial": 146
+  },
+  "H147": {
+   "family": "CROSS:reit-utility-rotation-vnq-xlu",
+   "source": "livelab heading",
+   "trial": 147
+  },
+  "H148": {
+   "family": "EQUITY:sector-max-effect-9etf",
+   "source": "livelab heading",
+   "trial": 148
+  },
+  "H149": {
+   "family": "EQUITY:sector-lowvol-longonly",
+   "source": "livelab heading",
+   "trial": 149
+  },
+  "H150": {
+   "family": "CROSS:vix-term-inversion-tlt",
+   "source": "livelab heading",
+   "trial": 150
+  },
+  "H151": {
+   "family": "CROSS:gold-tips-rotation-gld-tip",
+   "source": "livelab heading",
+   "trial": 151
+  },
+  "H152": {
+   "family": "CRYPTO:btc-eth-rotation",
+   "source": "livelab heading",
+   "trial": 152
+  },
+  "H153": {
+   "family": "CROSS:developed-emerging-rotation-efa-eem",
+   "source": "livelab heading",
+   "trial": 153
+  },
+  "H154": {
+   "family": "COMMODITY:gold-copper-rotation-gc-hg",
+   "source": "livelab heading",
+   "trial": 154
+  },
+  "H155": {
+   "family": "EQUITY:tech-staples-rotation-xlk-xlp",
+   "source": "livelab heading",
+   "trial": 155
+  },
+  "H156": {
+   "family": "EQUITY:healthcare-financials-rotation-xlv-xlf",
+   "source": "livelab heading",
+   "trial": 156
+  },
+  "H157": {
+   "family": "EQUITY:sector-short-reversal-9etf",
+   "source": "livelab heading",
+   "trial": 157
+  },
+  "H158": {
+   "family": "EQUITY:energy-utilities-rotation-xle-xlu",
+   "source": "livelab heading",
+   "trial": 158
+  },
+  "H159": {
+   "family": "EQUITY:materials-industrials-rotation-xlb-xli",
+   "source": "livelab heading",
+   "trial": 159
+  },
+  "H160": {
+   "family": "CROSS:small-large-rotation-iwm-spy",
+   "source": "livelab heading",
+   "trial": 160
+  },
+  "H161": {
+   "family": "CROSS:nasdaq-sp500-rotation-qqq-spy",
+   "source": "livelab heading",
+   "trial": 161
+  },
+  "H162": {
+   "family": "CROSS:japan-us-rotation-ewj-spy",
+   "source": "livelab heading",
+   "trial": 162
+  },
+  "H163": {
+   "family": "CROSS:commodities-us-rotation-dbc-spy",
+   "source": "livelab heading",
+   "trial": 163
+  },
+  "H164": {
+   "family": "CROSS:gold-us-rotation-gld-spy",
+   "source": "livelab heading",
+   "trial": 164
+  },
+  "H165": {
+   "family": "CROSS:treasury-us-rotation-tlt-spy",
+   "source": "livelab heading",
+   "trial": 165
+  },
+  "H166": {
+   "family": "CROSS:lowcorr-pair-6asset",
+   "source": "livelab heading",
+   "trial": 166
+  },
+  "H167": {
+   "family": "CROSS:igcredit-us-rotation-lqd-spy",
+   "source": "livelab heading",
+   "trial": 167
+  },
+  "H168": {
+   "family": "CROSS:hycredit-us-rotation-hyg-spy",
+   "source": "livelab heading",
+   "trial": 168
+  },
+  "H169": {
+   "family": "CROSS:developed-exus-rotation-efa-spy",
+   "source": "livelab heading",
+   "trial": 169
+  },
+  "H170": {
+   "family": "CROSS:em-us-rotation-eem-spy",
+   "source": "livelab heading",
+   "trial": 170
+  },
+  "H171": {
+   "family": "CROSS:silver-us-rotation-slv-spy",
+   "source": "livelab heading",
+   "trial": 171
+  },
+  "H172": {
+   "family": "CROSS:crude-us-rotation-uso-spy",
+   "source": "livelab heading",
+   "trial": 172
+  },
+  "H173": {
+   "family": "CROSS:tips-us-rotation-tip-spy",
+   "source": "livelab heading",
+   "trial": 173
+  },
+  "H174": {
+   "family": "CROSS:shorttreasury-us-rotation-shy-spy",
+   "source": "livelab heading",
+   "trial": 174
+  },
+  "H175": {
+   "family": "CROSS:midtreasury-us-rotation-ief-spy",
+   "source": "livelab heading",
+   "trial": 175
+  },
+  "H176": {
+   "family": "CROSS:us-treasury-rotation-spy-tlt",
+   "source": "livelab heading",
+   "trial": 176
+  },
+  "H177": {
+   "family": "CROSS:spy-reit-us-rotation",
+   "source": "livelab heading",
+   "trial": 177
+  },
+  "H178": {
+   "family": "CROSS:tech-us-rotation-xlk-spy",
+   "source": "livelab heading",
+   "trial": 178
+  },
+  "H179": {
+   "family": "CROSS:financials-us-rotation-xlf-spy",
+   "source": "livelab heading",
+   "trial": 179
+  },
+  "H180": {
+   "family": "CROSS:healthcare-us-rotation-xlv-spy",
+   "source": "livelab heading",
+   "trial": 180
+  },
+  "H181": {
+   "family": "CROSS:energy-us-rotation-xle-spy",
+   "source": "livelab heading",
+   "trial": 181
+  },
+  "H182": {
+   "family": "CROSS:staples-us-rotation-xlp-spy",
+   "source": "livelab heading",
+   "trial": 182
+  },
+  "H183": {
+   "family": "CROSS:discretionary-us-rotation-xly-spy",
+   "source": "livelab heading",
+   "trial": 183
+  },
+  "H184": {
+   "family": "CROSS:utilities-us-rotation-xlu-spy",
+   "source": "livelab heading",
+   "trial": 184
+  },
+  "H185": {
+   "family": "CROSS:sector-cash-rotation-xlk",
+   "source": "livelab heading",
+   "trial": 185
+  },
+  "H186": {
+   "family": "CROSS:sector-cash-rotation-xlf",
+   "source": "livelab heading",
+   "trial": 186
+  },
+  "H187": {
+   "family": "CROSS:sector-cash-rotation-xlb",
+   "source": "livelab heading",
+   "trial": 187
+  },
+  "H188": {
+   "family": "CROSS:sector-cash-rotation-xlv",
+   "source": "livelab heading",
+   "trial": 188
+  },
+  "H189": {
+   "family": "CROSS:sector-cash-rotation-xle",
+   "source": "livelab heading",
+   "trial": 189
+  },
+  "H190": {
+   "family": "CROSS:sector-cash-rotation-xlu",
+   "source": "livelab heading",
+   "trial": 190
+  },
+  "H191": {
+   "family": "CROSS:sector-cash-rotation-xlp",
+   "source": "livelab heading",
+   "trial": 191
+  },
+  "H192": {
+   "family": "CROSS:sector-cash-rotation-xli",
+   "source": "livelab heading",
+   "trial": 192
+  },
+  "H193": {
+   "family": "CROSS:minvar-spy-tlt",
+   "source": "livelab heading",
+   "trial": 193
+  },
+  "H194": {
+   "family": "CROSS:pair-zscore-spy-tlt",
+   "source": "livelab heading",
+   "trial": 194
+  },
+  "H195": {
+   "family": "CROSS:breadth-sma50-spy-tlt",
+   "source": "livelab heading",
+   "trial": 195
+  },
+  "H196": {
+   "family": "CROSS:dd252-spy-tlt",
+   "source": "livelab heading",
+   "trial": 196
+  },
+  "H197": {
+   "family": "CROSS:corrsign-spy-tlt",
+   "source": "livelab heading",
+   "trial": 197
+  },
+  "H198": {
+   "family": "CROSS:dispersion-spy-tlt",
+   "source": "livelab heading",
+   "trial": 198
+  },
+  "H203": {
+   "family": "EQUITY:xs-12-1-momentum-wide",
+   "source": "livelab heading",
+   "trial": 203
+  },
+  "H204": {
+   "family": "CROSS:sma200-exposure-matched",
+   "source": "results JSON",
+   "trial": 204
+  },
+  "H206": {
+   "family": "CROSS:sector-longshort",
+   "source": "results JSON",
+   "trial": 206
+  },
+  "H207": {
+   "family": "TIME:volmanaged-spy",
+   "source": "livelab heading",
+   "trial": 207
+  },
+  "H208": {
+   "family": "CROSS:minvar-spy-tlt-gld",
+   "source": "results JSON",
+   "trial": 208
+  },
+  "H209": {
+   "family": "CROSS:tsmom-longshort-4asset",
+   "source": "results JSON",
+   "trial": 209
+  },
+  "H210": {
+   "family": "EQUITY:xs-1m-reversal-wide",
+   "source": "results JSON",
+   "trial": 210
+  },
+  "H211": {
+   "family": "EQUITY:xs-invvol-wide",
+   "source": "results JSON",
+   "trial": 211
+  },
+  "H212": {
+   "family": "COMMODITY:xs-12-1-momentum-12",
+   "source": "results JSON",
+   "trial": 212
+  },
+  "H213": {
+   "family": "EQUITY:xs-bab-wide",
+   "source": "livelab heading",
+   "trial": 213
+  },
+  "H214": {
+   "family": "FOREX:xs-momentum-4",
+   "source": "results JSON",
+   "trial": 214
+  },
+  "H215": {
+   "family": "CRYPTO:xs-momentum-4-neutral",
+   "source": "results JSON",
+   "trial": 215
+  },
+  "H216": {
+   "family": "COMMODITY:xs-momentum-12-neutral",
+   "source": "results JSON",
+   "trial": 216
+  },
+  "H218": {
+   "family": "CRYPTO:xs-momentum-tilt-4",
+   "source": "results JSON",
+   "trial": 217
+  },
+  "H219": {
+   "family": "EQUITY6:xs-momentum-tilt-6",
+   "source": "results JSON",
+   "trial": 218
+  },
+  "H220": {
+   "family": "CRYPTO:xs-momentum-tilt-8",
+   "source": "results JSON",
+   "trial": 219
+  },
+  "H221": {
+   "family": "ETF:xs-momentum-tilt-27",
+   "source": "results JSON",
+   "trial": 220
+  },
+  "H222": {
+   "family": "FUND:xs-momentum-tilt-20",
+   "source": "results JSON",
+   "trial": 221
+  },
+  "H223": {
+   "family": "COMMODITY:xs-momentum-tilt-12",
+   "source": "results JSON",
+   "trial": 222
+  },
+  "H224": {
+   "family": "EQUITY:xs-residual-momentum-wide",
+   "source": "results JSON",
+   "trial": 223
+  },
+  "H225": {
+   "family": "EQUITY:xs-momentum-tilt-wide",
+   "source": "livelab heading",
+   "trial": 224
+  },
+  "H226": {
+   "family": "EQUITY:xs-minvar-wide",
+   "source": "livelab heading",
+   "trial": 225
+  },
+  "H227": {
+   "family": "EQUITY:xs-lowbeta-tilt-wide",
+   "source": "livelab heading",
+   "trial": 226
+  },
+  "H228": {
+   "family": "EQUITY:xs-momentum-neutral-wide",
+   "source": "results JSON",
+   "trial": 227
+  },
+  "H229": {
+   "family": "EQUITY:ts-momentum-cash-gate-wide",
+   "source": "results JSON",
+   "trial": 228
+  },
+  "H230": {
+   "family": "EQUITY:xs-reversal-neutral-wide",
+   "source": "results JSON",
+   "trial": 229
+  },
+  "H231": {
+   "family": "EQUITY:xs-invvol-tilt-wide",
+   "source": "livelab heading",
+   "trial": 230
+  },
+  "H232": {
+   "family": "EQUITY:xs-momentum-tilt-63-wide",
+   "source": "livelab heading",
+   "trial": 231
+  },
+  "H233": {
+   "family": "EQUITY:tom-wide",
+   "source": "livelab heading",
+   "trial": 232
+  },
+  "H234": {
+   "family": "EQUITY:xs-illiquidity-tilt-wide",
+   "source": "livelab heading",
+   "trial": 233
+  },
+  "H235": {
+   "family": "CROSS:xs-momentum-8-neutral",
+   "source": "results JSON",
+   "trial": 234
+  },
+  "H236": {
+   "family": "CROSS:xs-skew-tilt-8",
+   "source": "livelab heading",
+   "trial": 235
+  },
+  "H237": {
+   "family": "CROSS:xs-kurt-tilt-8",
+   "source": "livelab heading",
+   "trial": 236
+  },
+  "H238": {
+   "family": "CROSS:xs-semidev-tilt-8",
+   "source": "livelab heading",
+   "trial": 237
+  },
+  "H239": {
+   "family": "CROSS:xs-meanret-tilt-8",
+   "source": "livelab heading",
+   "trial": 238
+  },
+  "H240": {
+   "family": "CROSS:ts-momentum-cash-gate-8",
+   "source": "results JSON",
+   "trial": 239
+  },
+  "H241": {
+   "family": "CROSS:dd-state-gate-8",
+   "source": "results JSON",
+   "trial": 240
+  },
+  "H242": {
+   "family": "CROSS:vol-regime-gate-8",
+   "source": "results JSON",
+   "trial": 241
+  },
+  "H243": {
+   "family": "CROSS:vix-term-gate-8",
+   "source": "results JSON",
+   "trial": 242
+  },
+  "H244": {
+   "family": "CRYPTO:xs-momentum-tilt-8",
+   "source": "results JSON",
+   "trial": 243
+  },
+  "H245": {
+   "family": "CROSS:xshigh-prox-tilt-8",
+   "source": "results JSON",
+   "trial": 244
+  },
+  "H246": {
+   "family": "CRYPTO:xs-lowvol-tilt-8",
+   "source": "results JSON",
+   "trial": 245
+  },
+  "H247": {
+   "family": "CRYPTO:xs-lowcorr-tilt-8",
+   "source": "results JSON",
+   "trial": 246
+  },
+  "H248": {
+   "family": "CROSS:defensive-rotation-8",
+   "source": "results JSON",
+   "trial": 247
+  },
+  "H249": {
+   "family": "CROSS:corr-regime-gate-8",
+   "source": "results JSON",
+   "trial": 248
+  },
+  "H250": {
+   "family": "CROSS:gold-ratio-gate-8",
+   "source": "results JSON",
+   "trial": 249
+  },
+  "H251": {
+   "family": "CROSS:credit-ratio-gate-8",
+   "source": "results JSON",
+   "trial": 250
+  },
+  "H252": {
+   "family": "CROSS:xs-momentum-12-1-tilt-8",
+   "source": "livelab heading",
+   "trial": 251
+  },
+  "H253": {
+   "family": "CROSS:gold-spy-trend-spread",
+   "source": "results JSON",
+   "trial": 252
+  },
+  "H254": {
+   "family": "CROSS:minvar-3-asset",
+   "source": "results JSON",
+   "trial": 253
+  },
+  "H255": {
+   "family": "CROSS:6040-band-rebalance",
+   "source": "results JSON",
+   "trial": 254
+  },
+  "H256": {
+   "family": "CROSS:maxsharpe-2-asset",
+   "source": "results JSON",
+   "trial": 255
+  },
+  "H257": {
+   "family": "CROSS:xs-12-1-with-trend-gate-8",
+   "source": "results JSON",
+   "trial": 256
+  },
+  "H258": {
+   "family": "CROSS:xs-12-1-with-spy-gate-8",
+   "source": "results JSON",
+   "trial": 257
+  },
+  "H259": {
+   "family": "CROSS:xs-12-1-neutral-8",
+   "source": "results JSON",
+   "trial": 258
+  },
+  "H260": {
+   "family": "CROSS:voltarget-ew8",
+   "source": "results JSON",
+   "trial": 259
+  },
+  "H261": {
+   "family": "CROSS:xs-max-tilt-8",
+   "source": "livelab heading",
+   "trial": 260
+  },
+  "H262": {
+   "family": "CROSS:dual-momentum-top2-8",
+   "source": "results JSON",
+   "trial": 261
+  },
+  "H263": {
+   "family": "CROSS:seasonal-ew8",
+   "source": "results JSON",
+   "trial": 262
+  },
+  "H264": {
+   "family": "CROSS:erc-8",
+   "source": "results JSON",
+   "trial": 263
+  },
+  "H265": {
+   "family": "CROSS:xs-lowvol-tilt-8",
+   "source": "livelab heading",
+   "trial": 264
+  },
+  "H266": {
+   "family": "CROSS:xs-lowcorr-tilt-8",
+   "source": "livelab heading",
+   "trial": 265
+  },
+  "H267": {
+   "family": "CROSS:xs-reversal-tilt-8",
+   "source": "livelab heading",
+   "trial": 266
+  },
+  "H268": {
+   "family": "CRYPTO:xs-illiquidity-tilt-8",
+   "source": "results JSON",
+   "trial": 267
+  },
+  "H269": {
+   "family": "CROSS:tsmom-overlay-ew8",
+   "source": "results JSON",
+   "trial": 268
+  },
+  "H270": {
+   "family": "CROSS:xs-riskadj-mom-tilt-8",
+   "source": "livelab heading",
+   "trial": 269
+  },
+  "H271": {
+   "family": "CROSS:xs-riskadj-mom-tilt-voltarget-8",
+   "source": "results JSON",
+   "trial": 270
+  },
+  "H272": {
+   "family": "CROSS:goldencross-gate-8",
+   "source": "results JSON",
+   "trial": 271
+  },
+  "H273": {
+   "family": "CROSS:xs-12-1-with-goldencross-gate-8",
+   "source": "results JSON",
+   "trial": 272
+  },
+  "H274": {
+   "family": "COMMODITY:tsmom-12m-12",
+   "source": "results JSON",
+   "trial": 273
+  },
+  "H275": {
+   "family": "CROSS:xs-value-tilt-8",
+   "source": "livelab heading",
+   "trial": 274
+  },
+  "H276": {
+   "family": "CROSS:maxdiv-8",
+   "source": "results JSON",
+   "trial": 275
+  },
+  "H277": {
+   "family": "CROSS:invvol-8",
+   "source": "results JSON",
+   "trial": 276
+  },
+  "H278": {
+   "family": "CROSS:permanent-portfolio",
+   "source": "results JSON",
+   "trial": 277
+  },
+  "H279": {
+   "family": "FOREX:tsmom-12m-4",
+   "source": "results JSON",
+   "trial": 278
+  },
+  "H280": {
+   "family": "CROSS:dd-control-8",
+   "source": "results JSON",
+   "trial": 279
+  },
+  "H281": {
+   "family": "CROSS:xs-12-1-dd-8",
+   "source": "livelab heading",
+   "trial": 280
+  },
+  "H282": {
+   "family": "CROSS:xs-lowvol-dd-8",
+   "source": "results JSON",
+   "trial": 281
+  },
+  "H283": {
+   "family": "EQUITY:xs-12-1-neutral-wide",
+   "source": "results JSON",
+   "trial": 282
+  },
+  "H284": {
+   "family": "CROSS:xs-12-1-dd-8",
+   "source": "results JSON",
+   "trial": 283
+  },
+  "H285": {
+   "family": "CRYPTO:dd-control-8",
+   "source": "results JSON",
+   "trial": 284
+  },
+  "H286": {
+   "family": "CRYPTO:xs-mom28-dd-8",
+   "source": "results JSON",
+   "trial": 285
+  },
+  "H287": {
+   "family": "COMMODITY:dd-control-12",
+   "source": "results JSON",
+   "trial": 286
+  },
+  "H288": {
+   "family": "CROSS:dd-control-27etf",
+   "source": "results JSON",
+   "trial": 287
+  },
+  "H289": {
+   "family": "CRYPTO:xs-momentum-12-1-tilt-8",
+   "source": "results JSON",
+   "trial": 288
+  },
+  "H290": {
+   "family": "CRYPTO:tsmom-overlay-8",
+   "source": "results JSON",
+   "trial": 289
+  },
+  "H291": {
+   "family": "CROSS:xs-12-1-dd-27etf",
+   "source": "results JSON",
+   "trial": 290
+  },
+  "H292": {
+   "family": "COMMODITY:xs-12-1-dd-12",
+   "source": "results JSON",
+   "trial": 291
+  },
+  "H293": {
+   "family": "FOREX:dd-control-4",
+   "source": "results JSON",
+   "trial": 292
+  },
+  "H294": {
+   "family": "FOREX:xs-12-1-tilt-4",
+   "source": "results JSON",
+   "trial": 293
+  },
+  "H295": {
+   "family": "CROSS:xs-12-1-top2-8",
+   "source": "results JSON",
+   "trial": 294
+  },
+  "H296": {
+   "family": "EQUITY:dd-control-wide",
+   "source": "results JSON",
+   "trial": 295
+  },
+  "H297": {
+   "family": "EQUITY:xs-12-1-dd-wide",
+   "source": "results JSON",
+   "trial": 296
+  },
+  "H298": {
+   "family": "EQUITY:pead-edgar-wide",
+   "source": "results JSON",
+   "trial": 297
+  },
+  "H299": {
+   "family": "CROSS:tsmom-overlay-27etf",
+   "source": "results JSON",
+   "trial": 298
+  },
+  "H300": {
+   "family": "CROSS:riskoff-defensive-8",
+   "source": "results JSON",
+   "trial": 299
+  },
+  "H301": {
+   "family": "CROSS:riskoff-defensive-invvol-8",
+   "source": "results JSON",
+   "trial": 300
+  },
+  "H302": {
+   "family": "INTRADAY:1h-reversal-ew8",
+   "source": "results JSON",
+   "trial": 301
+  },
+  "H303": {
+   "family": "INTRADAY:1h-momentum-ew8",
+   "source": "results JSON",
+   "trial": 302
+  },
+  "H304": {
+   "family": "CROSS:xs-doublesort-mom-vol-8",
+   "source": "livelab heading",
+   "trial": 303
+  },
+  "H305": {
+   "family": "CRYPTO:xs-doublesort-mom-vol-8",
+   "source": "livelab heading",
+   "trial": 304
+  },
+  "H306": {
+   "family": "CRYPTO:xs-reversal-tilt-8",
+   "source": "livelab heading",
+   "trial": 305
+  },
+  "H307": {
+   "family": "INTRADAY:1h-xs-momentum-tilt-8",
+   "source": "results JSON",
+   "trial": 306
+  },
+  "H308": {
+   "family": "CRYPTO:1h-momentum-tilt-4",
+   "source": "results JSON",
+   "trial": 307
+  },
+  "H309": {
+   "family": "CRYPTO:1h-reversal-ew4",
+   "source": "results JSON",
+   "trial": 308
+  },
+  "H310": {
+   "family": "CRYPTO:session-clock-ew4",
+   "source": "results JSON",
+   "trial": 309
+  },
+  "H311": {
+   "family": "CRYPTO:vol-target-ew4",
+   "source": "results JSON",
+   "trial": 310
+  },
+  "H312": {
+   "family": "CRYPTO:xs-downside-semidev-tilt-8",
+   "source": "results JSON",
+   "trial": 311
+  },
+  "H313": {
+   "family": "ETF:xs-overnight-tilt-27",
+   "source": "results JSON",
+   "trial": 312
+  },
+  "H314": {
+   "family": "CRYPTO:1h-flow-imbalance-tilt-4",
+   "source": "results JSON",
+   "trial": 313
+  },
+  "H315": {
+   "family": "CRYPTO:1h-downside-flow-tilt-4",
+   "source": "results JSON",
+   "trial": 314
+  },
+  "H316": {
+   "family": "ETF:xs-close-strength-tilt-27",
+   "source": "results JSON",
+   "trial": 315
+  },
+  "H317": {
+   "family": "CRYPTO:xs-varratio-tilt-8",
+   "source": "results JSON",
+   "trial": 316
+  },
+  "H318": {
+   "family": "CRYPTO:1h-star-reversal-ew4",
+   "source": "results JSON",
+   "trial": 317
+  },
+  "H319": {
+   "family": "CRYPTO:xs-volretcorr-tilt-8",
+   "source": "results JSON",
+   "trial": 318
+  },
+  "H320": {
+   "family": "CROSS:xs-updown-capture-tilt-8",
+   "source": "results JSON",
+   "trial": 319
+  },
+  "H322": {
+   "family": "CROSS:xs-obv-momentum-tilt-8",
+   "source": "results JSON",
+   "trial": 321
+  },
+  "H323": {
+   "family": "CROSS:xs-tuw-tilt-8",
+   "source": "results JSON",
+   "trial": 322
+  }
+ },
+ "files": {
+  "research/h116/h116_results.json": {
+   "family": null,
+   "source": "livelab heading",
+   "trial": 116,
+   "h": "H116"
+  },
+  "research/h120/h120_results.json": {
+   "family": null,
+   "source": "livelab heading",
+   "trial": 120,
+   "h": "H120"
+  },
+  "research/h121/h121_results.json": {
+   "family": null,
+   "source": "livelab heading",
+   "trial": 121,
+   "h": "H121"
+  },
+  "research/h123/h123_results.json": {
+   "family": "CRYPTO:perp-funding-carry",
+   "source": "results JSON",
+   "trial": 123,
+   "h": null
+  },
+  "research/h124/h124_results.json": {
+   "family": "CRYPTO:open-interest-positioning",
+   "source": "livelab heading",
+   "trial": 124,
+   "h": "H124"
+  },
+  "research/h125/h125_results.json": {
+   "family": "CRYPTO:futures-taker-imbalance",
+   "source": "livelab heading",
+   "trial": 125,
+   "h": "H125"
+  },
+  "research/h126/h126_results.json": {
+   "family": "CRYPTO:futures-account-ls-ratio",
+   "source": "livelab heading",
+   "trial": 126,
+   "h": "H126"
+  },
+  "research/h127/h127_results.json": {
+   "family": "CRYPTO:futures-top-trader-positioning",
+   "source": "livelab heading",
+   "trial": 127,
+   "h": "H127"
+  },
+  "research/h128/h128_results.json": {
+   "family": "CRYPTO:volume-surge-1h",
+   "source": "livelab heading",
+   "trial": 128,
+   "h": "H128"
+  },
+  "research/h129/h129_results.json": {
+   "family": "BOND:curve-steepener-rotation",
+   "source": "livelab heading",
+   "trial": 129,
+   "h": "H129"
+  },
+  "research/h130/h130_results.json": {
+   "family": "CROSS:risk-parity-invvol",
+   "source": "livelab heading",
+   "trial": 130,
+   "h": "H130"
+  },
+  "research/h131/h131_results.json": {
+   "family": "CROSS:tactical-asset-allocation-sma",
+   "source": "livelab heading",
+   "trial": 131,
+   "h": "H131"
+  },
+  "research/h132/h132_results.json": {
+   "family": "CROSS:xs-momentum-4asset",
+   "source": "livelab heading",
+   "trial": 132,
+   "h": "H132"
+  },
+  "research/h133/h133_results.json": {
+   "family": "EQUITY:sector-12-1-momentum-longonly",
+   "source": "livelab heading",
+   "trial": 133,
+   "h": "H133"
+  },
+  "research/h134/h134_results.json": {
+   "family": "CROSS:credit-rotation-hyg-lqd",
+   "source": "livelab heading",
+   "trial": 134,
+   "h": "H134"
+  },
+  "research/h135/h135_results.json": {
+   "family": "CROSS:gold-bond-rotation-gld-tlt",
+   "source": "livelab heading",
+   "trial": 135,
+   "h": "H135"
+  },
+  "research/h136/h136_results.json": {
+   "family": "CROSS:gold-oil-rotation-gld-uso",
+   "source": "livelab heading",
+   "trial": 136,
+   "h": "H136"
+  },
+  "research/h137/h137_results.json": {
+   "family": "CROSS:top1-momentum-spy-gld-tlt",
+   "source": "livelab heading",
+   "trial": 137,
+   "h": "H137"
+  },
+  "research/h138/h138_results.json": {
+   "family": "CROSS:vol-managed-60-40",
+   "source": "livelab heading",
+   "trial": 138,
+   "h": "H138"
+  },
+  "research/h139/h139_results.json": {
+   "family": "CROSS:invvol-6etf",
+   "source": "livelab heading",
+   "trial": 139,
+   "h": "H139"
+  },
+  "research/h140/h140_results.json": {
+   "family": "CROSS:gold-silver-rotation-gld-slv",
+   "source": "livelab heading",
+   "trial": 140,
+   "h": "H140"
+  },
+  "research/h141/h141_results.json": {
+   "family": "CROSS:reit-bond-rotation-vnq-ief",
+   "source": "livelab heading",
+   "trial": 141,
+   "h": "H141"
+  },
+  "research/h142/h142_results.json": {
+   "family": "CROSS:duration-credit-rotation-tlt-hyg",
+   "source": "livelab heading",
+   "trial": 142,
+   "h": "H142"
+  },
+  "research/h143/h143_results.json": {
+   "family": "CROSS:breakeven-rotation-tip-ief",
+   "source": "livelab heading",
+   "trial": 143,
+   "h": "H143"
+  },
+  "research/h144/h144_results.json": {
+   "family": "CROSS:tsmom-12m-4asset",
+   "source": "livelab heading",
+   "trial": 144,
+   "h": "H144"
+  },
+  "research/h145/h145_results.json": {
+   "family": "CROSS:52wk-high-proximity-spy",
+   "source": "livelab heading",
+   "trial": 145,
+   "h": "H145"
+  },
+  "research/h146/h146_results.json": {
+   "family": "CROSS:dual-momentum-spy-ief",
+   "source": "livelab heading",
+   "trial": 146,
+   "h": "H146"
+  },
+  "research/h147/h147_results.json": {
+   "family": "CROSS:reit-utility-rotation-vnq-xlu",
+   "source": "livelab heading",
+   "trial": 147,
+   "h": "H147"
+  },
+  "research/h148/h148_results.json": {
+   "family": "EQUITY:sector-max-effect-9etf",
+   "source": "livelab heading",
+   "trial": 148,
+   "h": "H148"
+  },
+  "research/h149/h149_results.json": {
+   "family": "EQUITY:sector-lowvol-longonly",
+   "source": "livelab heading",
+   "trial": 149,
+   "h": "H149"
+  },
+  "research/h150/h150_results.json": {
+   "family": "CROSS:vix-term-inversion-tlt",
+   "source": "livelab heading",
+   "trial": 150,
+   "h": "H150"
+  },
+  "research/h151/h151_results.json": {
+   "family": "CROSS:gold-tips-rotation-gld-tip",
+   "source": "livelab heading",
+   "trial": 151,
+   "h": "H151"
+  },
+  "research/h152/h152_results.json": {
+   "family": "CRYPTO:btc-eth-rotation",
+   "source": "livelab heading",
+   "trial": 152,
+   "h": "H152"
+  },
+  "research/h153/h153_results.json": {
+   "family": "CROSS:developed-emerging-rotation-efa-eem",
+   "source": "livelab heading",
+   "trial": 153,
+   "h": "H153"
+  },
+  "research/h154/h154_results.json": {
+   "family": "COMMODITY:gold-copper-rotation-gc-hg",
+   "source": "livelab heading",
+   "trial": 154,
+   "h": "H154"
+  },
+  "research/h155/h155_results.json": {
+   "family": "EQUITY:tech-staples-rotation-xlk-xlp",
+   "source": "livelab heading",
+   "trial": 155,
+   "h": "H155"
+  },
+  "research/h156/h156_results.json": {
+   "family": "EQUITY:healthcare-financials-rotation-xlv-xlf",
+   "source": "livelab heading",
+   "trial": 156,
+   "h": "H156"
+  },
+  "research/h157/h157_results.json": {
+   "family": "EQUITY:sector-short-reversal-9etf",
+   "source": "livelab heading",
+   "trial": 157,
+   "h": "H157"
+  },
+  "research/h158/h158_results.json": {
+   "family": "EQUITY:energy-utilities-rotation-xle-xlu",
+   "source": "livelab heading",
+   "trial": 158,
+   "h": "H158"
+  },
+  "research/h159/h159_results.json": {
+   "family": "EQUITY:materials-industrials-rotation-xlb-xli",
+   "source": "livelab heading",
+   "trial": 159,
+   "h": "H159"
+  },
+  "research/h160/h160_results.json": {
+   "family": "CROSS:small-large-rotation-iwm-spy",
+   "source": "livelab heading",
+   "trial": 160,
+   "h": "H160"
+  },
+  "research/h161/h161_results.json": {
+   "family": "CROSS:nasdaq-sp500-rotation-qqq-spy",
+   "source": "livelab heading",
+   "trial": 161,
+   "h": "H161"
+  },
+  "research/h162/h162_results.json": {
+   "family": "CROSS:japan-us-rotation-ewj-spy",
+   "source": "livelab heading",
+   "trial": 162,
+   "h": "H162"
+  },
+  "research/h163/h163_results.json": {
+   "family": "CROSS:commodities-us-rotation-dbc-spy",
+   "source": "livelab heading",
+   "trial": 163,
+   "h": "H163"
+  },
+  "research/h164/h164_results.json": {
+   "family": "CROSS:gold-us-rotation-gld-spy",
+   "source": "livelab heading",
+   "trial": 164,
+   "h": "H164"
+  },
+  "research/h165/h165_results.json": {
+   "family": "CROSS:treasury-us-rotation-tlt-spy",
+   "source": "livelab heading",
+   "trial": 165,
+   "h": "H165"
+  },
+  "research/h166/h166_results.json": {
+   "family": "CROSS:lowcorr-pair-6asset",
+   "source": "livelab heading",
+   "trial": 166,
+   "h": "H166"
+  },
+  "research/h167/h167_results.json": {
+   "family": "CROSS:igcredit-us-rotation-lqd-spy",
+   "source": "livelab heading",
+   "trial": 167,
+   "h": "H167"
+  },
+  "research/h168/h168_results.json": {
+   "family": "CROSS:hycredit-us-rotation-hyg-spy",
+   "source": "livelab heading",
+   "trial": 168,
+   "h": "H168"
+  },
+  "research/h169/h169_results.json": {
+   "family": "CROSS:developed-exus-rotation-efa-spy",
+   "source": "livelab heading",
+   "trial": 169,
+   "h": "H169"
+  },
+  "research/h170/h170_results.json": {
+   "family": "CROSS:em-us-rotation-eem-spy",
+   "source": "livelab heading",
+   "trial": 170,
+   "h": "H170"
+  },
+  "research/h171/h171_results.json": {
+   "family": "CROSS:silver-us-rotation-slv-spy",
+   "source": "livelab heading",
+   "trial": 171,
+   "h": "H171"
+  },
+  "research/h172/h172_results.json": {
+   "family": "CROSS:crude-us-rotation-uso-spy",
+   "source": "livelab heading",
+   "trial": 172,
+   "h": "H172"
+  },
+  "research/h173/h173_results.json": {
+   "family": "CROSS:tips-us-rotation-tip-spy",
+   "source": "livelab heading",
+   "trial": 173,
+   "h": "H173"
+  },
+  "research/h174/h174_results.json": {
+   "family": "CROSS:shorttreasury-us-rotation-shy-spy",
+   "source": "livelab heading",
+   "trial": 174,
+   "h": "H174"
+  },
+  "research/h175/h175_results.json": {
+   "family": "CROSS:midtreasury-us-rotation-ief-spy",
+   "source": "livelab heading",
+   "trial": 175,
+   "h": "H175"
+  },
+  "research/h176/h176_results.json": {
+   "family": "CROSS:us-treasury-rotation-spy-tlt",
+   "source": "livelab heading",
+   "trial": 176,
+   "h": "H176"
+  },
+  "research/h177/h177_results.json": {
+   "family": "CROSS:spy-reit-us-rotation",
+   "source": "livelab heading",
+   "trial": 177,
+   "h": "H177"
+  },
+  "research/h178/h178_results.json": {
+   "family": "CROSS:tech-us-rotation-xlk-spy",
+   "source": "livelab heading",
+   "trial": 178,
+   "h": "H178"
+  },
+  "research/h179/h179_results.json": {
+   "family": "CROSS:financials-us-rotation-xlf-spy",
+   "source": "livelab heading",
+   "trial": 179,
+   "h": "H179"
+  },
+  "research/h180/h180_results.json": {
+   "family": "CROSS:healthcare-us-rotation-xlv-spy",
+   "source": "livelab heading",
+   "trial": 180,
+   "h": "H180"
+  },
+  "research/h181/h181_results.json": {
+   "family": "CROSS:energy-us-rotation-xle-spy",
+   "source": "livelab heading",
+   "trial": 181,
+   "h": "H181"
+  },
+  "research/h182/h182_results.json": {
+   "family": "CROSS:staples-us-rotation-xlp-spy",
+   "source": "livelab heading",
+   "trial": 182,
+   "h": "H182"
+  },
+  "research/h183/h183_results.json": {
+   "family": "CROSS:discretionary-us-rotation-xly-spy",
+   "source": "livelab heading",
+   "trial": 183,
+   "h": "H183"
+  },
+  "research/h184/h184_results.json": {
+   "family": "CROSS:utilities-us-rotation-xlu-spy",
+   "source": "livelab heading",
+   "trial": 184,
+   "h": "H184"
+  },
+  "research/h185/h185_results.json": {
+   "family": "CROSS:sector-cash-rotation-xlk",
+   "source": "livelab heading",
+   "trial": 185,
+   "h": "H185"
+  },
+  "research/h186/h186_results.json": {
+   "family": "CROSS:sector-cash-rotation-xlf",
+   "source": "livelab heading",
+   "trial": 186,
+   "h": "H186"
+  },
+  "research/h187/h187_results.json": {
+   "family": "CROSS:sector-cash-rotation-xlb",
+   "source": "livelab heading",
+   "trial": 187,
+   "h": "H187"
+  },
+  "research/h188/h188_results.json": {
+   "family": "CROSS:sector-cash-rotation-xlv",
+   "source": "livelab heading",
+   "trial": 188,
+   "h": "H188"
+  },
+  "research/h189/h189_results.json": {
+   "family": "CROSS:sector-cash-rotation-xle",
+   "source": "livelab heading",
+   "trial": 189,
+   "h": "H189"
+  },
+  "research/h190/h190_results.json": {
+   "family": "CROSS:sector-cash-rotation-xlu",
+   "source": "livelab heading",
+   "trial": 190,
+   "h": "H190"
+  },
+  "research/h191/h191_results.json": {
+   "family": "CROSS:sector-cash-rotation-xlp",
+   "source": "livelab heading",
+   "trial": 191,
+   "h": "H191"
+  },
+  "research/h191_crypto/h191_results.json": {
+   "family": "CRYPTO:xs-lowvol",
+   "source": "results JSON",
+   "trial": 191,
+   "h": null
+  },
+  "research/h192/h192_results.json": {
+   "family": "CROSS:sector-cash-rotation-xli",
+   "source": "livelab heading",
+   "trial": 192,
+   "h": "H192"
+  },
+  "research/h193/h193_results.json": {
+   "family": "CROSS:minvar-spy-tlt",
+   "source": "livelab heading",
+   "trial": 193,
+   "h": "H193"
+  },
+  "research/h194/h194_results.json": {
+   "family": "CROSS:pair-zscore-spy-tlt",
+   "source": "livelab heading",
+   "trial": 194,
+   "h": "H194"
+  },
+  "research/h195/h195_results.json": {
+   "family": "CROSS:breadth-sma50-spy-tlt",
+   "source": "livelab heading",
+   "trial": 195,
+   "h": "H195"
+  },
+  "research/h196/h196_results.json": {
+   "family": "CROSS:dd252-spy-tlt",
+   "source": "livelab heading",
+   "trial": 196,
+   "h": "H196"
+  },
+  "research/h197/h197_results.json": {
+   "family": "CROSS:corrsign-spy-tlt",
+   "source": "livelab heading",
+   "trial": 197,
+   "h": "H197"
+  },
+  "research/h198/h198_results.json": {
+   "family": "CROSS:dispersion-spy-tlt",
+   "source": "livelab heading",
+   "trial": 198,
+   "h": "H198"
+  },
+  "research/h199/h199_results.json": {
+   "family": null,
+   "source": "livelab heading",
+   "trial": 199,
+   "h": "H199"
+  },
+  "research/h200/h200_results.json": {
+   "family": null,
+   "source": "livelab heading",
+   "trial": 200,
+   "h": "H200"
+  },
+  "research/h201/h201_results.json": {
+   "family": null,
+   "source": "livelab heading",
+   "trial": 201,
+   "h": "H201"
+  },
+  "research/h202/h202_results.json": {
+   "family": null,
+   "source": "livelab heading",
+   "trial": 202,
+   "h": "H202"
+  },
+  "research/h203/h203_results.json": {
+   "family": "EQUITY:xs-12-1-momentum-wide",
+   "source": "livelab heading",
+   "trial": 203,
+   "h": "H203"
+  },
+  "research/h204/h204_results.json": {
+   "family": "CROSS:sma200-exposure-matched",
+   "source": "results JSON",
+   "trial": 204,
+   "h": "H204"
+  },
+  "research/h205/h205_results.json": {
+   "family": null,
+   "source": "livelab heading",
+   "trial": 205,
+   "h": "H205"
+  },
+  "research/h206/h206_results.json": {
+   "family": "CROSS:sector-longshort",
+   "source": "results JSON",
+   "trial": 206,
+   "h": "H206"
+  },
+  "research/h207/h207_results.json": {
+   "family": "TIME:volmanaged-spy",
+   "source": "livelab heading",
+   "trial": 207,
+   "h": "H207"
+  },
+  "research/h208/h208_results.json": {
+   "family": "CROSS:minvar-spy-tlt-gld",
+   "source": "results JSON",
+   "trial": 208,
+   "h": "H208"
+  },
+  "research/h209/h209_results.json": {
+   "family": "CROSS:tsmom-longshort-4asset",
+   "source": "results JSON",
+   "trial": 209,
+   "h": "H209"
+  },
+  "research/h210/h210_results.json": {
+   "family": "EQUITY:xs-1m-reversal-wide",
+   "source": "results JSON",
+   "trial": 210,
+   "h": "H210"
+  },
+  "research/h211/h211_results.json": {
+   "family": "EQUITY:xs-invvol-wide",
+   "source": "results JSON",
+   "trial": 211,
+   "h": "H211"
+  },
+  "research/h212/h212_results.json": {
+   "family": "COMMODITY:xs-12-1-momentum-12",
+   "source": "results JSON",
+   "trial": 212,
+   "h": "H212"
+  },
+  "research/h213/h213_results.json": {
+   "family": "EQUITY:xs-bab-wide",
+   "source": "livelab heading",
+   "trial": 213,
+   "h": "H213"
+  },
+  "research/h214/h214_results.json": {
+   "family": "FOREX:xs-momentum-4",
+   "source": "results JSON",
+   "trial": 214,
+   "h": "H214"
+  },
+  "research/h215/h215_results.json": {
+   "family": "CRYPTO:xs-momentum-4-neutral",
+   "source": "results JSON",
+   "trial": 215,
+   "h": "H215"
+  },
+  "research/h216/h216_results.json": {
+   "family": "COMMODITY:xs-momentum-12-neutral",
+   "source": "results JSON",
+   "trial": 216,
+   "h": "H216"
+  },
+  "research/h218/h218_results.json": {
+   "family": "CRYPTO:xs-momentum-tilt-4",
+   "source": "results JSON",
+   "trial": 217,
+   "h": "H218"
+  },
+  "research/h219/h219_results.json": {
+   "family": "EQUITY6:xs-momentum-tilt-6",
+   "source": "results JSON",
+   "trial": 218,
+   "h": "H219"
+  },
+  "research/h220/h220_results.json": {
+   "family": "CRYPTO:xs-momentum-tilt-8",
+   "source": "results JSON",
+   "trial": 219,
+   "h": "H220"
+  },
+  "research/h221/h221_results.json": {
+   "family": "ETF:xs-momentum-tilt-27",
+   "source": "results JSON",
+   "trial": 220,
+   "h": "H221"
+  },
+  "research/h222/h222_results.json": {
+   "family": "FUND:xs-momentum-tilt-20",
+   "source": "results JSON",
+   "trial": 221,
+   "h": "H222"
+  },
+  "research/h223/h223_results.json": {
+   "family": "COMMODITY:xs-momentum-tilt-12",
+   "source": "results JSON",
+   "trial": 222,
+   "h": "H223"
+  },
+  "research/h224/h224_results.json": {
+   "family": "EQUITY:xs-residual-momentum-wide",
+   "source": "results JSON",
+   "trial": 223,
+   "h": "H224"
+  },
+  "research/h225/h225_results.json": {
+   "family": "EQUITY:xs-momentum-tilt-wide",
+   "source": "livelab heading",
+   "trial": 224,
+   "h": "H225"
+  },
+  "research/h226/h226_results.json": {
+   "family": "EQUITY:xs-minvar-wide",
+   "source": "livelab heading",
+   "trial": 225,
+   "h": "H226"
+  },
+  "research/h227/h227_results.json": {
+   "family": "EQUITY:xs-lowbeta-tilt-wide",
+   "source": "livelab heading",
+   "trial": 226,
+   "h": "H227"
+  },
+  "research/h228/h228_results.json": {
+   "family": "EQUITY:xs-momentum-neutral-wide",
+   "source": "results JSON",
+   "trial": 227,
+   "h": "H228"
+  },
+  "research/h229/h229_results.json": {
+   "family": "EQUITY:ts-momentum-cash-gate-wide",
+   "source": "results JSON",
+   "trial": 228,
+   "h": "H229"
+  },
+  "research/h230/h230_results.json": {
+   "family": "EQUITY:xs-reversal-neutral-wide",
+   "source": "results JSON",
+   "trial": 229,
+   "h": "H230"
+  },
+  "research/h231/h231_results.json": {
+   "family": "EQUITY:xs-invvol-tilt-wide",
+   "source": "livelab heading",
+   "trial": 230,
+   "h": "H231"
+  },
+  "research/h232/h232_results.json": {
+   "family": "EQUITY:xs-momentum-tilt-63-wide",
+   "source": "livelab heading",
+   "trial": 231,
+   "h": "H232"
+  },
+  "research/h233/h233_results.json": {
+   "family": "EQUITY:tom-wide",
+   "source": "livelab heading",
+   "trial": 232,
+   "h": "H233"
+  },
+  "research/h234/h234_results.json": {
+   "family": "EQUITY:xs-illiquidity-tilt-wide",
+   "source": "livelab heading",
+   "trial": 233,
+   "h": "H234"
+  },
+  "research/h235/h235_results.json": {
+   "family": "CROSS:xs-momentum-8-neutral",
+   "source": "results JSON",
+   "trial": 234,
+   "h": "H235"
+  },
+  "research/h236/h236_results.json": {
+   "family": "CROSS:xs-skew-tilt-8",
+   "source": "livelab heading",
+   "trial": 235,
+   "h": "H236"
+  },
+  "research/h237/h237_results.json": {
+   "family": "CROSS:xs-kurt-tilt-8",
+   "source": "livelab heading",
+   "trial": 236,
+   "h": "H237"
+  },
+  "research/h238/h238_results.json": {
+   "family": "CROSS:xs-semidev-tilt-8",
+   "source": "livelab heading",
+   "trial": 237,
+   "h": "H238"
+  },
+  "research/h239/h239_results.json": {
+   "family": "CROSS:xs-meanret-tilt-8",
+   "source": "livelab heading",
+   "trial": 238,
+   "h": "H239"
+  },
+  "research/h240/h240_results.json": {
+   "family": "CROSS:ts-momentum-cash-gate-8",
+   "source": "results JSON",
+   "trial": 239,
+   "h": "H240"
+  },
+  "research/h241/h241_results.json": {
+   "family": "CROSS:dd-state-gate-8",
+   "source": "results JSON",
+   "trial": 240,
+   "h": "H241"
+  },
+  "research/h242/h242_results.json": {
+   "family": "CROSS:vol-regime-gate-8",
+   "source": "results JSON",
+   "trial": 241,
+   "h": "H242"
+  },
+  "research/h243/h243_results.json": {
+   "family": "CROSS:vix-term-gate-8",
+   "source": "results JSON",
+   "trial": 242,
+   "h": "H243"
+  },
+  "research/h244/h244_results.json": {
+   "family": "CRYPTO:xs-momentum-tilt-8",
+   "source": "results JSON",
+   "trial": 243,
+   "h": "H244"
+  },
+  "research/h245/h245_results.json": {
+   "family": "CROSS:xshigh-prox-tilt-8",
+   "source": "results JSON",
+   "trial": 244,
+   "h": "H245"
+  },
+  "research/h246/h246_results.json": {
+   "family": "CRYPTO:xs-lowvol-tilt-8",
+   "source": "results JSON",
+   "trial": 245,
+   "h": "H246"
+  },
+  "research/h247/h247_results.json": {
+   "family": "CRYPTO:xs-lowcorr-tilt-8",
+   "source": "results JSON",
+   "trial": 246,
+   "h": "H247"
+  },
+  "research/h248/h248_results.json": {
+   "family": "CROSS:defensive-rotation-8",
+   "source": "results JSON",
+   "trial": 247,
+   "h": "H248"
+  },
+  "research/h249/h249_results.json": {
+   "family": "CROSS:corr-regime-gate-8",
+   "source": "results JSON",
+   "trial": 248,
+   "h": "H249"
+  },
+  "research/h250/h250_results.json": {
+   "family": "CROSS:gold-ratio-gate-8",
+   "source": "results JSON",
+   "trial": 249,
+   "h": "H250"
+  },
+  "research/h251/h251_results.json": {
+   "family": "CROSS:credit-ratio-gate-8",
+   "source": "results JSON",
+   "trial": 250,
+   "h": "H251"
+  },
+  "research/h252/h252_results.json": {
+   "family": "CROSS:xs-momentum-12-1-tilt-8",
+   "source": "livelab heading",
+   "trial": 251,
+   "h": "H252"
+  },
+  "research/h253/h253_results.json": {
+   "family": "CROSS:gold-spy-trend-spread",
+   "source": "results JSON",
+   "trial": 252,
+   "h": "H253"
+  },
+  "research/h254/h254_results.json": {
+   "family": "CROSS:minvar-3-asset",
+   "source": "results JSON",
+   "trial": 253,
+   "h": "H254"
+  },
+  "research/h255/h255_results.json": {
+   "family": "CROSS:6040-band-rebalance",
+   "source": "results JSON",
+   "trial": 254,
+   "h": "H255"
+  },
+  "research/h256/h256_results.json": {
+   "family": "CROSS:maxsharpe-2-asset",
+   "source": "results JSON",
+   "trial": 255,
+   "h": "H256"
+  },
+  "research/h257/h257_results.json": {
+   "family": "CROSS:xs-12-1-with-trend-gate-8",
+   "source": "results JSON",
+   "trial": 256,
+   "h": "H257"
+  },
+  "research/h258/h258_results.json": {
+   "family": "CROSS:xs-12-1-with-spy-gate-8",
+   "source": "results JSON",
+   "trial": 257,
+   "h": "H258"
+  },
+  "research/h259/h259_results.json": {
+   "family": "CROSS:xs-12-1-neutral-8",
+   "source": "results JSON",
+   "trial": 258,
+   "h": "H259"
+  },
+  "research/h260/h260_results.json": {
+   "family": "CROSS:voltarget-ew8",
+   "source": "results JSON",
+   "trial": 259,
+   "h": "H260"
+  },
+  "research/h261/h261_results.json": {
+   "family": "CROSS:xs-max-tilt-8",
+   "source": "livelab heading",
+   "trial": 260,
+   "h": "H261"
+  },
+  "research/h262/h262_results.json": {
+   "family": "CROSS:dual-momentum-top2-8",
+   "source": "results JSON",
+   "trial": 261,
+   "h": "H262"
+  },
+  "research/h263/h263_results.json": {
+   "family": "CROSS:seasonal-ew8",
+   "source": "results JSON",
+   "trial": 262,
+   "h": "H263"
+  },
+  "research/h264/h264_results.json": {
+   "family": "CROSS:erc-8",
+   "source": "results JSON",
+   "trial": 263,
+   "h": "H264"
+  },
+  "research/h265/h265_results.json": {
+   "family": "CROSS:xs-lowvol-tilt-8",
+   "source": "livelab heading",
+   "trial": 264,
+   "h": "H265"
+  },
+  "research/h266/h266_results.json": {
+   "family": "CROSS:xs-lowcorr-tilt-8",
+   "source": "livelab heading",
+   "trial": 265,
+   "h": "H266"
+  },
+  "research/h267/h267_results.json": {
+   "family": "CROSS:xs-reversal-tilt-8",
+   "source": "livelab heading",
+   "trial": 266,
+   "h": "H267"
+  },
+  "research/h268/h268_results.json": {
+   "family": "CRYPTO:xs-illiquidity-tilt-8",
+   "source": "results JSON",
+   "trial": 267,
+   "h": "H268"
+  },
+  "research/h269/h269_results.json": {
+   "family": "CROSS:tsmom-overlay-ew8",
+   "source": "results JSON",
+   "trial": 268,
+   "h": "H269"
+  },
+  "research/h270/h270_results.json": {
+   "family": "CROSS:xs-riskadj-mom-tilt-8",
+   "source": "livelab heading",
+   "trial": 269,
+   "h": "H270"
+  },
+  "research/h271/h271_results.json": {
+   "family": "CROSS:xs-riskadj-mom-tilt-voltarget-8",
+   "source": "results JSON",
+   "trial": 270,
+   "h": "H271"
+  },
+  "research/h272/h272_results.json": {
+   "family": "CROSS:goldencross-gate-8",
+   "source": "results JSON",
+   "trial": 271,
+   "h": "H272"
+  },
+  "research/h273/h273_results.json": {
+   "family": "CROSS:xs-12-1-with-goldencross-gate-8",
+   "source": "results JSON",
+   "trial": 272,
+   "h": "H273"
+  },
+  "research/h274/h274_results.json": {
+   "family": "COMMODITY:tsmom-12m-12",
+   "source": "results JSON",
+   "trial": 273,
+   "h": "H274"
+  },
+  "research/h275/h275_results.json": {
+   "family": "CROSS:xs-value-tilt-8",
+   "source": "livelab heading",
+   "trial": 274,
+   "h": "H275"
+  },
+  "research/h276/h276_results.json": {
+   "family": "CROSS:maxdiv-8",
+   "source": "results JSON",
+   "trial": 275,
+   "h": "H276"
+  },
+  "research/h277/h277_results.json": {
+   "family": "CROSS:invvol-8",
+   "source": "results JSON",
+   "trial": 276,
+   "h": "H277"
+  },
+  "research/h278/h278_results.json": {
+   "family": "CROSS:permanent-portfolio",
+   "source": "results JSON",
+   "trial": 277,
+   "h": "H278"
+  },
+  "research/h279/h279_results.json": {
+   "family": "FOREX:tsmom-12m-4",
+   "source": "results JSON",
+   "trial": 278,
+   "h": "H279"
+  },
+  "research/h280/h280_results.json": {
+   "family": "CROSS:dd-control-8",
+   "source": "results JSON",
+   "trial": 279,
+   "h": "H280"
+  },
+  "research/h281/h281_results.json": {
+   "family": "CROSS:xs-12-1-dd-8",
+   "source": "livelab heading",
+   "trial": 280,
+   "h": "H281"
+  },
+  "research/h282/h282_results.json": {
+   "family": "CROSS:xs-lowvol-dd-8",
+   "source": "results JSON",
+   "trial": 281,
+   "h": "H282"
+  },
+  "research/h283/h283_results.json": {
+   "family": "EQUITY:xs-12-1-neutral-wide",
+   "source": "results JSON",
+   "trial": 282,
+   "h": "H283"
+  },
+  "research/h284/h284_results.json": {
+   "family": "CROSS:xs-12-1-dd-8",
+   "source": "results JSON",
+   "trial": 283,
+   "h": "H284"
+  },
+  "research/h285/h285_results.json": {
+   "family": "CRYPTO:dd-control-8",
+   "source": "results JSON",
+   "trial": 284,
+   "h": "H285"
+  },
+  "research/h286/h286_results.json": {
+   "family": "CRYPTO:xs-mom28-dd-8",
+   "source": "results JSON",
+   "trial": 285,
+   "h": "H286"
+  },
+  "research/h287/h287_results.json": {
+   "family": "COMMODITY:dd-control-12",
+   "source": "results JSON",
+   "trial": 286,
+   "h": "H287"
+  },
+  "research/h288/h288_results.json": {
+   "family": "CROSS:dd-control-27etf",
+   "source": "results JSON",
+   "trial": 287,
+   "h": "H288"
+  },
+  "research/h289/h289_results.json": {
+   "family": "CRYPTO:xs-momentum-12-1-tilt-8",
+   "source": "results JSON",
+   "trial": 288,
+   "h": "H289"
+  },
+  "research/h290/h290_results.json": {
+   "family": "CRYPTO:tsmom-overlay-8",
+   "source": "results JSON",
+   "trial": 289,
+   "h": "H290"
+  },
+  "research/h291/h291_results.json": {
+   "family": "CROSS:xs-12-1-dd-27etf",
+   "source": "results JSON",
+   "trial": 290,
+   "h": "H291"
+  },
+  "research/h292/h292_results.json": {
+   "family": "COMMODITY:xs-12-1-dd-12",
+   "source": "results JSON",
+   "trial": 291,
+   "h": "H292"
+  },
+  "research/h293/h293_results.json": {
+   "family": "FOREX:dd-control-4",
+   "source": "results JSON",
+   "trial": 292,
+   "h": "H293"
+  },
+  "research/h294/h294_results.json": {
+   "family": "FOREX:xs-12-1-tilt-4",
+   "source": "results JSON",
+   "trial": 293,
+   "h": "H294"
+  },
+  "research/h295/h295_results.json": {
+   "family": "CROSS:xs-12-1-top2-8",
+   "source": "results JSON",
+   "trial": 294,
+   "h": "H295"
+  },
+  "research/h296/h296_results.json": {
+   "family": "EQUITY:dd-control-wide",
+   "source": "results JSON",
+   "trial": 295,
+   "h": "H296"
+  },
+  "research/h297/h297_results.json": {
+   "family": "EQUITY:xs-12-1-dd-wide",
+   "source": "results JSON",
+   "trial": 296,
+   "h": "H297"
+  },
+  "research/h298/h298_results.json": {
+   "family": "EQUITY:pead-edgar-wide",
+   "source": "results JSON",
+   "trial": 297,
+   "h": "H298"
+  },
+  "research/h299/h299_results.json": {
+   "family": "CROSS:tsmom-overlay-27etf",
+   "source": "results JSON",
+   "trial": 298,
+   "h": "H299"
+  },
+  "research/h300/h300_results.json": {
+   "family": "CROSS:riskoff-defensive-8",
+   "source": "results JSON",
+   "trial": 299,
+   "h": "H300"
+  },
+  "research/h301/h301_results.json": {
+   "family": "CROSS:riskoff-defensive-invvol-8",
+   "source": "results JSON",
+   "trial": 300,
+   "h": "H301"
+  },
+  "research/h302/h302_results.json": {
+   "family": "INTRADAY:1h-reversal-ew8",
+   "source": "results JSON",
+   "trial": 301,
+   "h": "H302"
+  },
+  "research/h303/h303_results.json": {
+   "family": "INTRADAY:1h-momentum-ew8",
+   "source": "results JSON",
+   "trial": 302,
+   "h": "H303"
+  },
+  "research/h304/h304_results.json": {
+   "family": "CROSS:xs-doublesort-mom-vol-8",
+   "source": "livelab heading",
+   "trial": 303,
+   "h": "H304"
+  },
+  "research/h305/h305_results.json": {
+   "family": "CRYPTO:xs-doublesort-mom-vol-8",
+   "source": "livelab heading",
+   "trial": 304,
+   "h": "H305"
+  },
+  "research/h306/h306_results.json": {
+   "family": "CRYPTO:xs-reversal-tilt-8",
+   "source": "livelab heading",
+   "trial": 305,
+   "h": "H306"
+  },
+  "research/h307/h307_results.json": {
+   "family": "INTRADAY:1h-xs-momentum-tilt-8",
+   "source": "results JSON",
+   "trial": 306,
+   "h": "H307"
+  },
+  "research/h308/h308_results.json": {
+   "family": "CRYPTO:1h-momentum-tilt-4",
+   "source": "results JSON",
+   "trial": 307,
+   "h": "H308"
+  },
+  "research/h309/h309_results.json": {
+   "family": "CRYPTO:1h-reversal-ew4",
+   "source": "results JSON",
+   "trial": 308,
+   "h": "H309"
+  },
+  "research/h310/h310_results.json": {
+   "family": "CRYPTO:session-clock-ew4",
+   "source": "results JSON",
+   "trial": 309,
+   "h": "H310"
+  },
+  "research/h311/h311_results.json": {
+   "family": "CRYPTO:vol-target-ew4",
+   "source": "results JSON",
+   "trial": 310,
+   "h": "H311"
+  },
+  "research/h312/h312_results.json": {
+   "family": "CRYPTO:xs-downside-semidev-tilt-8",
+   "source": "results JSON",
+   "trial": 311,
+   "h": "H312"
+  },
+  "research/h313/h313_results.json": {
+   "family": "ETF:xs-overnight-tilt-27",
+   "source": "results JSON",
+   "trial": 312,
+   "h": "H313"
+  },
+  "research/h314/h314_results.json": {
+   "family": "CRYPTO:1h-flow-imbalance-tilt-4",
+   "source": "results JSON",
+   "trial": 313,
+   "h": "H314"
+  },
+  "research/h315/h315_results.json": {
+   "family": "CRYPTO:1h-downside-flow-tilt-4",
+   "source": "results JSON",
+   "trial": 314,
+   "h": "H315"
+  },
+  "research/h316/h316_results.json": {
+   "family": "ETF:xs-close-strength-tilt-27",
+   "source": "results JSON",
+   "trial": 315,
+   "h": "H316"
+  },
+  "research/h317/h317_results.json": {
+   "family": "CRYPTO:xs-varratio-tilt-8",
+   "source": "results JSON",
+   "trial": 316,
+   "h": "H317"
+  },
+  "research/h318/h318_results.json": {
+   "family": "CRYPTO:1h-star-reversal-ew4",
+   "source": "results JSON",
+   "trial": 317,
+   "h": "H318"
+  },
+  "research/h319/h319_results.json": {
+   "family": "CRYPTO:xs-volretcorr-tilt-8",
+   "source": "results JSON",
+   "trial": 318,
+   "h": "H319"
+  },
+  "research/h320/h320_results.json": {
+   "family": "CROSS:xs-updown-capture-tilt-8",
+   "source": "results JSON",
+   "trial": 319,
+   "h": "H320"
+  },
+  "research/h322/h322_results.json": {
+   "family": "CROSS:xs-obv-momentum-tilt-8",
+   "source": "results JSON",
+   "trial": 321,
+   "h": "H322"
+  },
+  "research/h323/h323_results.json": {
+   "family": "CROSS:xs-tuw-tilt-8",
+   "source": "results JSON",
+   "trial": 322,
+   "h": "H323"
+  }
+ },
+ "unmapped": [
+  [
+   "H116",
+   116,
+   "research/h116/h116_results.json"
+  ],
+  [
+   "H120",
+   120,
+   "research/h120/h120_results.json"
+  ],
+  [
+   "H121",
+   121,
+   "research/h121/h121_results.json"
+  ],
+  [
+   "H199",
+   199,
+   "research/h199/h199_results.json"
+  ],
+  [
+   "H200",
+   200,
+   "research/h200/h200_results.json"
+  ],
+  [
+   "H201",
+   201,
+   "research/h201/h201_results.json"
+  ],
+  [
+   "H202",
+   202,
+   "research/h202/h202_results.json"
+  ],
+  [
+   "H205",
+   205,
+   "research/h205/h205_results.json"
+  ]
+ ]
+}
