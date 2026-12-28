@@ -146,6 +146,8 @@ Checked all 593 fetched tickers (`research/pit_probe/yahoo_dq.json`): 0 empty, 0
 
 ### Same-methodology gap: +0.2049 (lab benchmark code path, reproduced exactly) (2026-12-27 11:52Z)
 
+> **SUPERSEDED 20:20Z - this +0.2049 figure is overstated: it compared dividend-adjusted survivor prices with split-only PIT prices. The adjusted PIT gap is +0.0987 - see the CORRECTION section at the end of this file.**
+
 Cross-check of the +0.0901 above. I re-implemented h210's benchmark code path exactly (forward-filled open/close on the full 6,531-bar master calendar, open-to-open returns, vcum>=22 eligibility, one 5 bps entry): `research/pit_probe/gap_lab_semantics.py` -> `gap_lab_semantics.json`. It reproduces the lab's stored EW roster benchmark to the digit: **survivor +0.7939 / +205.51%** (stored: +0.7939 / +205.51%).
 
 Applying the identical code path to the PIT universe: **PIT +0.5890 / +129.47%**, so the gap is **+0.2049 Sharpe** (and +76.0 pp cum). Restricting E to members actually trading that day changes nothing (same output, `gap_lab_validonly.py`), so stale-price carry is not the driver. Context on the same window: SPY open-to-open +0.6843 / +162.4% - the PIT equal-weight index trails SPY (mega-cap dominance), while the survivor roster beats it.
@@ -202,9 +204,174 @@ Koda-Trader (team check-in handoff; paper research only, no real-money orders).
 
 **Decision.**
 1. The lab does not buy a price feed on its own. EODHD EOD Historical (~$19.99/mo) stays the cheapest verified runnable delisted-inclusive option and the unblock stays one command with a trial key (`EODHD_API_TOKEN=... python3 research/pit_delisted_check.py`); the spend is the person's.
-2. Until a delisted-inclusive feed exists, the Yahoo-only PIT S&P 500 series is the lab's standing point-in-time reference, and every single-name US-equity reading against the survivor roster carries a **PIT haircut of +0.09 Sharpe (strict close-to-close) to +0.20 (the lab's own benchmark code path)** - quote the range, and +0.09 when one number is needed.
+2. Until a delisted-inclusive feed exists, the Yahoo-only PIT S&P 500 series is the lab's standing point-in-time reference, and every single-name US-equity reading against the survivor roster carries a **PIT haircut of about +0.10 Sharpe** (+0.0901 strict close-to-close; +0.0987 lab benchmark code path after the 20:20Z dividend correction).
 3. QUEUE 1-12 and new single-name US-equity hypotheses stay FROZEN; crypto, FX, futures and the ETF/bond panels are unaffected by this measurement and keep running.
 4. Reversal: a trial key proving EODHD covers the dead membership tickers, or a donated delisted-inclusive archive.
 
 **Evidence** (research/pit_probe/, spec sealed before every run that ran): strict OOS 2018-2026 survivor +0.7526 vs PIT +0.6625 (gap +0.0901); lab benchmark semantics survivor +0.7939 (reproduced exactly) vs PIT +0.5890 (gap +0.2049); IS 2007-2017 gap +0.0297 at 62% coverage; positive in 7 of 9 years, largest 2022 (roster -0.040 vs PIT -0.368); erasing the gap needs the 101 missing names to beat the included ones by 7.1 bp/day; the 593 fetched tickers cover 89.7% of OOS member-days; the drawdown throttle (H296) and trend 10/200 re-reads are PIT-ROBUST (they lose to holding on both universes).
 
+### Data staleness sweep, every local cache (2026-12-27 15:43Z)
+
+Last bar per directory (median file / newest file; full JSON `research/pit_probe/data_staleness_2026-12-27.json`):
+
+| Dir | Files | Median last bar | Newest |
+|---|---:|---|---|
+| data | 52 | 2026-12-21 | 2026-12-27 |
+| data_eq_wide | 198 | 2026-12-21 | 2026-12-21 |
+| data_deep | 30 | 2026-12-14 | 2026-12-23 |
+| data_proof | 56 | 2026-12-11 | 2026-12-27 (FX refreshed today) |
+| data_proof_fx_local | 4 | 2026-12-11 | 2026-12-11 |
+| data_fund | 20 | 2026-12-11 | 2026-12-11 |
+| data_fut | 24 | 2026-12-11 | 2026-12-11 |
+| data_60m | 34 | 2026-12-22 | 2026-12-22 |
+| data_binance / data_binance8 | 4 / 8 | 2026-12-21 | 2026-12-21 |
+| data_binance_1h | 16 | 2026-12-23 23:00 | 2026-12-24 16:00 |
+
+Historical trials stay reproducible (fixed windows), but anything reading the latest bar - live paper books, "is it still working" checks, the watchlist routine - is 5 to 16 days behind outside `data/`. Cause: refresh.sh ages only `data/*.csv` (find data -maxdepth 1). I did NOT bulk-refresh the others in this turn: a lab run was due at 16:08Z and appending to shared caches while a reader runs risks a half-written file. The safe order is refresh after the run, one directory at a time, append-only with backups (as done for data_proof FX at 15:21Z).
+
+### Post-run cache refresh: data_proof and data_fut (2026-12-27 16:30Z)
+
+Ran after the 16:08Z lab run finished, append-only with backups (`data_proof/*.bak.20261227T1627Z|1630Z`, `data_fut/*.bak.20261227T1630Z`), JSON in `research/pit_probe/cache_refresh_2026-12-27*.json`. Futures need the `_F` -> `=F` Yahoo mapping (`CL_F` = `CL=F`), not `_X` -> `=X`; the first pass 404'd on them and the fixed pass updated all 24.
+
+| Cache | Updated | Skipped (dividend) | Failed |
+|---|---:|---:|---:|
+| data_proof | 35 | 21 | 0 |
+| data_fut | 24 | 0 | 0 |
+
+Integrity after: 0 files with duplicate/unsorted dates or empty closes in the last rows.
+
+**Why 21 data_proof ETFs were deliberately skipped:** these files store adjusted OHLC (close == adjclose on their last row), and Yahoo rescales the whole adjusted history after each distribution. Since a dividend has occurred since the file's last bar (e.g. SPY, QQQ, TLT still end 2026-12-11), appending today's adjusted rows to the old ones would put two scales in one file - a fake jump. A consistent refresh for those means re-fetching the full series, which would change historical rows and break reproducibility of past trials; that is a decision, not a routine step, so I left them untouched.
+
+### Post-run cache refresh 2: data_deep and data_eq_wide (2026-12-27 17:25Z)
+
+Append-only with backups (`*.bak.20261227T1722Z` / `T1724Z`), JSON in `research/pit_probe/cache_refresh_data_deep_2026-12-27.json` and `cache_refresh_data_eq_wide_2026-12-27.json`. **CORRECTED 20:32Z - this was wrong.** Both dirs store DIVIDEND-ADJUSTED (total-return) OHLC, not raw; the 17:24Z check compared today's close, which always equals adjclose. The raw Yahoo rows appended then created a small seam on ex-dividend files; see the 'CORRECTION 20:32Z' section at the end of this file and the fixed rows.
+
+| Cache | Files | Updated | Last bar after | Notes |
+|---|---:|---:|---|---|
+| data_deep | 30 | 30 | 2026-12-24 | 0 failed |
+| data_eq_wide | 198 | 196 | 2026-12-24 | BF_B 404 (delisted), AES unchanged (Yahoo serves no newer bars for it either - same stub seen in the PIT fetch), BF_B stays 2026-12-21 |
+
+Integrity after: 0 files with unsorted/duplicate dates or empty closes.
+
+### data_proof_fx_local rebuilt from the refreshed data_proof FX (2026-12-27 18:42Z)
+
+After refreshing data_proof FX to 2026-12-24 (earlier today), the exchange-local copy `data_proof_fx_local/` (built by `research/fx_bar_dates/build_fx_local_dates.py`, used by the exchange-local FOREX synthesis row) was still at 2026-12-11. Rebuilt it with the lab's own script: all four pairs end 2026-12-24, weekdays only, `max_abs_value_diff` 0.0, `weekend_rows_out` 0 (manifest `data_proof_fx_local/manifest_fx_local.json`, created 2026-12-27T18:41:48Z). Backups: /tmp/data_proof_fx_local.bak.20261227T1840Z.
+
+While verifying, I found and removed two invalid rows I had appended earlier: `GBPUSD_X` and `AUDUSD_X` 2026-12-27 rows were flat-OHLC Sunday snapshots (open=high=low=close, stamped 02:34Z / 18:29Z Sunday, before FX opens 22:00Z). Originals kept as `data_proof/{GBPUSD_X,AUDUSD_X}.csv.bak.20261227T1841Z`. The crypto 12-27 rows are real bars (non-flat) and were kept.
+
+Note: check_synthesis_numbers.py failed once at 18:42Z only because a parallel lane was mid-bookkeeping trial 315 / H316 (livelab counter 315, synthesis written 18:12Z without the H316 row yet); synthesis and snapshot are in sync and this is not related to the FX rebuild.
+
+### Drawdown gap by year: the roster also understates risk (2026-12-27 19:12Z)
+
+Same series as pit_benchmark.py, per year, script `research/pit_probe/mdd_gap_by_year.py` -> `mdd_gap_by_year.json` (MDD gap = survivor MDD - PIT MDD, positive = survivor looks SAFER):
+
+| year | PIT SR / MDD / ret | SURV SR / MDD / ret | MDD gap |
+|---|---|---|---:|
+| 2018 | -0.436 / -19.59% / -7.71% | -0.364 / -18.35% / -6.36% | +1.24 pp |
+| 2019 | +2.207 / -6.93% / +31.02% | +2.331 / -6.39% / +31.53% | +0.54 pp |
+| 2020 | +0.537 / -40.05% / +14.29% | +0.500 / -38.96% / +12.55% | +1.09 pp |
+| 2021 | +2.014 / -6.24% / +30.81% | +2.139 / -5.29% / +31.84% | +0.95 pp |
+| **2022** | **-0.368 / -20.85% / -10.64%** | **-0.040 / -17.08% / -3.01%** | **+3.77 pp** |
+| 2023 | +1.114 / -13.00% / +15.80% | +0.989 / -11.29% / +12.82% | +1.71 pp |
+| 2024 | +1.118 / -7.19% / +13.17% | +1.296 / -7.77% / +14.33% | -0.58 pp |
+| 2025 | +0.745 / -16.04% / +12.14% | +0.959 / -14.29% / +15.25% | +1.75 pp |
+| 2026 | +1.073 / -7.75% / +13.89% | +1.224 / -8.19% / +14.81% | -0.44 pp |
+
+**The survivor roster looked safer in 7 of 9 years**, worst in 2022: it shows a -17.08% drawdown and -3.01% year against the true -20.85% / -10.64%. So the roster inflates not just Sharpe but the risk-adjusted story of the one crash in the window - any published arena drawdown on the survivor roster is optimistic by roughly 1-4 pp per year. Same caveat as above: 101 delisted names missing, so a lower bound.
+
+### Robustness: dropping the jump-prone tickers barely moves the gap (2026-12-27 19:33Z)
+
+The feasibility probe warned about ticker reuse (a delisted company's ticker later reused returns the new company's bars). The DQ pass found 14 single-bar jumps over 80% and stored the first 10 names (HIG, HUBB, LUMN, LVS, MNST, MRNA, MS, NKTR, NVR, PARA - the JSON list is truncated at 10 of 14). Dropping those 10 from the PIT universe and re-running the strict comparison (`research/pit_probe/gap_drop_jump_names.py` -> `gap_drop_jump_names.json`): PIT +0.6625 -> +0.6707, survivor unchanged +0.7526, so the gap moves from **+0.0901 to +0.0819** - 0.008, not material. Ticker reuse / corporate-event contamination is therefore not driving the measured gap (and the 4 unlisted jump names would only shrink it further by the same logic).
+
+### CORRECTION: the +0.2049 lab-semantics gap was overstated by dividends - adjusted-open gap is +0.0987 (2026-12-27 20:20Z)
+
+Found while re-reading H224 (20:05Z). `gap_lab_semantics.py` (and `gap_lab_validonly.py`) compared the survivor roster's **total-return** prices (`data_eq_wide` stores dividend-adjusted open/close - AAPL 2026-12-24 open 345.67 vs Yahoo raw 345.67, but 2001-01-02 0.2223 vs raw 0.2656; KO 2020-03-02 43.77 open vs raw 55.92) against the PIT universe's Yahoo **split-only** open/close. The dividend component therefore showed up as a fake PIT shortfall.
+
+Fix: `research/pit_probe/gap_lab_semantics_adj.py` - identical code path and survivor control (reproduces +0.7939 / +205.51% to the digit) but PIT opens scaled to total return as `open * adjclose / close` (splits are already in Yahoo OHLC): **PIT +0.6952 / +174.21% vs survivor +0.7939 -> gap +0.0987** (not +0.2049). JSON in `gap_lab_semantics_adj.json`.
+
+So the two readings of the survivorship gap are **+0.0901** (strict close-to-close) and **+0.0987** (lab benchmark semantics) - both on the same ~+0.10 scale. The earlier "+0.09 to +0.20" range is withdrawn; the standing haircut is **+0.09 to +0.10, i.e. ~+0.1 Sharpe**. The decision itself (no purchase, haircut, equity families frozen) does not change in sign or conclusion.
+
+Side finding on the data: `data_eq_wide` vs Yahoo raw agrees to 1e-4 on 98.0% of the 1.28M overlapping bars (26,129 differ, worst 0.77% - MDT 2008-02-14), i.e. the survivor files are dividend-adjusted with minor rounding-era differences.
+
+### Non-trial re-read: H224 residual momentum on the PIT universe (2026-12-27 20:18Z)
+
+Question: H224 (residual momentum, top 20 of the wide roster, monthly, 5 bps/side) scored net SR **+0.8972** vs EW roster **+0.7939**, gates a, c, d PASS, gate (b) FAIL +0.1033 CI [-0.2933,+0.4673] on the survivor roster. Does it change on the point-in-time membership? Spec sealed BEFORE running: `research/pit_probe/PRE_SPEC_h224_pit.md` sha256 `98e468decafebe841745ddbac8628175b49898fab0753606b1d33e7114a9601c` (`sha256sum -c` OK after the runs, `.sealed` identical). Script `h224_pit.py`; JSON `h224_pit.json` (+ `h224_pit_clean.json`).
+
+| Arm | Universe | OOS bars | Book SR / cum / MDD | Benchmark SR / cum | Gate (a) | Gate (b) diff CI | Gate (c) bp CI | Gate (d) pct | Verdict |
+|---|---|---:|---|---|---|---|---|---|---|
+| surv_control (= H224) | 198 survivors, total-return | 2,254 | +0.8972 / +330.19% / -32.43% | +0.7939 / +205.51% | PASS [+0.3904,+1.4172] | FAIL +0.1033 [-0.2933,+0.4673] | PASS +39.8 [+4.0,+78.3] | PASS 99.2 | FAIL 3/4 (reproduces H224 to the digit) |
+| surv_common_bars | same, through 2026-12-17 | 2,253 | +0.8874 / +322.09% / -32.43% | +0.7888 / +202.93% | PASS [+0.3856,+1.4019] | FAIL +0.0985 [-0.2980,+0.4589] | PASS +40.5 [+4.1,+78.2] | PASS 99.2 | FAIL 3/4 |
+| **pit** | S&P 500 members as of each date (593 tickers on disk, mean 438 eligible) | 2,253 | +0.6868 / +327.10% / -44.49% | +0.6863 / +169.89% | PASS [+0.2362,+1.1554] | FAIL +0.0005 [-0.4641,+0.4344] | FAIL +57.5 [-5.5,+123.3] | FAIL 81.2 | FAIL 1/4 |
+| pit_clean | PIT minus 17 tickers with any >50% daily move in 2018+ | 2,253 | +0.7138 / +358.95% / -47.44% | +0.6997 / +175.09% | PASS | FAIL +0.0141 [-0.4603,+0.4646] | FAIL p 0.0585 | FAIL 85.2 | FAIL 1/4 |
+
+PIT prices: total-return opens = open*adjclose/close, closes = adjclose; membership from `data_pit/sp500_ticker_start_end.csv`; 108 rebalances / 107 holding periods, identical dates to H224. First run (20:14Z) was discarded: I had forgotten to restrict the universe to membership on each date, which gave a fake +0.8916 benchmark; the corrected run gives +0.6863, consistent with the +0.6625/+0.6952 PIT benchmark series.
+
+**Verdict per the sealed rule: PIT-DEPENDENT, in the direction of no edge.** H224's apparent edge (gate c PASS, gate d PASS, +0.10 SR over EW on the survivor roster) collapses on the point-in-time universe: book SR +0.6868 vs PIT benchmark +0.6863 (diff +0.0005, CI [-0.464,+0.434]), gate (c) FAIL, gate (d) FAIL. The survivor reading was mostly the inflated roster. H224 remains FAIL either way; nothing promoted, counter unchanged.
+
+Note: the PIT run's own dividend scaling matters - with raw (split-only) PIT opens the same benchmark is +0.5826 vs +0.6863 adjusted; the survivor side is total-return so the adjusted comparison is the apples-to-apples one.
+
+### CORRECTION 20:32Z: data_eq_wide and data_deep store dividend-adjusted OHLC; my 17:22-17:24Z append created a seam and was fixed
+
+Found at 20:25Z while re-reading H224. `data_eq_wide` and `data_deep` store **dividend-adjusted (total-return) OHLC**, where stored `close` is the adjusted price (AAPL 2001-01-02 stored close 0.2223 vs Yahoo raw 0.2656; SPY 2004-01-02 73.223 vs raw 111.23; KO 2020-03-02 43.77 vs raw 55.92). My earlier claim that these dirs store RAW OHLC was wrong: the 17:24Z check compared today's close, where raw always equals adjclose.
+
+**What was affected:** the 17:22Z (data_deep) and 17:24Z (data_eq_wide) append added raw Yahoo rows after 2026-12-18 (data_eq_wide) / 2026-12-14 (data_deep). For files that went ex-dividend in those days the appended rows were on the wrong scale:
+- data_eq_wide: 4 of 196 files (CINF, DHR, HUM, MDT), factors 1.0020 to 1.0078.
+- data_deep: 22 of 30 files (EEM, EFA, EWJ, HYG, IEF, IWM, LQD, QQQ, SHY, TLT, VNQ, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY), factors 1.0015 to 1.0140.
+- Unaffected: data_fut (raw OHLC, close == Yahoo raw on the appended rows). data_proof stores raw OHLC with a separate `adjclose` column: the 21 skipped ETFs were not appended; the 23 files refreshed (stocks, crypto, futures, FX) have adjclose matching Yahoo's current adjclose on every historical row except 2 pre-existing crypto rows per coin (Yahoo data revisions on 2026-12-13 / today, not from my append). NOTE the 21 skipped ETFs' `adjclose` column sits on an older dividend baseline (e.g. SPY 2001-12-12 stored adjclose 72.8555 vs Yahoo 72.6188), so their stored total-return series is internally consistent but ends 2026-12-11.
+
+**Fix:** for each file `k = stored_last_close / yahoo_adjclose(last date)`; each appended row was rewritten as `open/high/low * (adjclose/close) * k` and `close = adjclose * k`. Pre-append rows are byte-identical to the original backups. New backups `*.csv.bak.20261227T2030Z` hold the pre-fix rows; the original `*.csv.bak.20261227T1722Z|T1724Z` hold the pre-append files. Log `/tmp/fix_seam_log.json` (VM only).
+
+**Verification:** 226 files checked, 0 bad OHLC rows; appended-row close returns match Yahoo adjclose returns to 4.5e-8; ratio spread across the last 6 bars <= 5.2e-8 on every file.
+
+**Re-checks after the fix:**
+- H224 survivor control re-run: unchanged (book SR 0.8972, bench 0.7939, gate b +0.1033 [-0.2933,+0.4673], 0 look-ahead mismatches) - identical to the H224 record.
+- H316 re-run on the fixed data_deep (output only to /tmp, original files NOT modified): book net SR 0.7432 / +129.86% / MDD -23.91% vs EW-27 +0.7661 / +121.80%; (a) PASS, (b) FAIL -0.0229 [-0.2235,+0.1507], (c) FAIL +22.19 bp [-28.80,+75.51], (d) FAIL 40.4 pct -> FAIL 1 of 4, same verdict as recorded (0.7395 / 0.7627 before the fix).
+- H317 re-run (output to /tmp only): identical to the record (0.8082 vs 0.9501). Its data_proof inputs were not touched by this fix.
+
+Lesson: never judge a cache's adjustment convention from its last close (raw == adjclose on the last bar); compare a historical bar.
+
+### Non-trial re-read: H203 12-1 momentum on the PIT universe (2026-12-27 21:10Z)
+
+Question: H203 (12-1 skip-month momentum, top 20 of the wide roster, monthly, 5 bps/side) scored net SR **+0.8249** vs EW roster **+0.7939**, gates (a) and (c) PASS, (b) and (d) FAIL (gate b +0.0310 CI [-0.3597,+0.3689]; gate c +41.74 bp CI [+8.15,+77.20]; gate d 90.6 pct) on the survivor roster. It is the lab's strongest equity selection signal and the parent of H224. Spec sealed BEFORE running: `research/pit_probe/PRE_SPEC_h203_pit.md` sha256 `1dad23464d3abb386af0d89f93143722e4f6daf818834a828c0292daad36220c` (`sha256sum -c` OK after the runs, `.sealed` identical). Script `h203_pit.py` -> `h203_pit.json`, `h203_pit_clean.json`, `h203_pit_surv.json`, `h203_pit_surv_common.json`.
+
+| Arm | Universe | OOS bars | Book SR / cum / MDD | Benchmark SR / cum | Gate (a) | Gate (b) diff CI | Gate (c) bp CI | Gate (d) pct | Verdict |
+|---|---|---:|---|---|---|---|---|---|---|
+| surv_control (= H203) | 198 survivors, total-return | 2,254 | +0.8249 / +322.90% / -32.65% | +0.7939 / +205.51% | PASS [+0.3509,+1.3117] | FAIL +0.0310 [-0.3597,+0.3689] | PASS +41.74 [+8.15,+77.20] | FAIL 90.6 | FAIL 2/4 (reproduces H203 to the digit) |
+| surv_common_bars | same, through 2026-12-17 | 2,253 | +0.8150 / +314.17% / -32.65% | +0.7888 / +202.93% | PASS [+0.3485,+1.2958] | FAIL +0.0262 [-0.3630,+0.3774] | PASS +41.74 [+7.83,+76.94] | FAIL 89.8 | FAIL 2/4 |
+| **pit** | S&P 500 members as of each date (591 tickers on disk, mean 438 eligible) | 2,253 | +0.5814 / +235.94% / -47.14% | +0.6863 / +169.89% | PASS [+0.1399,+1.0378] | FAIL -0.1049 [-0.5748,+0.3144] | FAIL +34.99 [-34.30,+107.88] | FAIL 46.6 | FAIL 1/4 |
+| pit_clean | PIT minus 17 tickers with any >50% daily move in 2018+ | 2,253 | +0.5945 / +247.81% / -47.83% | +0.6997 / +175.09% | PASS [+0.1479,+1.0596] | FAIL -0.1051 [-0.5790,+0.3175] | FAIL +37.37 [-34.45,+114.82] | FAIL 48.0 | FAIL 1/4 |
+
+PIT prices: total-return opens = open*adjclose/close, closes = adjclose; membership from `data_pit/sp500_ticker_start_end.csv`; 108 rebalances / 107 holding periods, same dates as H224. Determinism: running `h203_pit.py both` twice gives byte-identical JSON; `h203_pit.py pit_clean` gives byte-identical JSON.
+
+**Verdict per the sealed rule: PIT-DEPENDENT.** On the point-in-time universe H203's gate (c) forecast content is no longer significant (+34.99 bp CI [-34.30,+107.88], p 0.2038; survivor +41.74 bp CI [+8.15,+77.20]) and the book's Sharpe falls below the PIT benchmark (+0.5814 vs +0.6863, diff -0.1049). The pass pattern changes from (a,c) to (a) only. H203 remains FAIL either way; nothing promoted, counter unchanged. Together with H224 (residual momentum, PIT +0.0005 vs survivor +0.1033) this says the survivor-roster tilt evidence for cross-sectional momentum on the wide equity roster does not survive point-in-time membership.
+
+### Non-trial re-read: H226 wide-roster minimum-variance book on the PIT universe (2026-12-27 23:10Z)
+
+Question: H226 (minimum-variance book on the 198-name wide roster: shrunk 60-day covariance, cap = max(0.05, 2/n), monthly, long-only, fully invested, 5 bps/side) scored net SR **+0.6692** / +104.93% / MDD -25.86% / vol 13.33% vs EW roster **+0.7939** / +205.51% / vol 17.71%, gates (a) and (c) PASS, (b) and (d) FAIL (diff -0.1248 CI [-0.4132,+0.1584]; vol diff +0.0439 CI [+0.0344,+0.0544]; placebo 22.8th pct) on the survivor roster. Does it change on point-in-time membership? Spec sealed BEFORE running: `research/pit_probe/PRE_SPEC_h226_pit.md` sha256 `3ae6bf2558a57ffdb0aee8acabc3b5356526c4b9b86421584448dad8d4b98fcb` (`sha256sum -c` OK after the runs, `.sealed` identical). Script `h226_pit.py` -> `h226_pit.json` (+ `h226_pit_surv.json`, `h226_pit_surv_common.json`, `h226_pit_lastspan.json`, `h226_pit_clean.json`).
+
+| Arm | Universe | OOS bars | Book SR / cum / MDD / vol | Benchmark SR / cum / vol | Gate (a) SR CI | Gate (b) diff CI | Gate (c) vol diff CI | Gate (d) pct | Verdict |
+|---|---|---:|---|---|---|---|---|---|---|
+| surv_control (= H226) | 198 survivors, total-return | 2,254 | +0.6692 / +104.93% / -25.86% / 13.33% | +0.7939 / +205.51% / 17.71% | PASS [+0.1598,+1.2440] | FAIL -0.1248 [-0.4132,+0.1584] | PASS +0.0439 [+0.0344,+0.0544] | FAIL 22.8 | FAIL 2/4 (reproduces H226 to the digit) |
+| surv_common_bars | same, through 2026-12-18 | 2,253 | +0.6631 / +103.39% / -25.86% / 13.33% | +0.7888 / +202.93% / 17.72% | PASS [+0.1621,+1.2219] | FAIL -0.1257 [-0.4136,+0.1574] | PASS +0.0439 [+0.0345,+0.0545] | FAIL 22.8 | FAIL 2/4 |
+| **pit** | S&P 500 members as of each date, all membership spans (591 tickers on disk, mean 435 eligible, 348..496) | 2,253 | +0.6818 / +103.26% / -24.21% / 12.86% | +0.6860 / +169.80% / 18.76% | PASS [+0.1870,+1.2162] | FAIL -0.0042 [-0.3256,+0.3121] | PASS +0.0590 [+0.0474,+0.0713] | FAIL 83.8 | FAIL 2/4 |
+| pit_lastspan | same PIT universe, last membership span only (the h203/h224 loader convention) | 2,253 | +0.6707 / +100.78% / -24.21% / 12.87% | +0.6878 / +170.70% / 18.76% | PASS [+0.1741,+1.2051] | FAIL -0.0172 [-0.3403,+0.2976] | PASS +0.0590 [+0.0473,+0.0713] | FAIL 78.4 | FAIL 2/4 |
+| pit_clean | PIT minus 17 tickers with any >50% daily close move in 2018+ (574 tickers, mean 428 eligible) | 2,253 | +0.7599 / +122.89% / -23.92% / 12.90% | +0.7013 / +175.88% / 18.69% | PASS [+0.2578,+1.3134] | FAIL +0.0587 [-0.2543,+0.3592] | PASS +0.0579 [+0.0470,+0.0698] | PASS 96.2 | FAIL 3/4 |
+
+PIT prices: total-return opens = open*adjclose/close, closes = adjclose; membership from `data_pit/sp500_ticker_start_end.csv` (this run reads ALL membership spans per ticker; 52 tickers have more than one span, and the last-span-only convention is reported separately as `pit_lastspan` to check it does not matter); 108 rebalances, same decision dates as H226. Cost 5.13% (PIT) vs 4.43% (survivor). Determinism: all five JSONs are byte-identical across two full runs (`sha256 h226_pit.json b5edfc33...`, `h226_pit_clean.json ecaf9cf0...`, `h226_pit_lastspan.json e079f6ed...`, `h226_pit_surv.json 484c0454...`, `h226_pit_surv_common.json 82cf1a61...`).
+
+**Verdict per the sealed rule: PIT-ROBUST.** The pass pattern is unchanged on the point-in-time universe: gates (a) and (c) PASS, (b) and (d) FAIL, FAIL 2/4 either way. The volatility reduction is, if anything, stronger on PIT (vol diff +0.0590 CI [+0.0474,+0.0713] vs +0.0439 survivor; book vol 12.86% vs PIT benchmark 18.76%) and the Sharpe gap to EW shrinks from -0.1248 to -0.0042 (CI still spans 0). The `pit_clean` sensitivity is the only arm that passes gate (d) (96.2nd pct, p 0.0399) but it still fails (b) and it is a post-hoc exclusion, so it is not a gate result. H226 remains FAIL (gates b and d), and no variant is queued; nothing promoted, counter unchanged.
+
+Read alongside the other PIT re-reads: H296 drawdown throttle and Trend 10/200 PIT-ROBUST; H224 residual momentum and H203 12-1 momentum PIT-DEPENDENT; H226 minimum-variance PIT-ROBUST (its risk reduction survives point-in-time membership but it does not beat EW on Sharpe).
+
+### Convention check: H203 and H224 PIT loaders used the last membership span only (2026-12-27 23:52Z)
+
+`data_pit/sp500_ticker_start_end.csv` can have several rows per ticker (52 tickers join, leave and re-join the S&P 500). The `h203_pit.py` / `h224_pit.py` loaders built `mem[ticker] = (start, end)` in file order, so only the LAST span counted. The H226 re-read (`h226_pit.py`) reads ALL spans, and its `pit_lastspan` arm showed the two conventions give the same verdict. To make sure the earlier two verdicts do not depend on that convention, copies `research/pit_probe/h203_pit_allspans.py` and `h224_pit_allspans.py` (same code, loaders return every span) were run on the PIT universe; the original scripts and JSONs were not modified (`cmp` against `.bak.20261227T2350Z` OK).
+
+| Trial | Arm | Book SR / cum / MDD | PIT benchmark SR / cum | Gate (a) | Gate (b) diff CI | Gate (c) | Gate (d) pct | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| H203 | original (last span only) | +0.5814 / +235.94% / -47.14% | +0.6863 / +169.89% | PASS [+0.1399,+1.0378] | FAIL -0.1049 [-0.5748,+0.3144] | FAIL +34.99 bp [-34.30,+107.88] | FAIL 46.6 | FAIL 1/4 |
+| H203 | all spans (`h203_pit_allspans.json`) | +0.5814 / +235.94% / -47.14% | +0.6844 / +168.99% | PASS [+0.1399,+1.0378] | FAIL -0.1031 [-0.5719,+0.3151] | FAIL +35.19 bp [-33.77,+108.04] | FAIL 45.8 | FAIL 1/4 |
+| H224 | original (last span only) | +0.6868 / +327.10% / -44.49% | +0.6863 / +169.89% | PASS [+0.2362,+1.1554] | FAIL +0.0005 [-0.4641,+0.4344] | FAIL +57.5 bp (p 0.0655) | FAIL 81.2 | FAIL 1/4 |
+| H224 | all spans (`h224_pit_allspans.json`) | +0.6829 / +322.94% / -44.49% | +0.6844 / +168.99% | PASS [+0.2316,+1.1543] | FAIL -0.0015 [-0.4678,+0.4318] | FAIL +56.8 bp (p 0.069) | FAIL 84.2 | FAIL 1/4 |
+
+All-spans runs: 591 tickers, mean eligible 439.7 (vs 438.0), 2,253 OOS bars 2018-01-02..2026-12-17, no-look-ahead 200 re-checks 0 mismatches; both JSONs byte-identical on a second run (`h203_pit_allspans.json` sha256 `e8b02c87...`, `h224_pit_allspans.json` sha256 `c0b10543...`). **Verdict: both PIT-DEPENDENT conclusions stand unchanged** under the all-spans convention.
