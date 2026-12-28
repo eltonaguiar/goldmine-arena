@@ -307,5 +307,28 @@
     }
    ]
   }
+ },
+ "class_concentration": {
+  "CROSS": {
+   "n": 43,
+   "q_below_05": 15,
+   "expected": 2.15,
+   "positive": 12,
+   "negative": 3
+  },
+  "CRYPTO": {
+   "n": 21,
+   "q_below_05": 7,
+   "expected": 1.05,
+   "positive": 6,
+   "negative": 1
+  },
+  "EQUITY": {
+   "n": 10,
+   "q_below_05": 2,
+   "expected": 0.5,
+   "positive": 1,
+   "negative": 1
+  }
  }
 }

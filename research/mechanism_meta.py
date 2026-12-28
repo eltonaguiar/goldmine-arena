@@ -37,7 +37,7 @@ def mechanism(family):
 
 
 def load():
-    rows, seen = [], set()
+    rows, p_rows, seen = [], [], set()
     for f in glob.glob(os.path.join(RES, 'h*', '*.json')):
         if any(x in os.path.basename(f) for x in ('.bak', '_before', '_old', '_copy')):
             continue
@@ -53,15 +53,17 @@ def load():
         x = next((gc[k] for k in ('mean_hi_minus_lo', 'mean_active_diff', 'mean_top_minus_bottom',
                                  'mean_in_minus_out', 'diff_bp') if isinstance(gc.get(k), (int, float))), None)
         p = gc.get('p_le_0')
+        fam = d.get('family')
+        if fam and isinstance(p, (int, float)) and math.isfinite(p):
+            p_rows.append(dict(family=fam, cls=fam.split(':')[0], p=p))
         if x is None or not isinstance(p, (int, float)) or not math.isfinite(x):
             continue
-        fam = d.get('family')
         if not fam:
             continue
         rows.append(dict(trial=t, h=d.get('h') or d.get('hypothesis'), family=fam,
                          cls=fam.split(':')[0], mech=mechanism(fam), x=x, p=p,
                          unit='bp' if abs(x) > 1 else 'frac'))
-    return rows
+    return rows, p_rows
 
 
 def binom_two_sided(k, n):
@@ -70,7 +72,7 @@ def binom_two_sided(k, n):
 
 
 def main():
-    rows = load()
+    rows, p_rows = load()
     groups = collections.defaultdict(list)
     for r in rows:
         groups[r['mech']].append(r)
@@ -100,8 +102,25 @@ def main():
             mech, len(fams), len(classes), pos, neg, 'n/a' if p is None else '%.4f' % p, cp, cn, 'n/a' if pc is None else '%.4f' % pc))
         for r in out[mech]['readings']:
             lines.append('    %-34s trial %3d %-12s %+12.4f %s' % (r['family'], r['trial'], r['h'], r['x'], r['unit']))
+    # where does the forecast-content evidence concentrate? per asset class, count the
+    # readings with q = min(p, 1-p) < 0.05 against 5% of that class's readings.
+    cls_rows = collections.defaultdict(list)
+    for r in p_rows:
+        cls_rows[r['cls']].append(r)
+    concentration = {}
+    for c, rs in sorted(cls_rows.items(), key=lambda kv: -len(kv[1])):
+        if len(rs) < 10:
+            continue
+        qs = [min(r['p'], 1 - r['p']) for r in rs]
+        concentration[c] = dict(n=len(rs), q_below_05=sum(1 for v in qs if v < 0.05),
+                                expected=round(0.05 * len(rs), 2),
+                                positive=sum(1 for r in rs if r['p'] < 0.05),
+                                negative=sum(1 for r in rs if r['p'] > 0.95))
+        lines.append('class %-9s n=%-3d q<0.05 %-2d (expected %.2f)  positive %d / negative %d' % (
+            c, len(rs), concentration[c]['q_below_05'], concentration[c]['expected'],
+            concentration[c]['positive'], concentration[c]['negative']))
     print('\n'.join(lines))
-    json.dump(dict(note='cross-class mechanism sign test over gate (c) leg spreads; magnitudes not pooled', mechanisms=out), open(os.path.join(RES, 'mechanism_meta.json'), 'w'), indent=1)
+    json.dump(dict(note='cross-class mechanism sign test over gate (c) leg spreads; magnitudes not pooled', mechanisms=out, class_concentration=concentration), open(os.path.join(RES, 'mechanism_meta.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':
