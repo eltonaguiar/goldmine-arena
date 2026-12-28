@@ -1,0 +1,20 @@
+{
+ "note": "non-trial coverage audit of the point-in-time inputs",
+ "window": [
+  "2018-01-01",
+  "2026-12-18"
+ ],
+ "sample_dates": 108,
+ "saved_yahoo_files": 593,
+ "probe_served": 765,
+ "probe_total": 1209,
+ "member_days": 54443,
+ "covered": 48968,
+ "covered_frac": 0.8994,
+ "delisted_member_days": 8683,
+ "delisted_covered": 3737,
+ "delisted_covered_frac": 0.4304,
+ "current_member_days": 45760,
+ "current_covered": 45231,
+ "current_covered_frac": 0.9884
+}
