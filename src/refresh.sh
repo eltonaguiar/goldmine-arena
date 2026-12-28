@@ -72,6 +72,10 @@ pipeline() {
   run arena.py
   run live_book.py
   run ledger.py
+  # live.json changes on every run, and the synthesis paper-book row quotes it,
+  # so resync that row here or check_synthesis_numbers.py fails within 2 hours.
+  run_optional research/fx_bar_dates/sync_paper_book_row.py
+  run_optional research/forward_paper_ledger.py
   # Mirror the paper book counts into the QUEUE.md header (checked again by
   # verify_numbers.py, so a stale header fails the audit instead of shipping).
   run sync_queue_book.py
