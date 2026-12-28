@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-28",
+ "symbol": "NG_F",
+ "before_close_1224": 3.125999927520752,
+ "after_close_1224": 3.444000005722046,
+ "yahoo_now": 3.444,
+ "data_ng_f_csv": 3.444,
+ "rows_changed": 1,
+ "changed_dates": [
+  "2026-12-24"
+ ],
+ "why": "the 2026-12-27T16:28Z fetch stored an incomplete 12-24 bar (close 3.126, volume 76581) while Yahoo now returns the settled bar (3.444, volume 69781) that data/NG_F.csv already had",
+ "trial_impact": "none: the latest OOS end among the results files that read NG_F is 2026-12-18 (h211; h215 2026-12-12, h216 and h287 2026-12-10), all before the corrected 2026-12-24 bar; wf_fut12 is walk-forward with no single end",
+ "backup": "data_proof_bak/NG_F.csv.badbar.20261228T2305Z",
+ "readers_oos_end": {
+  "h216": "2026-12-10",
+  "h287": "2026-12-10",
+  "h211": "2026-12-18",
+  "h215": "2026-12-12",
+  "wf_fut12": "walk-forward, no single oos_end"
+ }
+}
