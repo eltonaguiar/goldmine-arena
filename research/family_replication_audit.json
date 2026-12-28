@@ -1,0 +1,103 @@
+{
+ "note": "non-trial audit over current results JSONs",
+ "json_convention": {
+  "trials": 242,
+  "families": 97,
+  "single_trial_families": 95,
+  "multi_trial_families": 1,
+  "relabelled_reruns": 0,
+  "multi_trial_c_conflict": 0,
+  "multi_trial_b_conflict": 0,
+  "families_with_significant_c": 0,
+  "families_with_any_4of4": 1,
+  "unassigned": 145
+ },
+ "map_convention": {
+  "trials": 242,
+  "families": 199,
+  "single_trial_families": 196,
+  "multi_trial_families": 2,
+  "relabelled_reruns": 1,
+  "multi_trial_c_conflict": 0,
+  "multi_trial_b_conflict": 0,
+  "families_with_significant_c": 1,
+  "families_with_any_4of4": 1,
+  "unassigned": 42
+ },
+ "json_families": [
+  {
+   "family": "CRYPTO:xs-momentum-tilt-8",
+   "trials": [
+    219,
+    243
+   ],
+   "readings": [
+    219,
+    243
+   ],
+   "relabelled": {},
+   "k": 2,
+   "c_signs": [
+    1
+   ],
+   "c_conflict": false,
+   "b_signs": [
+    1
+   ],
+   "b_conflict": false,
+   "c_significant": [],
+   "any_4of4": []
+  }
+ ],
+ "map_families": [
+  {
+   "family": "CROSS:xs-12-1-dd-8",
+   "trials": [
+    280,
+    283
+   ],
+   "readings": [
+    280
+   ],
+   "relabelled": {
+    "283": 280
+   },
+   "k": 2,
+   "c_signs": [
+    -1
+   ],
+   "c_conflict": false,
+   "b_signs": [
+    -1
+   ],
+   "b_conflict": false,
+   "c_significant": [
+    280
+   ],
+   "any_4of4": []
+  },
+  {
+   "family": "CRYPTO:xs-momentum-tilt-8",
+   "trials": [
+    219,
+    243
+   ],
+   "readings": [
+    219,
+    243
+   ],
+   "relabelled": {},
+   "k": 2,
+   "c_signs": [
+    1
+   ],
+   "c_conflict": false,
+   "b_signs": [
+    1
+   ],
+   "b_conflict": false,
+   "c_significant": [],
+   "any_4of4": []
+  }
+ ]
+}
