@@ -2,7 +2,7 @@
 
 
 <!-- CURRENT_STATE_START -->
-### CURRENT STATE (generated 2026-12-28 16:55Z from the results JSONs by research/build_current_state.py)
+### CURRENT STATE (generated 2026-12-28 17:07Z from the results JSONs by research/build_current_state.py)
 
 - **245 results JSONs, highest trial number 331**; trial counter in livelab.md: 331
 - **Trials that passed all four gates: 1** - trial 217 / H218 (CRYPTO:xs-momentum-tilt-4)
@@ -661,8 +661,13 @@ break-even fee is 19.95 bps/side, so for those the binding constraint is uncerta
 not cost.
 
 **The placebo gate is too generous.** Gate (d) percentile ranks are not uniform (mean
-61.3 vs 50, 33 above 95 vs 10.3 expected, KS p ~ 0) because the placebo keeps the
-rule's exposure timing while only shuffling weights. It is still informative: gate (d)
+61.3 vs 50, 33 above 95 vs 10.3 expected, KS p ~ 0). The cause is NOT established
+(correction 2026-12-28 17:13Z): the placebo reshuffles the weight multiset at every
+rebalance, so it keeps neither the rule's exposure timing nor its turnover - on H332 the
+placebo paid 12.80% cost vs the book's 8.06% (|dw| 0.757 vs 0.477 per rebalance, a Monte
+Carlo of that multiset predicting 0.750) and had a HIGHER gross SR (0.908 vs 0.821). An
+earlier version of this paragraph said the placebo kept the exposure timing; that was
+wrong. It is still informative: gate (d)
 passes beat their benchmark 19 of 33 times (57.6%) versus 39 of 173 (22.5%) when they
 fail, exact Fisher one-sided p 0.000105. So a gate (d) PASS is weak positive evidence,
 never a promotion criterion on its own.

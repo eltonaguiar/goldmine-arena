@@ -59,7 +59,7 @@ lines = [
     '- Percentiles are NOT uniform: mean %.1f (50 under the null), %d above 95 vs %.1f expected.' % (go.get('mean_pct', 0), go.get('above_95', 0), go.get('expected_above_95', 0)),
     '- But it carries information: gate (d) passes beat their benchmark %.1f%% of the time vs %.1f%% when failing' % (100 * (t22.get('rate_when_pass') or 0), 100 * (t22.get('rate_when_fail') or 0)),
     '  (%d/%d vs %d/%d, exact Fisher one-sided p %.6f).' % (t22.get('pass_and_beat', 0), t22.get('pass_and_beat', 0) + t22.get('pass_and_not', 0), t22.get('fail_and_beat', 0), t22.get('fail_and_beat', 0) + t22.get('fail_and_not', 0), t22.get('fisher_p_one_sided', 1)),
-    '- Cause: the placebo shuffles the weight multiset but keeps the exposure timing, so a rule that sits in cash in bad stretches wins by timing.',
+    '- Cause NOT established (2026-12-28 17:1xZ correction): the placebo reshuffles the weight multiset at every rebalance, so it keeps neither the rule\'s exposure timing nor its turnover. On H332 the placebo paid 12.80% cost vs the book\'s 8.06% (|dw| 0.757 vs 0.477 per rebalance; a Monte Carlo of that multiset predicts 0.750) and had a HIGHER gross SR (0.908 vs 0.821). An earlier version of this line said the placebo kept the exposure timing - that was wrong.',
     '',
     '## Bottom line',
     'No family beats buy-and-hold after multiplicity control; the significant Sharpe evidence',
