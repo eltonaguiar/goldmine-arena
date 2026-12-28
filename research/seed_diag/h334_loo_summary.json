@@ -1,0 +1,189 @@
+{
+ "generated_by": "H334 leave-one-coin-out (non-trial robustness read, fee 5 bps, base seeds)",
+ "date": "2026-12-28",
+ "base": {
+  "book_sr": 1.0876,
+  "bench_sr": 0.9501,
+  "b_diff": 0.1375,
+  "b_ci": [
+   0.0101,
+   0.2596
+  ],
+  "b_p": 0.04,
+  "c_bp": 160.39,
+  "c_p": 0.0125
+ },
+ "method": "research/seed_diag/h334_loo.py: h334_diag.py with one coin removed from ASSETS (weights renormalise to 1/7 base, 2/7 legs)",
+ "rows": [
+  {
+   "drop": "ADA",
+   "book_sr": 1.1533,
+   "oos_bars": 2385,
+   "b_pass": true,
+   "b_diff": 0.1727,
+   "b_ci": [
+    0.0341,
+    0.2972
+   ],
+   "b_p": 0.0195,
+   "c_pass": true,
+   "c_bp": 185.26,
+   "c_ci": [
+    52.92,
+    338.8
+   ],
+   "c_p": 0.0035,
+   "d_pass": true,
+   "verdict": "PASS"
+  },
+  {
+   "drop": "BCH",
+   "book_sr": 1.1268,
+   "oos_bars": 2385,
+   "b_pass": false,
+   "b_diff": 0.1303,
+   "b_ci": [
+    -0.0252,
+    0.2828
+   ],
+   "b_p": 0.08,
+   "c_pass": true,
+   "c_bp": 148.6,
+   "c_ci": [
+    8.47,
+    324.85
+   ],
+   "c_p": 0.03875,
+   "d_pass": true,
+   "verdict": "FAIL"
+  },
+  {
+   "drop": "BTC",
+   "book_sr": 1.0879,
+   "oos_bars": 2385,
+   "b_pass": false,
+   "b_diff": 0.1354,
+   "b_ci": [
+    -0.0076,
+    0.263
+   ],
+   "b_p": 0.05875,
+   "c_pass": true,
+   "c_bp": 141.3,
+   "c_ci": [
+    16.58,
+    297.37
+   ],
+   "c_p": 0.02425,
+   "d_pass": true,
+   "verdict": "FAIL"
+  },
+  {
+   "drop": "DOGE",
+   "book_sr": 1.0416,
+   "oos_bars": 2385,
+   "b_pass": true,
+   "b_diff": 0.1868,
+   "b_ci": [
+    0.0277,
+    0.337
+   ],
+   "b_p": 0.027,
+   "c_pass": true,
+   "c_bp": 147.29,
+   "c_ci": [
+    33.12,
+    277.49
+   ],
+   "c_p": 0.0135,
+   "d_pass": true,
+   "verdict": "PASS"
+  },
+  {
+   "drop": "ETH",
+   "book_sr": 1.0751,
+   "oos_bars": 2385,
+   "b_pass": false,
+   "b_diff": 0.124,
+   "b_ci": [
+    -0.0247,
+    0.2674
+   ],
+   "b_p": 0.08625,
+   "c_pass": true,
+   "c_bp": 147.68,
+   "c_ci": [
+    11.13,
+    318.73
+   ],
+   "c_p": 0.031,
+   "d_pass": true,
+   "verdict": "FAIL"
+  },
+  {
+   "drop": "LTC",
+   "book_sr": 1.183,
+   "oos_bars": 2385,
+   "b_pass": true,
+   "b_diff": 0.1838,
+   "b_ci": [
+    0.0406,
+    0.3187
+   ],
+   "b_p": 0.01575,
+   "c_pass": true,
+   "c_bp": 190.21,
+   "c_ci": [
+    56.47,
+    355.16
+   ],
+   "c_p": 0.002,
+   "d_pass": true,
+   "verdict": "PASS"
+  },
+  {
+   "drop": "SOL",
+   "book_sr": 0.6321,
+   "oos_bars": 3267,
+   "b_pass": false,
+   "b_diff": 0.1173,
+   "b_ci": [
+    -0.0081,
+    0.2369
+   ],
+   "b_p": 0.05975,
+   "c_pass": true,
+   "c_bp": 117.77,
+   "c_ci": [
+    1.92,
+    272.94
+   ],
+   "c_p": 0.0455,
+   "d_pass": true,
+   "verdict": "FAIL"
+  },
+  {
+   "drop": "XRP",
+   "book_sr": 1.0106,
+   "oos_bars": 2385,
+   "b_pass": false,
+   "b_diff": 0.071,
+   "b_ci": [
+    -0.0681,
+    0.2033
+   ],
+   "b_p": 0.20125,
+   "c_pass": true,
+   "c_bp": 115.42,
+   "c_ci": [
+    9.81,
+    241.9
+   ],
+   "c_p": 0.03325,
+   "d_pass": false,
+   "verdict": "FAIL"
+  }
+ ],
+ "pass_count": 3,
+ "finding": "gate (b) fails when any ONE of BTC, ETH, SOL, XRP or BCH is dropped (5 of 8); it survives only dropping ADA, DOGE or LTC. Gates (a) and (c) hold in all 8 drops."
+}
