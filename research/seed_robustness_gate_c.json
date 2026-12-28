@@ -173,6 +173,19 @@
    "ps": [],
    "reads": [],
    "note": "not re-read: one run exceeds the 3-minute VM call limit"
+  },
+  "h333": {
+   "n_seeds": 6,
+   "ps": [
+    0.109,
+    0.1145,
+    0.11125,
+    0.11075,
+    0.115,
+    0.11475
+   ],
+   "reads": [],
+   "note": "strongest gate (c) point estimate: 141.75 bp/wk identical on every seed; p 0.109-0.115, none below 0.05"
   }
  }
 }
