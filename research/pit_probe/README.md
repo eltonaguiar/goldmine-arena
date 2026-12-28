@@ -12,6 +12,7 @@ Everything here supports the survivorship audit: how much the lab's survivor-onl
 | `roster_survivorship.json` | The 198-name roster is today's index list: 197 members on 2018-01-02, 187 on 2002-01-02 |
 | `pit_benchmark.json` | Strict close-to-close: survivor +0.7526 vs PIT +0.6625 -> gap **+0.0901** (2018-2026) |
 | `pit_benchmark_IS.json` | Same for 2007-2017: +0.6696 vs +0.6399 -> +0.0297 (only 62% of members covered there) |
+| `pit_benchmark_allspans.json` | Strict gap with ALL membership spans per ticker (2026-12-28): PIT +0.6635 vs survivor +0.7526 -> gap **+0.0891** (record +0.0901) - the ~+0.10 haircut is not a span-convention artifact |
 | `gap_lab_semantics.json` | The lab's own benchmark code path, reproduced exactly (+0.7939/+205.51%): PIT +0.5890 -> gap **+0.2049** - **SUPERSEDED 20:20Z**, PIT opens were split-only vs the survivor's dividend-adjusted prices |
 | `gap_lab_semantics_adj.json` | CORRECTED lab-semantics gap, PIT opens scaled by adjclose/close: PIT +0.6952/+174.21% -> gap **+0.0987** |
 | `h224_pit.json` | H224 residual momentum re-read (spec sealed, `PRE_SPEC_h224_pit.md`): survivor control reproduces H224 (+0.8972 vs +0.7939); PIT book +0.6868 vs PIT bench +0.6863 -> PIT-DEPENDENT, FAIL 1/4 |
