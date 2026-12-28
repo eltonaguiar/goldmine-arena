@@ -1,0 +1,100 @@
+{
+ "note": "non-trial: the same XS momentum mechanism on five universes",
+ "rows": [
+  {
+   "trial": 217,
+   "h": "H218",
+   "family": "CRYPTO:xs-momentum-tilt-4",
+   "universe": "4 coins",
+   "book": 1.1104896301399576,
+   "bench": 1.0117178513277585,
+   "d": 0.0988,
+   "p": 0.03525,
+   "ci": [
+    0.007256579809350017,
+    0.19100444553799867
+   ],
+   "oos_bars": 2407
+  },
+  {
+   "trial": 218,
+   "h": "H219",
+   "family": "EQUITY6:xs-momentum-tilt-6",
+   "universe": "6 mega-caps",
+   "book": 1.1683474158329734,
+   "bench": 1.0800229581176684,
+   "d": 0.0883,
+   "p": 0.175,
+   "ci": [
+    -0.06664187227184293,
+    0.24446280740579573
+   ],
+   "oos_bars": 2248
+  },
+  {
+   "trial": 219,
+   "h": "H220",
+   "family": "CRYPTO:xs-momentum-tilt-8",
+   "universe": "8 coins",
+   "book": 1.0246891121362196,
+   "bench": 0.9614535587523827,
+   "d": 0.0632,
+   "p": 0.1465,
+   "ci": [
+    -0.03495022658700886,
+    0.1705883464587763
+   ],
+   "oos_bars": 2407
+  },
+  {
+   "trial": 220,
+   "h": "H221",
+   "family": "ETF:xs-momentum-tilt-27",
+   "universe": "27 ETFs",
+   "book": 0.7713619330128325,
+   "bench": 0.7541414601867781,
+   "d": 0.0172,
+   "p": 0.4315,
+   "ci": [
+    -0.11707956714081025,
+    0.13271916860178523
+   ],
+   "oos_bars": 2249
+  },
+  {
+   "trial": 221,
+   "h": "H222",
+   "family": "FUND:xs-momentum-tilt-20",
+   "universe": "20 mutual funds",
+   "book": 0.4562831587814154,
+   "bench": 0.4327709152959398,
+   "d": 0.0235,
+   "p": 0.293,
+   "ci": [
+    -0.049355936701709124,
+    0.09119206095592913
+   ],
+   "oos_bars": 2248
+  }
+ ],
+ "positive": 5,
+ "n": 5,
+ "one_sided_sign_test_p": 0.0312,
+ "significant": [
+  {
+   "trial": 217,
+   "h": "H218",
+   "family": "CRYPTO:xs-momentum-tilt-4",
+   "universe": "4 coins",
+   "book": 1.1104896301399576,
+   "bench": 1.0117178513277585,
+   "d": 0.0988,
+   "p": 0.03525,
+   "ci": [
+    0.007256579809350017,
+    0.19100444553799867
+   ],
+   "oos_bars": 2407
+  }
+ ]
+}
