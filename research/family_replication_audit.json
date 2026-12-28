@@ -1,5 +1,35 @@
 {
  "note": "non-trial audit over current results JSONs",
+ "multiplicity": {
+  "gate_c": {
+   "families": 151,
+   "q_below_05": 34,
+   "expected_below_05": 7.55,
+   "q_below_01": 18,
+   "expected_below_01": 1.51,
+   "positive_direction": 22,
+   "negative_direction": 12,
+   "min_q": 0.0,
+   "bonferroni_threshold": 0.00033112582781456954,
+   "min_q_survives_bonferroni": true,
+   "min_q_family": "CROSS:vol-managed-60-40",
+   "min_q_family_p": 0.0
+  },
+  "gate_b": {
+   "families": 194,
+   "q_below_05": 29,
+   "expected_below_05": 9.7,
+   "q_below_01": 17,
+   "expected_below_01": 1.94,
+   "positive_direction": 1,
+   "negative_direction": 28,
+   "min_q": 0.0,
+   "bonferroni_threshold": 0.0002577319587628866,
+   "min_q_survives_bonferroni": true,
+   "min_q_family": "CRYPTO:open-interest-positioning",
+   "min_q_family_p": 1.0
+  }
+ },
  "json_convention": {
   "trials": 242,
   "families": 97,

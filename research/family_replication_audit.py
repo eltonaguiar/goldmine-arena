@@ -53,8 +53,8 @@ def load_trials():
         ci = next((gc[k] for k in ('ci90', 'ci90_bp') if isinstance(gc.get(k), list) and len(gc[k]) == 2), None)
         rows[t] = dict(h=d.get('h') or d.get('hypothesis'), family=d.get('family'),
                        path=os.path.relpath(f, RES), verdict=d.get('verdict'),
-                       gc=mean, gc_ci=ci, gc_pass=gc.get('pass_'), gc_n=gc.get('n_periods'),
-                       gb=gb.get('sr_diff'), gb_ci=gb.get('ci90'),
+                       gc=mean, gc_ci=ci, gc_pass=gc.get('pass_'), gc_n=gc.get('n_periods'), gc_p=gc.get('p_le_0'),
+                       gb=gb.get('sr_diff'), gb_ci=gb.get('ci90'), gb_p=gb.get('p_le_0'),
                        n_pass=sum(1 for k in ('gate_a', 'gate_b', 'gate_c', 'gate_d') if (d.get(k) or {}).get('pass_')))
     return rows
 
@@ -142,7 +142,36 @@ def main():
             print(' %-40s %-18s c=%-8s sig=%-10s b=%-8s relabel=%s' % (r['family'], r['trials'], r['c_signs'], r['c_significant'] or '-', r['b_signs'], r['relabelled'] or '-'))
         ap = [(r['family'], r['any_4of4']) for r in rows if r['any_4of4']]
         print(' 4-of-4 families among the multi-trial ones: %s (families_with_any_4of4 in the summary counts every family)' % (ap or 'none'))
-    json.dump(dict(note='non-trial audit over current results JSONs', json_convention=s_json, map_convention=s_map,
+    # multiplicity: one first reading per family, one-sided p-values (uniform under the null)
+    def multiplicity(fam_of, key_p, key_x):
+        first = {}
+        for t in sorted(trials):
+            f = fam_of(t)
+            if f == 'UNASSIGNED' or f in first:
+                continue
+            r = trials[t]
+            if r[key_p] is not None and r[key_x] is not None:
+                first[f] = (t, r[key_p], r[key_x])
+        n = len(first)
+        # two-sided-style q: the gate is one-sided, and a big p means the effect is strong
+        # in the OTHER direction (p > 0.95 = the mean is significantly negative)
+        q = {f: min(v[1], 1 - v[1]) for f, v in first.items()}
+        qs = sorted(q.values())
+        thr = 0.05 / n if n else None
+        best_f = min(q, key=lambda f: (q[f], first[f][1] > 0.5)) if first else None
+        return dict(families=n, q_below_05=sum(1 for v in qs if v < 0.05),
+                    expected_below_05=round(0.05 * n, 2), q_below_01=sum(1 for v in qs if v < 0.01),
+                    expected_below_01=round(0.01 * n, 2),
+                    positive_direction=sum(1 for v in first.values() if v[1] < 0.05),
+                    negative_direction=sum(1 for v in first.values() if v[1] > 0.95),
+                    min_q=qs[0] if qs else None, bonferroni_threshold=thr,
+                    min_q_survives_bonferroni=(qs[0] < thr) if qs else None, min_q_family=best_f,
+                    min_q_family_p=first[best_f][1] if best_f else None)
+
+    mult = {'gate_c': multiplicity(fam_map, 'gc_p', 'gc'), 'gate_b': multiplicity(fam_map, 'gb_p', 'gb')}
+    print('== multiplicity over family first readings (map convention)')
+    print(json.dumps(mult, indent=1))
+    json.dump(dict(note='non-trial audit over current results JSONs', multiplicity=mult, json_convention=s_json, map_convention=s_map,
                    json_families=rows_json, map_families=rows_map),
               open(os.path.join(RES, 'family_replication_audit.json'), 'w'), indent=1)
 
