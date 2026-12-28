@@ -247,7 +247,7 @@ The arena's published verdicts used the old gates. Re-scored from its stored per
 | Beta-matched vs SPY | **127** pass — 308 (71%) of the old passes were market beta |
 | Family-wise correction (490 configs/class) | **0** pass — best book 1.48–1.50 vs thresholds 2.49–3.10 |
 | Independent rebuild of the best survivor (ET-Mean-0743) | 1.533 vs stored 1.535 → stored series trustworthy |
-| 8 open paper books (live.json 2026-12-28 15:13:40: opened 10, open 8, closed 2; realized $53.51) | all run rules from families with zero family-wise survivors (L08 TLT mean-rev entered 2026-12-22 05:13:42Z at 79.98); +$31.41 unrealized is beta, not evidence |
+| 8 open paper books (live.json 2026-12-28 17:13:40: opened 10, open 8, closed 2; realized $53.51) | all run rules from families with zero family-wise survivors (L08 TLT mean-rev entered 2026-12-22 05:13:42Z at 79.98); +$25.16 unrealized is beta, not evidence |
 
 The arena question is settled: after beta-matching AND multiplicity correction, nothing beats holding SPY. The published "0 of 8 families" verdict was right.
 

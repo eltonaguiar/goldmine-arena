@@ -1,0 +1,23 @@
+{
+ "note": "non-trial: is gate (d) miscalibration a turnover effect?",
+ "n": 207,
+ "n_pass": 33,
+ "cost_per_kbars": {
+  "key": "cost_per_kbars",
+  "n_pass": 33,
+  "n_fail": 174,
+  "median_pass": 1.2777,
+  "median_fail": 1.1121,
+  "diff": 0.1656,
+  "permutation_p_one_sided": 0.20224
+ },
+ "gross_vs_bench": {
+  "key": "gross_vs_bench",
+  "n_pass": 33,
+  "n_fail": 174,
+  "median_pass": 0.0713,
+  "median_fail": -0.0767,
+  "diff": 0.148,
+  "permutation_p_one_sided": 5e-05
+ }
+}
