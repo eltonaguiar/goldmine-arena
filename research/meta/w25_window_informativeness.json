@@ -1,0 +1,23 @@
+{
+ "generated_by": "2025+ window informativeness (non-trial meta)",
+ "n": 203,
+ "spearman": 0.18530143364959503,
+ "sign_agreement": 157,
+ "n_families": 202,
+ "spearman_family": 0.18692350082004744,
+ "sign_agreement_family": 156,
+ "gate_b_pass": [
+  [
+   "H218",
+   217,
+   1.1104896301399576,
+   -0.5725881353073727
+  ],
+  [
+   "H334",
+   333,
+   1.0876233749280086,
+   -0.49764416778892867
+  ]
+ ]
+}
