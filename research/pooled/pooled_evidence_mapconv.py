@@ -20,11 +20,16 @@ ROOT = os.path.dirname(RES)
 fmap = {k: v['family'] for k, v in json.load(open(os.path.join(ROOT, 'family_map.json')))['families'].items() if v.get('family')}
 
 families, excluded = {}, []
-for p in sorted(glob.glob(os.path.join(ROOT, 'h*', 'h*_results.json'))):
+_SKIP = ('.bak', '_before', '_old', '_copy', 'verify', 'bookkeeping', 'readback', 'snapshot')
+for p in sorted(glob.glob(os.path.join(ROOT, 'h*', '*.json'))):
+    if any(x in os.path.basename(p) for x in _SKIP):
+        continue
     try:
         j = json.load(open(p))
     except Exception as e:
         excluded.append((os.path.basename(p), 'unreadable %s' % e))
+        continue
+    if not isinstance(j.get('trial'), int) or not (isinstance(j.get('book_net'), dict) or isinstance(j.get('oos'), dict)):
         continue
     tr = j.get('trial')
     hid = j.get('h')
