@@ -27,14 +27,21 @@ def main():
     files = sys.argv[4:]
     ref = call('GET', '/repos/%s/git/ref/heads/%s' % (repo, branch))
     parent = ref['object']['sha']
-    tree = []
+    head_tree = call('GET', '/repos/%s/git/trees/%s?recursive=0' % (repo, ref['object']['sha']))
+    present = {e['path']: e['sha'] for e in head_tree.get('tree', []) if e['type'] == 'blob'}
+    tree, changed = [], 0
     for f in files:
         rel = os.path.relpath(os.path.abspath(f), ROOT)
         data = open(f, 'rb').read()
         blob = call('POST', '/repos/%s/git/blobs' % repo,
                     {'content': base64.b64encode(data).decode(), 'encoding': 'base64'})
         tree.append({'path': rel, 'mode': '100644', 'type': 'blob', 'sha': blob['sha']})
-        print('blob %s %s' % (blob['sha'][:10], rel))
+        same = present.get(rel) == blob['sha']
+        changed += not same
+        print('blob %s %s%s' % (blob['sha'][:10], rel, ' (unchanged)' if same else ''))
+    if not changed:
+        print('nothing changed: no commit made (would have been empty)')
+        return
     new_tree = call('POST', '/repos/%s/git/trees' % repo, {'base_tree': call('GET', '/repos/%s/git/commits/%s' % (repo, parent))['tree']['sha'], 'tree': tree})
     commit = call('POST', '/repos/%s/git/commits' % repo, {'message': msg, 'tree': new_tree['sha'], 'parents': [parent]})
     call('PATCH', '/repos/%s/git/refs/heads/%s' % (repo, branch), {'sha': commit['sha'], 'force': False})
