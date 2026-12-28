@@ -1,0 +1,178 @@
+{
+ "note": "diagnostic re-runs with the SEED changed; original records untouched",
+ "summary": {
+  "h194": {
+   "n_seeds": 6,
+   "ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reads": [
+    {
+     "file": "h194_seed1.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h194_seed2.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h194_seed20261224.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h194_seed3.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h194_seed4.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h194_seed5.json",
+     "p": 0.0,
+     "pass_": true
+    }
+   ]
+  },
+  "h138": {
+   "n_seeds": 6,
+   "ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reads": [
+    {
+     "file": "h138_seed1.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h138_seed2.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h138_seed20261224.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h138_seed3.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h138_seed4.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h138_seed5.json",
+     "p": 0.0,
+     "pass_": true
+    }
+   ]
+  },
+  "h254": {
+   "n_seeds": 3,
+   "ps": [
+    0.0,
+    0.00025,
+    0.00025
+   ],
+   "reads": [
+    {
+     "file": "h254_seed1.json",
+     "p": 0.0,
+     "pass_": true
+    },
+    {
+     "file": "h254_seed2.json",
+     "p": 0.00025,
+     "pass_": true
+    },
+    {
+     "file": "h254_seed20261226.json",
+     "p": 0.00025,
+     "pass_": true
+    }
+   ]
+  },
+  "h319": {
+   "n_seeds": 6,
+   "ps": [
+    0.0605,
+    0.06475,
+    0.06,
+    0.0625,
+    0.06125,
+    0.065
+   ],
+   "reads": [
+    {
+     "file": "h319_seed1.json",
+     "p": 0.0605,
+     "pass_": false
+    },
+    {
+     "file": "h319_seed2.json",
+     "p": 0.06475,
+     "pass_": false
+    },
+    {
+     "file": "h319_seed20261227.json",
+     "p": 0.06,
+     "pass_": false
+    },
+    {
+     "file": "h319_seed3.json",
+     "p": 0.0625,
+     "pass_": false
+    },
+    {
+     "file": "h319_seed4.json",
+     "p": 0.06125,
+     "pass_": false
+    },
+    {
+     "file": "h319_seed5.json",
+     "p": 0.065,
+     "pass_": false
+    }
+   ]
+  },
+  "h207": {
+   "n_seeds": 1,
+   "ps": [
+    0.00025
+   ],
+   "reads": [
+    {
+     "file": "h207_seed20261224.json",
+     "p": 0.00025,
+     "pass_": true
+    }
+   ]
+  },
+  "h226": {
+   "n_seeds": 0,
+   "ps": [],
+   "reads": [],
+   "note": "not re-read: one run exceeds the 3-minute VM call limit"
+  }
+ }
+}
