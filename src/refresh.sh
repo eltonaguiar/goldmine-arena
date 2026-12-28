@@ -155,7 +155,12 @@ PY
   else
     echo "PAGES: rebuilt and verified"
   fi
-  echo "PUBLISH_SKIPPED: this VM has no git binary and no push credential, so nothing was pushed. The public site still shows the last successful push."
+  echo "--- $(date -u +%FT%TZ) python3 publish_pages.py (GitHub API publish; refuses unless the number audit passes)"
+  if python3 publish_pages.py; then
+    echo "PAGES: published via the GitHub API and verified by blob sha256"
+  else
+    echo "PUBLISH_FAILED: publish_pages.py exited non-zero - the public site keeps the last successful push"
+  fi
   echo "########## done $(date -u +%FT%TZ)"
   return 0
 }
