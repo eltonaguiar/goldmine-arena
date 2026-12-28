@@ -1,0 +1,40 @@
+{
+ "note": "non-trial power projection from the stored gate (b) CIs",
+ "families": 92,
+ "median_mde80": 0.4638,
+ "median_oos_bars": 2248,
+ "targets": {
+  "0.5": {
+   "families_already_reaching": 53,
+   "median_extra_factor": 0.861,
+   "median_extra_bars": 0,
+   "p25_extra_factor": 0.319,
+   "p75_extra_factor": 1.642,
+   "median_extra_years": 0.0
+  },
+  "0.3": {
+   "families_already_reaching": 25,
+   "median_extra_factor": 2.391,
+   "median_extra_bars": 3126,
+   "p25_extra_factor": 0.885,
+   "p75_extra_factor": 4.56,
+   "median_extra_years": 12.4
+  },
+  "0.2": {
+   "families_already_reaching": 13,
+   "median_extra_factor": 5.379,
+   "median_extra_bars": 9843,
+   "p25_extra_factor": 1.991,
+   "p75_extra_factor": 10.26,
+   "median_extra_years": 39.1
+  },
+  "0.1": {
+   "families_already_reaching": 5,
+   "median_extra_factor": 21.515,
+   "median_extra_bars": 46118,
+   "p25_extra_factor": 7.965,
+   "p75_extra_factor": 41.039,
+   "median_extra_years": 183.0
+  }
+ }
+}
