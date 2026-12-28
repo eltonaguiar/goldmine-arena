@@ -1,0 +1,98 @@
+{
+ "note": "H334 bootstrap-seed robustness (exploratory, non-trial): SEED changed on a diagnostic copy, record untouched",
+ "rows": [
+  {
+   "seed": "1",
+   "n_pass": 4,
+   "b_lo": 0.0095,
+   "b_p": 0.038,
+   "c_p": 0.00925,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "2",
+   "n_pass": 4,
+   "b_lo": 0.0119,
+   "b_p": 0.0355,
+   "c_p": 0.008,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "3",
+   "n_pass": 4,
+   "b_lo": 0.0106,
+   "b_p": 0.0365,
+   "c_p": 0.014,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "4",
+   "n_pass": 4,
+   "b_lo": 0.0086,
+   "b_p": 0.03975,
+   "c_p": 0.01075,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "5",
+   "n_pass": 4,
+   "b_lo": 0.0093,
+   "b_p": 0.03925,
+   "c_p": 0.0115,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "6",
+   "n_pass": 4,
+   "b_lo": 0.0102,
+   "b_p": 0.0385,
+   "c_p": 0.01,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "7",
+   "n_pass": 4,
+   "b_lo": 0.01,
+   "b_p": 0.0385,
+   "c_p": 0.00975,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "8",
+   "n_pass": 4,
+   "b_lo": 0.0095,
+   "b_p": 0.03825,
+   "c_p": 0.01225,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "9",
+   "n_pass": 4,
+   "b_lo": 0.0138,
+   "b_p": 0.03475,
+   "c_p": 0.01125,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "10",
+   "n_pass": 4,
+   "b_lo": 0.0073,
+   "b_p": 0.03875,
+   "c_p": 0.012,
+   "d_pct": 99.2
+  },
+  {
+   "seed": "20261228",
+   "n_pass": 4,
+   "b_lo": 0.0101,
+   "b_p": 0.04,
+   "c_p": 0.0125,
+   "d_pct": 99.2
+  }
+ ],
+ "n_seeds": 11,
+ "all_four_pass": 11,
+ "gate_b_pass": 11,
+ "b_lo_min": 0.0073,
+ "b_lo_max": 0.0138
+}
