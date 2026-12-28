@@ -1,0 +1,130 @@
+{
+ "trial": 217,
+ "h": "H218",
+ "name": "crypto_xs_momentum_tilt_4_weekly",
+ "family": "CRYPTO:xs-momentum-tilt-4",
+ "run_utc": "2026-12-28T21:47:30.979552+00:00",
+ "prereg": "research/h218/PREREG_H218.md (sealed 2026-12-26T05:03Z)",
+ "prereg_sha256": "d5299a52ea3f1c35ea764e725493c368c6a4d2f0d29b0bf5f85266db13c704e1",
+ "label_note": "H217 is taken by CRYPTO:xs-lowvol (renumbered from H191); this trial is H218 at counter 217.",
+ "rule": "mom_s(i)=close_s(D[i])/close_s(D[i-28])-1 on the common grid; at last common date of each ISO week i>=28 rank DESCENDING (ties by ticker), top 3/8, bottom 1/8, other two 1/4; next-open execution; 5 bps/side; 365 ann; OOS >= 2018-01-01; benchmark EW 4-coin daily rebalanced one 5 bps entry",
+ "data": "data_proof/{BTC,ETH,ADA,SOL}-USD.csv via proof_lib semantics, common grid 2453 bars 2020-04-10..2026-12-27",
+ "panel_rows": 2421,
+ "panel_start": "2020-05-11",
+ "panel_end": "2026-12-26",
+ "oos_bars": 2421,
+ "oos_start": "2020-05-11",
+ "oos_end": "2026-12-26",
+ "is_bars": 0,
+ "min_bars_for_verdict": 2000,
+ "powered": true,
+ "decisions": 346,
+ "oos_rebalances": 346,
+ "holding_periods": 345,
+ "book_net": {
+  "sr": 1.115699152935104,
+  "cum": 38.40293254145467,
+  "mdd": -0.8444045872179021,
+  "vol_ann": 74.88851091748576,
+  "cost_pct": 3.2625
+ },
+ "book_gross": {
+  "sr": 1.1222659968190147,
+  "cum": 39.70933378302692
+ },
+ "in_sample": {
+  "sr": null,
+  "cum": 0.0,
+  "bars": 0
+ },
+ "bench_ew_buyhold": {
+  "sr": 1.0182772481266207,
+  "cum": 22.83395236741472,
+  "entry_cost_bps": 5.0
+ },
+ "gate_a": {
+  "sr": 1.115699152935104,
+  "ci90": [
+   0.3453975747961951,
+   1.8853244953857389
+  ],
+  "p_sr_le_0": 0.00775,
+  "B": 4000,
+  "block": 20,
+  "seed": 20261226,
+  "pass_": true
+ },
+ "gate_b": {
+  "sr_diff": 0.09742190480848323,
+  "ci90": [
+   0.00620123898052416,
+   0.1909098257204453
+  ],
+  "p_le_0": 0.041,
+  "book_sr": 1.115699152935104,
+  "bench_sr": 1.0182772481266207,
+  "B": 4000,
+  "block": 20,
+  "seed": 20261226,
+  "pass_": true
+ },
+ "gate_c": {
+  "mean_active_diff": 0.013546533106136684,
+  "ci90": [
+   0.0018050409267634853,
+   0.025985897854235027
+  ],
+  "p_le_0": 0.02325,
+  "n_periods": 345,
+  "mean_long": 0.020173644335396163,
+  "mean_short": 0.006627111229259478,
+  "B": 4000,
+  "block": 20,
+  "seed": 20261226,
+  "pass_": true
+ },
+ "gate_d": {
+  "observed_sr": 1.115699152935104,
+  "placebo_mean": 0.9983661566361122,
+  "placebo_median": 0.9973134566061986,
+  "placebo_p95": 1.0848987531633834,
+  "observed_pct": 98.4,
+  "p_one_sided": 0.017964071856287425,
+  "n": 500,
+  "seed": 20261226,
+  "pass_": true
+ },
+ "no_lookahead": {
+  "rechecks": 200,
+  "mismatches": 0,
+  "pass_": true
+ },
+ "diagnostics": {
+  "switches_oos": 199,
+  "times_top": {
+   "ADA": 59,
+   "BTC": 105,
+   "ETH": 67,
+   "SOL": 115
+  },
+  "times_bottom": {
+   "ADA": 128,
+   "BTC": 62,
+   "ETH": 66,
+   "SOL": 90
+  }
+ },
+ "verdict": "PASS",
+ "gates_passed": 4,
+ "promoted": false,
+ "variant_queued": false,
+ "secondary_2025": {
+  "bars": 725,
+  "start": "2025-01-01",
+  "end": "2026-12-26",
+  "book_net_sr": -0.5234973691911399,
+  "book_net_cum": -0.661352329472384,
+  "bench_sr": -0.4487787753682998,
+  "bench_cum": -0.6366349970184688
+ }
+}
