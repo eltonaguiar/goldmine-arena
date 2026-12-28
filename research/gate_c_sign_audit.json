@@ -1,0 +1,42 @@
+{
+ "note": "non-trial audit of the existing gate (c) numbers",
+ "identity": {
+  "n": 162,
+  "ci_positive_vs_p": 0,
+  "ci_negative_vs_p": 0
+ },
+ "calibration": {
+  "n": 162,
+  "sd_z": 1.695,
+  "null_sd": 1.0,
+  "frac_abs_gt_1_645": 0.241,
+  "frac_pos_gt": 0.154,
+  "frac_neg_gt": 0.086,
+  "expected_abs": 0.1
+ },
+ "signs": {
+  "families": 145,
+  "significant": 34,
+  "positive": 22,
+  "negative": 12,
+  "binomial_two_sided_p": 0.1214
+ },
+ "family_dispersion": {
+  "n": 145,
+  "sd_z": 1.751,
+  "frac_abs_gt_1_645": 0.262,
+  "frac_q_below_05": 0.234,
+  "expected_frac": 0.05
+ },
+ "non_finite": {
+  "n": 1,
+  "items": [
+   {
+    "trial": 292,
+    "h": "H293",
+    "family": "FOREX:dd-control-4",
+    "path": "h293/h293_results.json"
+   }
+  ]
+ }
+}
