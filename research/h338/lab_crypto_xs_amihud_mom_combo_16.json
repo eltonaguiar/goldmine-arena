@@ -1,0 +1,109 @@
+{
+  "trial": 337,
+  "h": "H338",
+  "name": "crypto_xs_amihud_mom_combo_16_weekly_daily_long_only",
+  "run_utc": "2026-12-28T23:34:56.760011+00:00",
+  "prereg": "research/h338/PREREG_H338.md (sealed 2026-12-28T23:34Z)",
+  "prereg_sha256": "8b15fc6a0289513f44366e497232c5d806d96e01389e478765caf88297dd3c66",
+  "rule": "amihud_s(i)=mean over 60 bars ending i of |r|/(volume*close/1e6) (0 if dollar volume 0); sc_s(i)=close_s(D[i])/close_s(D[i-20])-1; week-end (i>=60): rank_amihud by amihud DESC and rank_sc by sc DESC (ties by ticker), comb=rank_amihud+rank_sc, rank ASC by comb (ties by ticker), base 1/16, 2 lowest -> 2/16, 2 highest -> 0, fully invested gross 1.0; execute next open, hold to next week first execution; 5 bps/side on sum|dw|; 365 ann; OOS >= 2018-01-01; benchmark EW-16 daily rebalanced one 5 bps entry",
+  "data": "data_proof_x16/16 coins via proof_lib.load_symbol semantics plus raw volume; common grid 2452 bars 2020-04-10..2026-12-27",
+  "panel_rows": 2385,
+  "panel_start": "2020-06-15",
+  "panel_end": "2026-12-26",
+  "oos_bars": 2385,
+  "oos_start": "2020-06-15",
+  "oos_end": "2026-12-26",
+  "is_bars": 0,
+  "min_bars_for_verdict": 2000,
+  "powered": true,
+  "oos_rebalances": 341,
+  "holding_periods": 340,
+  "book_net": {
+    "sr": 0.9459424178355438,
+    "cum": 15.312862871600586,
+    "mdd": -0.794380402701994,
+    "vol_ann": 75.0365583267797,
+    "cost_pct": 3.89375
+  },
+  "book_gross": {
+    "sr": 0.9538879722871935,
+    "cum": 15.960611122300666
+  },
+  "in_sample": {
+    "sr": NaN,
+    "cum": 0.0,
+    "bars": 0
+  },
+  "bench_ew_basket": {
+    "sr": 0.879637732489649,
+    "cum": 10.667346545700077,
+    "entry_cost_bps": 5.0
+  },
+  "gate_a": {
+    "sr": 0.9459424178355438,
+    "ci90": [
+      0.254811934226166,
+      1.6800610679577204
+    ],
+    "p_sr_le_0": 0.012,
+    "B": 4000,
+    "block": 20,
+    "pass_": true
+  },
+  "gate_b": {
+    "sr_diff": 0.06630468534589473,
+    "ci90": [
+      -0.01866422550101665,
+      0.15273796370156334
+    ],
+    "p_le_0": 0.101,
+    "book_sr": 0.9459424178355438,
+    "bench_sr": 0.879637732489649,
+    "B": 4000,
+    "block": 20,
+    "pass_": false
+  },
+  "gate_c": {
+    "mean_hi_minus_lo": 0.011919329481823048,
+    "ci90": [
+      0.0024606626012012097,
+      0.02203022619128354
+    ],
+    "p_le_0": 0.0165,
+    "n_periods": 340,
+    "B": 4000,
+    "block": 20,
+    "pass_": true
+  },
+  "gate_d": {
+    "observed_sr": 0.9459424178355438,
+    "placebo_mean": 0.8546432325964156,
+    "placebo_median": 0.8537657174887784,
+    "placebo_p95": 0.9313268700718996,
+    "observed_pct": 98.4,
+    "p_one_sided": 0.017964071856287425,
+    "n": 500,
+    "pass_": true
+  },
+  "no_lookahead": {
+    "rechecks": 200,
+    "mismatches": 0,
+    "pass_": true
+  },
+  "diagnostics": {
+    "periods_mean_hi": 0.019314608115807746,
+    "periods_mean_lo": 0.007395278633984699
+  },
+  "verdict": "FAIL",
+  "promoted": false,
+  "variant_queued": false,
+  "secondary_2025": {
+    "bars": 724,
+    "start": "2025-01-01",
+    "end": "2026-12-26",
+    "book_net_sr": -0.13111073513621072,
+    "book_net_cum": -0.4142263493758047,
+    "bench_sr": -0.1326547317236988,
+    "bench_cum": -0.4134183215311976
+  }
+}
