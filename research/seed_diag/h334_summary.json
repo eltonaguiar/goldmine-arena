@@ -1,0 +1,84 @@
+{
+ "note": "H334 robustness diagnostics (non-trial): fee sweep and one-year-out jackknife on diagnostic copies; the sealed record is untouched",
+ "fee_gate_b_pass": {
+  "5bps": true,
+  "10bps": false,
+  "20bps": false
+ },
+ "yearjack": [
+  {
+   "year": "2020",
+   "diff": 0.1096,
+   "ci": [
+    -0.0255,
+    0.236
+   ],
+   "pass_": false
+  },
+  {
+   "year": "2021",
+   "diff": 0.0787,
+   "ci": [
+    -0.0579,
+    0.2085
+   ],
+   "pass_": false
+  },
+  {
+   "year": "2022",
+   "diff": 0.1296,
+   "ci": [
+    -0.0105,
+    0.2595
+   ],
+   "pass_": false
+  },
+  {
+   "year": "2023",
+   "diff": 0.1536,
+   "ci": [
+    0.0166,
+    0.2819
+   ],
+   "pass_": true
+  },
+  {
+   "year": "2024",
+   "diff": 0.1576,
+   "ci": [
+    0.0225,
+    0.2942
+   ],
+   "pass_": true
+  },
+  {
+   "year": "2025",
+   "diff": 0.1557,
+   "ci": [
+    0.0104,
+    0.2885
+   ],
+   "pass_": true
+  },
+  {
+   "year": "2026",
+   "diff": 0.1649,
+   "ci": [
+    0.0284,
+    0.2932
+   ],
+   "pass_": true
+  }
+ ],
+ "passes": 4,
+ "n": 7,
+ "diff_range": [
+  0.0787,
+  0.1649
+ ],
+ "loses_pass": [
+  "2020",
+  "2021",
+  "2022"
+ ]
+}
