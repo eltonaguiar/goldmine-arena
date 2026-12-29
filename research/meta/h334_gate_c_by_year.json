@@ -1,0 +1,68 @@
+{
+ "generated_by": "H334 forecast-content (gate c) by calendar year, Yahoo vs Binance volume, same grid and weights",
+ "yahoo": {
+  "2020": {
+   "n": 29,
+   "mean_bp": 562.39
+  },
+  "2021": {
+   "n": 52,
+   "mean_bp": 545.73
+  },
+  "2022": {
+   "n": 52,
+   "mean_bp": 54.66
+  },
+  "2023": {
+   "n": 52,
+   "mean_bp": 93.11
+  },
+  "2024": {
+   "n": 53,
+   "mean_bp": 110.14
+  },
+  "2025": {
+   "n": 52,
+   "mean_bp": 14.4
+  },
+  "2026": {
+   "n": 50,
+   "mean_bp": -88.54
+  }
+ },
+ "binance": {
+  "2020": {
+   "n": 29,
+   "mean_bp": 61.74
+  },
+  "2021": {
+   "n": 52,
+   "mean_bp": 226.79
+  },
+  "2022": {
+   "n": 52,
+   "mean_bp": 53.04
+  },
+  "2023": {
+   "n": 52,
+   "mean_bp": 125.94
+  },
+  "2024": {
+   "n": 53,
+   "mean_bp": -1.79
+  },
+  "2025": {
+   "n": 52,
+   "mean_bp": 51.1
+  },
+  "2026": {
+   "n": 50,
+   "mean_bp": -106.52
+  }
+ },
+ "years_positive": {
+  "yahoo": 6,
+  "binance": 5,
+  "total": 7
+ }
+}
