@@ -1,0 +1,28 @@
+{
+ "generated_by": "Amihud leg spread, Yahoo vs Binance volume, 8-coin grid (non-trial)",
+ "date": "2026-12-29",
+ "rows": {
+  "amihud 2-leg, Yahoo volume": {
+   "n": 340,
+   "mean_bp": 124.84134970838579,
+   "t": 1.588524139176741
+  },
+  "amihud 2-leg, Binance volume": {
+   "n": 324,
+   "mean_bp": 103.9781000580331,
+   "t": 1.6726256776319552
+  },
+  "amihud 4-leg, Yahoo volume": {
+   "n": 340,
+   "mean_bp": 116.46390644537377,
+   "t": 2.231756877601478
+  },
+  "amihud 4-leg, Binance volume": {
+   "n": 324,
+   "mean_bp": 96.08585461678791,
+   "t": 1.9386982330360705
+  }
+ },
+ "note": "Binance files start 2020-01-01 (SOL 2020-08-11), so the common grid differs from the Yahoo one; the comparison is of the same rule on each source.",
+ "reading": "the Amihud-only leg spread keeps its sign and rough size under both volume sources: 2-leg +124.84 bp (t 1.59) Yahoo vs +103.98 bp (t 1.67) Binance; 4-leg +116.46 (t 2.23) vs +96.09 (t 1.94). So the illiquidity component's direction is source-robust even though the exact tilted coins differ in 26.5% of weeks - the H334 BOOK PASS was the fragile part, not this component."
+}
