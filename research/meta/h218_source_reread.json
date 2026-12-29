@@ -1,0 +1,129 @@
+{
+ "generated_by": "H218 source re-read (non-trial, sealed JSON untouched)",
+ "date": "2026-12-29",
+ "sealed_yahoo": {
+  "oos_bars": 2407,
+  "oos_start": "2020-05-11",
+  "oos_end": "2026-12-12",
+  "book_sr": 1.1104896301399576,
+  "gates": {
+   "gate_a": {
+    "sr": 1.1104896301399576,
+    "ci90": [
+     0.34789542320919603,
+     1.8980196619564775
+    ],
+    "p_sr_le_0": 0.007,
+    "B": 4000,
+    "block": 20,
+    "seed": 20261226,
+    "pass_": true
+   },
+   "gate_b": {
+    "sr_diff": 0.09877177881219912,
+    "ci90": [
+     0.007256579809350017,
+     0.19100444553799867
+    ],
+    "p_le_0": 0.03525,
+    "book_sr": 1.1104896301399576,
+    "bench_sr": 1.0117178513277585,
+    "B": 4000,
+    "block": 20,
+    "seed": 20261226,
+    "pass_": true
+   },
+   "gate_c": {
+    "mean_active_diff": 0.013606258900576467,
+    "ci90": [
+     0.0020660355939624087,
+     0.026202112860641485
+    ],
+    "p_le_0": 0.0225,
+    "n_periods": 343,
+    "mean_long": 0.020270344453591386,
+    "mean_short": 0.00666408555301492,
+    "B": 4000,
+    "block": 20,
+    "seed": 20261226,
+    "pass_": true
+   },
+   "gate_d": {
+    "observed_sr": 1.1104896301399576,
+    "placebo_mean": 0.9865367969391916,
+    "placebo_median": 0.9864740735864577,
+    "placebo_p95": 1.0712755939052514,
+    "observed_pct": 99.0,
+    "p_one_sided": 0.011976047904191617,
+    "n": 500,
+    "seed": 20261226,
+    "pass_": true
+   },
+   "gates_passed": 4
+  },
+  "verdict": "PASS"
+ },
+ "binance_prices": {
+  "oos_bars": 2297,
+  "oos_start": "2020-09-14",
+  "oos_end": "2026-12-28",
+  "book_sr": 0.9156335762069632,
+  "gates": {
+   "gate_a": {
+    "sr": 0.9156335762069632,
+    "ci90": [
+     0.13964464413761493,
+     1.7163509083650468
+    ],
+    "p_sr_le_0": 0.027,
+    "B": 4000,
+    "block": 20,
+    "seed": 20261226,
+    "pass_": true
+   },
+   "gate_b": {
+    "sr_diff": 0.0675690849933327,
+    "ci90": [
+     -0.025432702318177125,
+     0.1630847965032055
+    ],
+    "p_le_0": 0.124,
+    "book_sr": 0.9156335762069632,
+    "bench_sr": 0.8480644912136305,
+    "B": 4000,
+    "block": 20,
+    "seed": 20261226,
+    "pass_": false
+   },
+   "gate_c": {
+    "mean_active_diff": 0.008608980392433768,
+    "ci90": [
+     -0.0011642675228620927,
+     0.019115169732965495
+    ],
+    "p_le_0": 0.07675,
+    "n_periods": 328,
+    "mean_long": 0.015280312064914005,
+    "mean_short": 0.006671331672480238,
+    "B": 4000,
+    "block": 20,
+    "seed": 20261226,
+    "pass_": false
+   },
+   "gate_d": {
+    "observed_sr": 0.9156335762069632,
+    "placebo_mean": 0.8327743792426288,
+    "placebo_median": 0.83357088671452,
+    "placebo_p95": 0.9208651284096953,
+    "observed_pct": 93.8,
+    "p_one_sided": 0.06387225548902195,
+    "n": 500,
+    "seed": 20261226,
+    "pass_": false
+   },
+   "gates_passed": 1
+  },
+  "verdict": "FAIL"
+ },
+ "note": "Binance grid is shorter (SOLUSDT starts 2020-08-11; 2,297 OOS bars vs the Yahoo grid), so this is not the same sample; it is the same rule on exchange-native prices."
+}
