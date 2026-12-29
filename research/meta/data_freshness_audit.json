@@ -1,0 +1,394 @@
+{
+ "generated_by": "data freshness audit (non-trial)",
+ "as_of": "2026-12-29",
+ "folders": {
+  "data": {
+   "files": 52,
+   "newest": "2026-12-29",
+   "by_end": [
+    {
+     "end": "2026-12-29",
+     "age_days": 0,
+     "n": 8,
+     "examples": [
+      "GBPUSD_X.csv",
+      "SOL-USD.csv",
+      "USDJPY_X.csv",
+      "ETH-USD.csv",
+      "ADA-USD.csv"
+     ]
+    },
+    {
+     "end": "2026-12-28",
+     "age_days": 1,
+     "n": 5,
+     "examples": [
+      "GC_F.csv",
+      "NG_F.csv",
+      "SI_F.csv",
+      "ZC_F.csv",
+      "CL_F.csv"
+     ]
+    },
+    {
+     "end": "2026-12-24",
+     "age_days": 5,
+     "n": 12,
+     "examples": [
+      "JPM.csv",
+      "TLT.csv",
+      "IWM.csv",
+      "GLD.csv",
+      "NVDA.csv"
+     ]
+    },
+    {
+     "end": "2026-12-21",
+     "age_days": 8,
+     "n": 23,
+     "examples": [
+      "DAL.csv",
+      "VIX3M.csv",
+      "XLI.csv",
+      "XLP.csv",
+      "XLK.csv"
+     ]
+    },
+    {
+     "end": "2026-12-13",
+     "age_days": 16,
+     "n": 4,
+     "examples": [
+      "DOGE-USD.csv",
+      "LTC-USD.csv",
+      "XRP-USD.csv",
+      "BCH-USD.csv"
+     ]
+    }
+   ]
+  },
+  "data_60m": {
+   "files": 34,
+   "newest": "2026-12-22",
+   "by_end": [
+    {
+     "end": "2026-12-22",
+     "age_days": 7,
+     "n": 34,
+     "examples": [
+      "JPM.csv",
+      "XLI.csv",
+      "DIA.csv",
+      "TLT.csv",
+      "XLP.csv"
+     ]
+    }
+   ]
+  },
+  "data_binance": {
+   "files": 8,
+   "newest": "2026-12-29",
+   "by_end": [
+    {
+     "end": "2026-12-29",
+     "age_days": 0,
+     "n": 8,
+     "examples": [
+      "LTCUSDT.csv",
+      "ETHUSDT.csv",
+      "DOGEUSDT.csv",
+      "XRPUSDT.csv",
+      "BTCUSDT.csv"
+     ]
+    }
+   ]
+  },
+  "data_binance8": {
+   "files": 8,
+   "newest": "2026-12-21",
+   "by_end": [
+    {
+     "end": "2026-12-21",
+     "age_days": 8,
+     "n": 8,
+     "examples": [
+      "LTCUSDT.csv",
+      "ETHUSDT.csv",
+      "DOGEUSDT.csv",
+      "XRPUSDT.csv",
+      "BTCUSDT.csv"
+     ]
+    }
+   ]
+  },
+  "data_binance_1h": {
+   "files": 16,
+   "newest": "1798128000",
+   "by_end": [
+    {
+     "end": "1798128000",
+     "age_days": null,
+     "n": 4,
+     "examples": [
+      "BTCUSDT_funding.csv",
+      "SOLUSDT_funding.csv",
+      "ADAUSDT_funding.csv",
+      "ETHUSDT_funding.csv"
+     ]
+    },
+    {
+     "end": "1798066800",
+     "age_days": null,
+     "n": 8,
+     "examples": [
+      "BTCUSDT_oi.csv",
+      "SOLUSDT_oi.csv",
+      "ETHUSDT_flow.csv",
+      "ADAUSDT_flow.csv",
+      "SOLUSDT_flow.csv"
+     ]
+    },
+    {
+     "end": "1797966000",
+     "age_days": null,
+     "n": 4,
+     "examples": [
+      "BTCUSDT_1h.csv",
+      "SOLUSDT_1h.csv",
+      "ETHUSDT_1h.csv",
+      "ADAUSDT_1h.csv"
+     ]
+    }
+   ]
+  },
+  "data_deep": {
+   "files": 30,
+   "newest": "2026-12-24",
+   "by_end": [
+    {
+     "end": "2026-12-24",
+     "age_days": 5,
+     "n": 30,
+     "examples": [
+      "XLI.csv",
+      "TLT.csv",
+      "XLP.csv",
+      "XLK.csv",
+      "HYG.csv"
+     ]
+    }
+   ]
+  },
+  "data_eq_wide": {
+   "files": 198,
+   "newest": "2026-12-24",
+   "by_end": [
+    {
+     "end": "2026-12-24",
+     "age_days": 5,
+     "n": 196,
+     "examples": [
+      "EBAY.csv",
+      "MET.csv",
+      "OXY.csv",
+      "HSY.csv",
+      "SYY.csv"
+     ]
+    },
+    {
+     "end": "2026-12-21",
+     "age_days": 8,
+     "n": 1,
+     "examples": [
+      "BF_B.csv"
+     ]
+    },
+    {
+     "end": "2026-12-04",
+     "age_days": 25,
+     "n": 1,
+     "examples": [
+      "AES.csv"
+     ]
+    }
+   ]
+  },
+  "data_fund": {
+   "files": 20,
+   "newest": "2026-12-11",
+   "by_end": [
+    {
+     "end": "2026-12-11",
+     "age_days": 18,
+     "n": 20,
+     "examples": [
+      "VGSLX.csv",
+      "VWELX.csv",
+      "FDGRX.csv",
+      "NAESX.csv",
+      "VTSAX.csv"
+     ]
+    }
+   ]
+  },
+  "data_fut": {
+   "files": 24,
+   "newest": "2026-12-24",
+   "by_end": [
+    {
+     "end": "2026-12-24",
+     "age_days": 5,
+     "n": 24,
+     "examples": [
+      "YM_F.csv",
+      "6A_F.csv",
+      "HG_F.csv",
+      "RTY_F.csv",
+      "6E_F.csv"
+     ]
+    }
+   ]
+  },
+  "data_pit": {
+   "files": 3,
+   "newest": "ZTS",
+   "by_end": [
+    {
+     "end": "ZTS",
+     "age_days": null,
+     "n": 2,
+     "examples": [
+      "yahoo_probe_raw.csv",
+      "sp500_ticker_start_end.csv"
+     ]
+    },
+    {
+     "end": "2026-08-18",
+     "age_days": 133,
+     "n": 1,
+     "examples": [
+      "sp500_hist.csv"
+     ]
+    }
+   ]
+  },
+  "data_proof": {
+   "files": 60,
+   "newest": "2026-12-29",
+   "by_end": [
+    {
+     "end": "2026-12-29",
+     "age_days": 0,
+     "n": 4,
+     "examples": [
+      "6E_F.csv",
+      "ES_F.csv",
+      "ZN_F.csv",
+      "ZB_F.csv"
+     ]
+    },
+    {
+     "end": "2026-12-28",
+     "age_days": 1,
+     "n": 22,
+     "examples": [
+      "XLI.csv",
+      "NG_F.csv",
+      "TLT.csv",
+      "XLP.csv",
+      "XLK.csv"
+     ]
+    },
+    {
+     "end": "2026-12-27",
+     "age_days": 2,
+     "n": 8,
+     "examples": [
+      "SOL-USD.csv",
+      "DOGE-USD.csv",
+      "ETH-USD.csv",
+      "ADA-USD.csv",
+      "LTC-USD.csv"
+     ]
+    },
+    {
+     "end": "2026-12-24",
+     "age_days": 5,
+     "n": 26,
+     "examples": [
+      "JPM.csv",
+      "HG_F.csv",
+      "GBPUSD_X.csv",
+      "GC_F.csv",
+      "SI_F.csv"
+     ]
+    }
+   ]
+  },
+  "data_proof_fresh": {
+   "files": 21,
+   "newest": "2026-12-28",
+   "by_end": [
+    {
+     "end": "2026-12-28",
+     "age_days": 1,
+     "n": 21,
+     "examples": [
+      "XLI.csv",
+      "TLT.csv",
+      "XLP.csv",
+      "XLK.csv",
+      "HYG.csv"
+     ]
+    }
+   ]
+  },
+  "data_proof_fx_local": {
+   "files": 4,
+   "newest": "2026-12-24",
+   "by_end": [
+    {
+     "end": "2026-12-24",
+     "age_days": 5,
+     "n": 4,
+     "examples": [
+      "GBPUSD_X.csv",
+      "USDJPY_X.csv",
+      "AUDUSD_X.csv",
+      "EURUSD_X.csv"
+     ]
+    }
+   ]
+  },
+  "data_proof_x16": {
+   "files": 16,
+   "newest": "2026-12-28",
+   "by_end": [
+    {
+     "end": "2026-12-28",
+     "age_days": 1,
+     "n": 8,
+     "examples": [
+      "ETC-USD.csv",
+      "LINK-USD.csv",
+      "ZEC-USD.csv",
+      "DASH-USD.csv",
+      "EOS-USD.csv"
+     ]
+    },
+    {
+     "end": "2026-12-27",
+     "age_days": 2,
+     "n": 8,
+     "examples": [
+      "SOL-USD.csv",
+      "DOGE-USD.csv",
+      "ETH-USD.csv",
+      "ADA-USD.csv",
+      "LTC-USD.csv"
+     ]
+    }
+   ]
+  }
+ }
+}
