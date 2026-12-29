@@ -1,109 +1,110 @@
 {
-  "trial": 333,
-  "h": "H334",
-  "name": "crypto_xs_amihud_mom_combo_8_weekly_daily_long_only",
-  "run_utc": "2026-12-29T00:07:39.074576+00:00",
-  "prereg": "research/h334/PREREG_H334.md (sealed 2026-12-28T20:08Z)",
-  "prereg_sha256": "9b373db526d6c31569a56f1e3f8854c9cada0d955dcccdeb96e51636bbbb2994",
-  "rule": "amihud_s(i)=mean over 60 bars ending i of |r|/(volume*close/1e6) (0 if dollar volume 0); sc_s(i)=close_s(D[i])/close_s(D[i-20])-1; week-end (i>=60): rank_amihud by amihud DESC and rank_sc by sc DESC (ties by ticker), comb=rank_amihud+rank_sc, rank ASC by comb (ties by ticker), base 1/8, 2 lowest -> 2/8, 2 highest -> 0, fully invested gross 1.0; execute next open, hold to next week first execution; 5 bps/side on sum|dw|; 365 ann; OOS >= 2018-01-01; benchmark EW-8 daily rebalanced one 5 bps entry",
-  "data": "data_proof/{BTC,ETH,SOL,ADA,DOGE,XRP,LTC,BCH}-USD.csv via proof_lib.load_symbol semantics plus raw volume; common grid 2452 bars 2020-04-10..2026-12-27",
-  "panel_rows": 2385,
-  "panel_start": "2020-06-15",
-  "panel_end": "2026-12-26",
-  "oos_bars": 2385,
-  "oos_start": "2020-06-15",
-  "oos_end": "2026-12-26",
-  "is_bars": 0,
-  "min_bars_for_verdict": 2000,
-  "powered": true,
-  "oos_rebalances": 341,
-  "holding_periods": 340,
-  "book_net": {
-    "sr": 0.9844345004182987,
-    "cum": 21.857892815707658,
-    "mdd": -0.811260641962579,
-    "vol_ann": 81.57513377177014,
-    "cost_pct": 6.3375
-  },
-  "book_gross": {
-    "sr": 0.9963248733356327,
-    "cum": 23.353209898485293
-  },
-  "in_sample": {
-    "sr": NaN,
-    "cum": 0.0,
-    "bars": 0
-  },
-  "bench_ew_basket": {
-    "sr": 0.9501192653863934,
-    "cum": 17.360858863138773,
-    "entry_cost_bps": 5.0
-  },
-  "gate_a": {
-    "sr": 0.9844345004182987,
-    "ci90": [
-      0.2384634928666925,
-      1.7172384467921453
-    ],
-    "p_sr_le_0": 0.015,
-    "B": 4000,
-    "block": 20,
-    "pass_": true
-  },
-  "gate_b": {
-    "sr_diff": 0.03431523503190537,
-    "ci90": [
-      -0.09277476237659488,
-      0.15036272341167545
-    ],
-    "p_le_0": 0.3255,
-    "book_sr": 0.9844345004182987,
-    "bench_sr": 0.9501192653863934,
-    "B": 4000,
-    "block": 20,
-    "pass_": false
-  },
-  "gate_c": {
-    "mean_hi_minus_lo": 0.005919644328240511,
-    "ci90": [
-      -0.0013402841823610813,
-      0.013901075985743498
-    ],
-    "p_le_0": 0.09175,
-    "n_periods": 340,
-    "B": 4000,
-    "block": 20,
-    "pass_": false
-  },
-  "gate_d": {
-    "observed_sr": 0.9844345004182987,
-    "placebo_mean": 0.8900917170654439,
-    "placebo_median": 0.8884975724285558,
-    "placebo_p95": 1.0358895356152946,
-    "observed_pct": 85.2,
-    "p_one_sided": 0.1497005988023952,
-    "n": 500,
-    "pass_": false
-  },
-  "no_lookahead": {
-    "rechecks": 200,
-    "mismatches": 0,
-    "pass_": true
-  },
-  "diagnostics": {
-    "periods_mean_hi": 0.013869250915863747,
-    "periods_mean_lo": 0.007949606587623238
-  },
-  "verdict": "FAIL",
-  "promoted": false,
-  "variant_queued": false,
-  "secondary_2025": {
-    "bars": 724,
-    "start": "2025-01-01",
-    "end": "2026-12-26",
-    "book_net_sr": -0.5253095932416003,
-    "book_net_cum": -0.665980472227264,
-    "bench_sr": -0.45408855409982307,
-    "bench_cum": -0.6287494957520634
-  }
+ "trial": null,
+ "h": "H334-REREAD (non-trial)",
+ "name": "crypto_xs_amihud_mom_combo_8_weekly_daily_long_only",
+ "run_utc": "2026-12-29T00:07:39.074576+00:00",
+ "prereg": "research/h334/PREREG_H334.md (sealed 2026-12-28T20:08Z)",
+ "prereg_sha256": "9b373db526d6c31569a56f1e3f8854c9cada0d955dcccdeb96e51636bbbb2994",
+ "rule": "amihud_s(i)=mean over 60 bars ending i of |r|/(volume*close/1e6) (0 if dollar volume 0); sc_s(i)=close_s(D[i])/close_s(D[i-20])-1; week-end (i>=60): rank_amihud by amihud DESC and rank_sc by sc DESC (ties by ticker), comb=rank_amihud+rank_sc, rank ASC by comb (ties by ticker), base 1/8, 2 lowest -> 2/8, 2 highest -> 0, fully invested gross 1.0; execute next open, hold to next week first execution; 5 bps/side on sum|dw|; 365 ann; OOS >= 2018-01-01; benchmark EW-8 daily rebalanced one 5 bps entry",
+ "data": "data_proof/{BTC,ETH,SOL,ADA,DOGE,XRP,LTC,BCH}-USD.csv via proof_lib.load_symbol semantics plus raw volume; common grid 2452 bars 2020-04-10..2026-12-27",
+ "panel_rows": 2385,
+ "panel_start": "2020-06-15",
+ "panel_end": "2026-12-26",
+ "oos_bars": 2385,
+ "oos_start": "2020-06-15",
+ "oos_end": "2026-12-26",
+ "is_bars": 0,
+ "min_bars_for_verdict": 2000,
+ "powered": true,
+ "oos_rebalances": 341,
+ "holding_periods": 340,
+ "book_net": {
+  "sr": 0.9844345004182987,
+  "cum": 21.857892815707658,
+  "mdd": -0.811260641962579,
+  "vol_ann": 81.57513377177014,
+  "cost_pct": 6.3375
+ },
+ "book_gross": {
+  "sr": 0.9963248733356327,
+  "cum": 23.353209898485293
+ },
+ "in_sample": {
+  "sr": NaN,
+  "cum": 0.0,
+  "bars": 0
+ },
+ "bench_ew_basket": {
+  "sr": 0.9501192653863934,
+  "cum": 17.360858863138773,
+  "entry_cost_bps": 5.0
+ },
+ "gate_a": {
+  "sr": 0.9844345004182987,
+  "ci90": [
+   0.2384634928666925,
+   1.7172384467921453
+  ],
+  "p_sr_le_0": 0.015,
+  "B": 4000,
+  "block": 20,
+  "pass_": true
+ },
+ "gate_b": {
+  "sr_diff": 0.03431523503190537,
+  "ci90": [
+   -0.09277476237659488,
+   0.15036272341167545
+  ],
+  "p_le_0": 0.3255,
+  "book_sr": 0.9844345004182987,
+  "bench_sr": 0.9501192653863934,
+  "B": 4000,
+  "block": 20,
+  "pass_": false
+ },
+ "gate_c": {
+  "mean_hi_minus_lo": 0.005919644328240511,
+  "ci90": [
+   -0.0013402841823610813,
+   0.013901075985743498
+  ],
+  "p_le_0": 0.09175,
+  "n_periods": 340,
+  "B": 4000,
+  "block": 20,
+  "pass_": false
+ },
+ "gate_d": {
+  "observed_sr": 0.9844345004182987,
+  "placebo_mean": 0.8900917170654439,
+  "placebo_median": 0.8884975724285558,
+  "placebo_p95": 1.0358895356152946,
+  "observed_pct": 85.2,
+  "p_one_sided": 0.1497005988023952,
+  "n": 500,
+  "pass_": false
+ },
+ "no_lookahead": {
+  "rechecks": 200,
+  "mismatches": 0,
+  "pass_": true
+ },
+ "diagnostics": {
+  "periods_mean_hi": 0.013869250915863747,
+  "periods_mean_lo": 0.007949606587623238
+ },
+ "verdict": "FAIL",
+ "promoted": false,
+ "variant_queued": false,
+ "secondary_2025": {
+  "bars": 724,
+  "start": "2025-01-01",
+  "end": "2026-12-26",
+  "book_net_sr": -0.5253095932416003,
+  "book_net_cum": -0.665980472227264,
+  "bench_sr": -0.45408855409982307,
+  "bench_cum": -0.6287494957520634
+ },
+ "trial_note": "non-trial source re-read of trial 333 (H334); it does not claim the trial id, and the sealed H334 JSON is untouched"
 }
