@@ -1,0 +1,85 @@
+{
+ "generated_by": "H218 window vs source control (non-trial)",
+ "date": "2026-12-29",
+ "sealed_full": "research/h218/h218_results.json",
+ "yahoo_binance_window": {
+  "oos_bars": 2329,
+  "oos_start": "2020-08-11",
+  "oos_end": "2026-12-26",
+  "book_sr": 0.9001270226340091,
+  "bench_sr": 0.819761911928335,
+  "verdict": "FAIL",
+  "gates": {
+   "a": {
+    "pass_": true,
+    "ci90": [
+     0.13772317493941916,
+     1.6562301198328888
+    ]
+   },
+   "b": {
+    "pass_": false,
+    "sr_diff": 0.08036511070567409,
+    "ci90": [
+     -0.009075172100383,
+     0.17717274702137353
+    ],
+    "p_le_0": 0.071
+   },
+   "c": {
+    "pass_": true,
+    "mean_active_diff": 0.010199707363932187,
+    "ci90": [
+     0.00032080291617399975,
+     0.02098322055743507
+    ],
+    "p_le_0": 0.04225
+   },
+   "d": {
+    "pass_": true,
+    "observed_pct": 97.8
+   }
+  }
+ },
+ "binance_window": {
+  "oos_bars": 2297,
+  "oos_start": "2020-09-14",
+  "oos_end": "2026-12-28",
+  "book_sr": 0.9156335762069632,
+  "bench_sr": 0.8480644912136305,
+  "verdict": "FAIL",
+  "gates": {
+   "a": {
+    "pass_": true,
+    "ci90": [
+     0.13964464413761493,
+     1.7163509083650468
+    ]
+   },
+   "b": {
+    "pass_": false,
+    "sr_diff": 0.0675690849933327,
+    "ci90": [
+     -0.025432702318177125,
+     0.1630847965032055
+    ],
+    "p_le_0": 0.124
+   },
+   "c": {
+    "pass_": false,
+    "mean_active_diff": 0.008608980392433768,
+    "ci90": [
+     -0.0011642675228620927,
+     0.019115169732965495
+    ],
+    "p_le_0": 0.07675
+   },
+   "d": {
+    "pass_": false,
+    "observed_pct": 93.8
+   }
+  }
+ },
+ "attribution": "the shorter window alone takes H218 from 4 of 4 to 3 of 4 (only b fails, +0.0804 CI [-0.0091,+0.1772] p 0.071 on Yahoo); swapping the source in the same window takes it to 1 of 4 (c +86.09 bp p 0.0767 and d 93.8th pct also fail). Both effects are marginal and the price series agree (per-coin daily return corr 0.997), so the fair statement is window-sensitive and source-sensitive, not a proven artefact.",
+ "ew8_benchmark_check": "research/meta/benchmark_source_check.json: EW-8 on the same dates is SR 0.8492 (Yahoo adjclose) vs 0.8490 (Binance close) - the benchmark itself is source-insensitive; the +0.9501 in the sealed run is the longer window."
+}

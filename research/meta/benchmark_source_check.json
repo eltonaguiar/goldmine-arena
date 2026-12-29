@@ -1,0 +1,13 @@
+{
+ "yahoo_adjclose": {
+  "sr": 0.8492235655404742,
+  "cum": 8.864110880983425,
+  "n": 2328
+ },
+ "binance_close": {
+  "sr": 0.8489772622025896,
+  "cum": 8.988684891368393,
+  "n": 2328
+ },
+ "generated_by": "EW-8 benchmark, Yahoo adjclose vs Binance close, same dates (non-trial data check)"
+}
