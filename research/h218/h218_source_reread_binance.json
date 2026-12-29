@@ -1,6 +1,6 @@
 {
- "trial": 217,
- "h": "H218",
+ "trial": null,
+ "h": "H218-REREAD (non-trial)",
  "name": "crypto_xs_momentum_tilt_4_weekly",
  "family": "CRYPTO:xs-momentum-tilt-4",
  "run_utc": "2026-12-29T00:51:10.549991+00:00",
@@ -126,5 +126,6 @@
   "book_net_cum": -0.6650870319503444,
   "bench_sr": -0.4575288202558113,
   "bench_cum": -0.6397594742982595
- }
+ },
+ "trial_note": "non-trial control/re-read of trial 217 (H218); it does not claim the trial id, and the sealed H218 JSON is untouched"
 }
