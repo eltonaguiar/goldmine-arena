@@ -1,0 +1,69 @@
+{
+ "generated_by": "amihud vs momentum two-way decomposition, 16-coin grid (non-trial)",
+ "date": "2026-12-29",
+ "grid_8": {
+  "H338 ordinal sum (2 leg)": {
+   "n": 340,
+   "mean_bp": 160.38558959191516,
+   "t": 2.105220354951085,
+   "se_bp": 76.18470399771607
+  },
+  "momentum only (2 leg)": {
+   "n": 340,
+   "mean_bp": 28.107071287533667,
+   "t": 0.4113762376948577,
+   "se_bp": 68.32448914655677
+  },
+  "amihud only (2 leg)": {
+   "n": 340,
+   "mean_bp": 141.747068824261,
+   "t": 1.5711915396610256,
+   "se_bp": 90.2162882412427
+  },
+  "momentum only (4 leg)": {
+   "n": 340,
+   "mean_bp": 88.12225339720986,
+   "t": 1.8383222892260127,
+   "se_bp": 47.93623724940631
+  },
+  "amihud only (4 leg)": {
+   "n": 340,
+   "mean_bp": 121.33284529192005,
+   "t": 2.095237372814654,
+   "se_bp": 57.908877946810684
+  }
+ },
+ "grid_16": {
+  "H338 ordinal sum (2 leg)": {
+   "n": 340,
+   "mean_bp": 119.19329481823048,
+   "t": 1.6364724263607844,
+   "se_bp": 72.83550452682823
+  },
+  "momentum only (2 leg)": {
+   "n": 340,
+   "mean_bp": 104.24660661791636,
+   "t": 1.0820661822560744,
+   "se_bp": 96.34032402765366
+  },
+  "amihud only (2 leg)": {
+   "n": 340,
+   "mean_bp": 191.4886943355919,
+   "t": 2.0479417635994435,
+   "se_bp": 93.50299785821701
+  },
+  "momentum only (4 leg)": {
+   "n": 340,
+   "mean_bp": 68.9571714499782,
+   "t": 1.1667711076981588,
+   "se_bp": 59.10085619622428
+  },
+  "amihud only (4 leg)": {
+   "n": 340,
+   "mean_bp": 92.54402409388175,
+   "t": 1.6739464679084284,
+   "se_bp": 55.2849364469308
+  }
+ },
+ "reading": "the Amihud component carries the leg spread in both grids (8 coins +141.75 bp t 1.57, 16 coins +191.49 bp t 2.05); the momentum component adds nothing measurable (8 coins +28.11 bp t 0.41, 16 coins +104.25 bp t 1.08); the combo is not reliably better than Amihud alone (8 coins +160.39 vs +141.75, 16 coins +119.19 vs +191.49 - it is worse there), and no leg spread here is significant at 5% with the two-sided t except marginally."
+}
