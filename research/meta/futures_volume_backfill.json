@@ -1,0 +1,80 @@
+{
+ "generated_by": "futures volume backfill (non-trial data fix)",
+ "date": "2026-12-29",
+ "why": "lab queue item 201 (futures 12-contract Amihud-momentum combo) is blocked because ZB_F, ZN_F, ES_F and 6E_F had no volume column anywhere in the cache",
+ "action": "fetched ZB=F, ZN=F, ES=F, 6E=F from Yahoo into data_proof/ (additive: no existing file changed, and no existing trial references these names, so no common grid or result moves)",
+ "files": {
+  "CL_F": {
+   "bars": 6289,
+   "start": "2001-12-13",
+   "end": "2026-12-24",
+   "has_volume": true,
+   "volume_nonnull": 6289
+  },
+  "GC_F": {
+   "bars": 6286,
+   "start": "2001-12-13",
+   "end": "2026-12-24",
+   "has_volume": true,
+   "volume_nonnull": 6286
+  },
+  "SI_F": {
+   "bars": 6286,
+   "start": "2001-12-13",
+   "end": "2026-12-24",
+   "has_volume": true,
+   "volume_nonnull": 6286
+  },
+  "HG_F": {
+   "bars": 6289,
+   "start": "2001-12-13",
+   "end": "2026-12-24",
+   "has_volume": true,
+   "volume_nonnull": 6289
+  },
+  "NG_F": {
+   "bars": 6283,
+   "start": "2001-12-28",
+   "end": "2026-12-28",
+   "has_volume": true,
+   "volume_nonnull": 6283
+  },
+  "ZC_F": {
+   "bars": 6297,
+   "start": "2001-12-14",
+   "end": "2026-12-24",
+   "has_volume": true,
+   "volume_nonnull": 6297
+  },
+  "ZB_F": {
+   "bars": 6284,
+   "start": "2001-12-28",
+   "end": "2026-12-29",
+   "has_volume": true,
+   "volume_nonnull": 6284
+  },
+  "ZN_F": {
+   "bars": 6279,
+   "start": "2001-12-28",
+   "end": "2026-12-29",
+   "has_volume": true,
+   "volume_nonnull": 6279
+  },
+  "ES_F": {
+   "bars": 6314,
+   "start": "2001-12-28",
+   "end": "2026-12-29",
+   "has_volume": true,
+   "volume_nonnull": 6314
+  },
+  "6E_F": {
+   "bars": 6314,
+   "start": "2001-12-28",
+   "end": "2026-12-29",
+   "has_volume": true,
+   "volume_nonnull": 6314
+  }
+ },
+ "data_fut_note": "data_fut/*.csv still has no volume column (OHLC only); a futures Amihud trial must read data_proof for volume.",
+ "contracts_with_volume_in_data_proof": 10
+}
