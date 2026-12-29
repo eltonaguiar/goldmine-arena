@@ -1,0 +1,73 @@
+{
+ "generated_by": "H334 source re-read (non-trial, sealed JSON untouched)",
+ "date": "2026-12-29",
+ "sealed_yahoo": {
+  "oos_bars": 2385,
+  "oos_start": "2020-06-15",
+  "oos_end": "2026-12-26",
+  "book_sr": 1.0876233749280086,
+  "bench_sr": 0.9501192653863934,
+  "b_diff": 0.1375041095416153,
+  "b_ci": [
+   0.01006620209796616,
+   0.25960483963574044
+  ],
+  "b_p": 0.04,
+  "c_bp": 160.38558959191516,
+  "c_ci": [
+   30.284135778392567,
+   315.9349154577768
+  ],
+  "c_p": 0.0125,
+  "d_pct": 99.2,
+  "verdict": "PASS"
+ },
+ "binance_volume_only_same_grid": {
+  "oos_bars": 2385,
+  "oos_start": "2020-06-15",
+  "oos_end": "2026-12-26",
+  "book_sr": 0.9844345004182987,
+  "bench_sr": 0.9501192653863934,
+  "b_diff": 0.03431523503190537,
+  "b_ci": [
+   -0.09277476237659488,
+   0.15036272341167545
+  ],
+  "b_p": 0.3255,
+  "c_bp": 59.19644328240511,
+  "c_ci": [
+   -13.402841823610812,
+   139.01075985743498
+  ],
+  "c_p": 0.09175,
+  "d_pct": 85.2,
+  "verdict": "FAIL"
+ },
+ "binance_full_ohlcv": {
+  "oos_bars": 2269,
+  "oos_start": "2020-10-12",
+  "oos_end": "2026-12-28",
+  "book_sr": 0.931228059422798,
+  "bench_sr": 0.8803588137772064,
+  "b_diff": 0.05086924564559159,
+  "b_ci": [
+   -0.07208605347462127,
+   0.16431063300897403
+  ],
+  "b_p": 0.24625,
+  "c_bp": 70.47876193382406,
+  "c_ci": [
+   -1.4013597240710571,
+   155.18156075552935
+  ],
+  "c_p": 0.05425,
+  "d_pct": 87.6,
+  "verdict": "FAIL"
+ },
+ "binance_full_ohlcv_note": "shorter grid (2020-08-11..2026-12-29, 2,269 OOS bars) because SOLUSDT starts 2020-08-11",
+ "data": {
+  "yahoo": "data_proof/*-USD.csv",
+  "binance": "data_binance/*USDT.csv (daily klines, refetched 2026-12-29 00:08Z from 2020-01-01; backup data_binance_bak/20261229T0007Z)"
+ },
+ "conclusion": "H334 PASS is not robust to the volume source: on the same Yahoo prices and grid, replacing only the volume column with exchange-native Binance volume turns 4 of 4 gates into 1 of 4 (b, c, d fail). Full Binance OHLCV also gives 1 of 4."
+}
