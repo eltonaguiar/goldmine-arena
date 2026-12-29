@@ -1,0 +1,48 @@
+{
+ "claim": "PREREG_H338.md section 2: \"The 8 original files are the same data_proof files byte for byte\"",
+ "verified": true,
+ "per_coin": {
+  "BTC": {
+   "data_proof": "e091e03db71a0450",
+   "x16": "e091e03db71a0450",
+   "identical": true
+  },
+  "ETH": {
+   "data_proof": "8eb2117d4f74eb03",
+   "x16": "8eb2117d4f74eb03",
+   "identical": true
+  },
+  "SOL": {
+   "data_proof": "83094532cf3ee7a3",
+   "x16": "83094532cf3ee7a3",
+   "identical": true
+  },
+  "ADA": {
+   "data_proof": "ab6194efcbd4c543",
+   "x16": "ab6194efcbd4c543",
+   "identical": true
+  },
+  "DOGE": {
+   "data_proof": "f8e4abf67e5438f2",
+   "x16": "f8e4abf67e5438f2",
+   "identical": true
+  },
+  "XRP": {
+   "data_proof": "420c0c0d2584c7a7",
+   "x16": "420c0c0d2584c7a7",
+   "identical": true
+  },
+  "LTC": {
+   "data_proof": "fa2856554b8e162e",
+   "x16": "fa2856554b8e162e",
+   "identical": true
+  },
+  "BCH": {
+   "data_proof": "b7aeb06b4b0133d3",
+   "x16": "b7aeb06b4b0133d3",
+   "identical": true
+  }
+ },
+ "date": "2026-12-29",
+ "added_coins": "BNB, LINK, ETC, XLM, TRX, EOS, DASH, ZEC fetched from Yahoo at 2026-12-28 23:34Z into data_proof_x16 (all start 2017-11-09)"
+}
